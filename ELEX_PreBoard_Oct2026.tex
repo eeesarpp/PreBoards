@@ -1,0 +1,1323 @@
+%==============================================================
+%  PRC ECE BOARD — PRE-BOARD EXAMINATION
+%  SUBJECT: ELECTRONICS ENGINEERING (ELEX)
+%  100 ITEMS | TOS EE202210 | Target: October 2026
+%
+%  COMPLIANCE NOTE ON DIFFICULTY SPLIT
+%  -----------------------------------
+%  The TOS header states an overall split of 30 Easy / 40 Moderate
+%  / 30 Difficult. However, the explicit PER-TOPIC difficulty counts
+%  enumerated in the TOS sum to 30 Easy / 36 Moderate / 34 Difficult.
+%  These two statements are mutually inconsistent. Because the
+%  per-topic counts are the more granular and individually checkable
+%  constraint (and because Topic 3 Electromagnetics is mandated to be
+%  ALL Difficult), this exam HONORS THE PER-TOPIC COUNTS EXACTLY,
+%  yielding 30 / 36 / 34. Each section header below is internally
+%  consistent with its mandated per-topic distribution.
+%==============================================================
+\documentclass[12pt,addpoints]{exam}
+\usepackage{amsmath, amssymb, enumitem, geometry, booktabs, siunitx, mathtools}
+\usepackage{longtable}
+\geometry{margin=1in}
+
+% Make siunitx tolerant of older/newer versions
+\sisetup{detect-all = true}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\newcommand{\meta}[1]{}% swallow internal classification comments if ever moved inline
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries PRE-BOARD EXAMINATION}\\[4pt]
+  {\large ELECTRONICS ENGINEERING LICENSURE EXAMINATION}\\[4pt]
+  {\large SUBJECT: ELECTRONICS ENGINEERING (ELEX)}\\[4pt]
+  {\large October 2026 --- 100 Items --- Time Limit: 4 Hours}\\[6pt]
+  {\footnotesize Governed by TOS EE202210 \quad$\bullet$\quad No schematic diagrams: all circuits are described verbally.}\\
+  {\footnotesize Difficulty distribution (per-topic, as mandated): 30 Easy / 36 Moderate / 34 Difficult.}
+\end{center}
+
+\vspace{4pt}
+\hrule
+\vspace{6pt}
+
+{\small\textbf{General Instructions.} Each item has exactly one BEST answer. Where a stem appears to omit data, supply the standard engineering assumption (ideal op-amp: $V_+=V_-$, $I_\text{in}=0$; large-$\beta$ BJT: $I_C\approx I_E$, $V_{BE}=\SI{0.7}{\volt}$; first-approximation diode; room temperature $V_T=\SI{26}{\milli\volt}$; midband: all coupling/bypass capacitors are short circuits; AC analysis: DC supplies become ground). Use ``MOST NEARLY'' / ``CLOSEST TO'' phrasing to absorb rounding.}
+
+\vspace{6pt}
+\hrule
+
+%==============================================================
+\section*{SECTION 1 --- QUESTIONNAIRE (Items 1--100)}
+%==============================================================
+
+
+\section*{Topic 1: DC Electrical Circuits (Items 1--12)}
+
+% [T1 | Resistive Network | Easy | Missing:N | Directional:N | Approx:N/A]
+\textbf{1.} Three identical resistors, each of \SI{9}{\ohm}, are connected to form a delta ($\Delta$) network among terminals $a$, $b$, and $c$. The network is to be replaced by an equivalent wye (Y) so that the resistance measured between any two terminals is unchanged. What is the value of each resistor in the equivalent Y? \\
+\textbf{(A)} \SI{1}{\ohm} \quad \textbf{(B)} \SI{3}{\ohm} \quad \textbf{(C)} \SI{9}{\ohm} \quad \textbf{(D)} \SI{27}{\ohm}
+
+% [T1 | Resistive Network | Moderate | Missing:N | Directional:N | Approx:N/A]
+\textbf{2.} A \SI{12}{\volt} ideal source drives $R_1=\SI{4}{\ohm}$ in series with the parallel combination of $R_2=\SI{6}{\ohm}$ and $R_3=\SI{12}{\ohm}$; the parallel pair is returned to the source's negative terminal (ground). The branch containing $R_3$ shares both of its nodes with $R_2$. What is the current in $R_3$? \\
+\textbf{(A)} \SI{1.0}{\ampere} \quad \textbf{(B)} \SI{0.25}{\ampere} \quad \textbf{(C)} \SI{0.5}{\ampere} \quad \textbf{(D)} \SI{1.5}{\ampere}
+
+% [T1 | Mesh and Node | Easy | Missing:N | Directional:N | Approx:N/A] -- MATRIX (nodal)
+\textbf{3.} A two-node network is fed by a \SI{3}{\ampere} ideal current source injected into node~1. The conductances are: \SI{0.5}{\siemens} from node~1 to ground, \SI{0.5}{\siemens} from node~1 to node~2, and \SI{0.5}{\siemens} from node~2 to ground; no source enters node~2. Writing the nodal system $[Y][V]=[I]$ and solving, what is the node-2 voltage $V_2$? \\
+\textbf{(A)} \SI{2}{\volt} \quad \textbf{(B)} \SI{4}{\volt} \quad \textbf{(C)} \SI{1}{\volt} \quad \textbf{(D)} \SI{3}{\volt}
+
+% [T1 | Mesh and Node | Moderate | Missing:N | Directional:N | Approx:N/A] -- MATRIX #1
+\textbf{4.} A two-mesh planar network is described as follows. Mesh~1 contains a \SI{10}{\volt} source and a \SI{2}{\ohm} resistor $R_1$ that belongs to mesh~1 only; a \SI{4}{\ohm} resistor $R_3$ is the common branch shared by mesh~1 and mesh~2; mesh~2 contains a \SI{2}{\ohm} resistor $R_2$ that belongs to mesh~2 only and no source. Both mesh currents are taken clockwise. Formulating $[Z][I]=[V]$ and solving by Cramer's rule, what is the mesh-2 current $I_2$? \\
+\textbf{(A)} \SI{3}{\ampere} \quad \textbf{(B)} \SI{2.5}{\ampere} \quad \textbf{(C)} \SI{1}{\ampere} \quad \textbf{(D)} \SI{2}{\ampere}
+
+% [T1 | Mesh and Node | Difficult | Missing:N | Directional:N | Approx:N/A] -- MATRIX #2 (3x3)
+\textbf{5.} A three-mesh ladder yields the symmetric mesh-impedance matrix (all clockwise currents, resistances in ohms)
+\[
+[Z]=\begin{bmatrix} 6 & -2 & 0\\ -2 & 7 & -3\\ 0 & -3 & 5\end{bmatrix},\qquad
+[V]=\begin{bmatrix}10\\0\\0\end{bmatrix},
+\]
+where the only source (\SI{10}{\volt}) sits in mesh~1. Solving $[Z][I]=[V]$, the current delivered by the source ($I_1$) is MOST NEARLY: \\
+\textbf{(A)} \SI{1.67}{\ampere} \quad \textbf{(B)} \SI{1.91}{\ampere} \quad \textbf{(C)} \SI{2.50}{\ampere} \quad \textbf{(D)} \SI{0.52}{\ampere}
+
+% [T1 | Network Theorems | Easy | Missing:N | Directional:Y | Approx:N/A]
+\textbf{6.} A two-terminal source network has a Th\'evenin equivalent of $V_\text{th}=\SI{20}{\volt}$ and $R_\text{th}=\SI{50}{\ohm}$. A load $R_L$ is connected, initially equal to $R_\text{th}$. If $R_L$ is now increased beyond \SI{50}{\ohm}, what happens to the power delivered to the load? \\
+\textbf{(A)} it increases \quad \textbf{(B)} it decreases \quad \textbf{(C)} it remains the same \quad \textbf{(D)} it cannot be determined
+
+% [T1 | Network Theorems | Moderate | Missing:N | Directional:N | Approx:N/A]
+\textbf{7.} A \SI{12}{\volt} source connects through $R_1=\SI{3}{\ohm}$ to node $A$; from node $A$ a resistor $R_2=\SI{6}{\ohm}$ returns to ground (node $B$). The open-circuit terminals are $A$--$B$. What is the Th\'evenin voltage seen at $A$--$B$? \\
+\textbf{(A)} \SI{12}{\volt} \quad \textbf{(B)} \SI{6}{\volt} \quad \textbf{(C)} \SI{8}{\volt} \quad \textbf{(D)} \SI{4}{\volt}
+
+% [T1 | Network Theorems | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{8.} Three branches meet at a common top node $N$ (the bottom of every branch is grounded). Left branch: a \SI{12}{\volt} source in series with $R_1=\SI{2}{\ohm}$. Right branch: an \SI{8}{\volt} source in series with $R_2=\SI{2}{\ohm}$. Middle branch: a single resistor $R_3=\SI{4}{\ohm}$. Using superposition, what is the current that flows downward through $R_3$? \\
+\textbf{(A)} \SI{1.2}{\ampere} \quad \textbf{(B)} \SI{2.0}{\ampere} \quad \textbf{(C)} \SI{0.8}{\ampere} \quad \textbf{(D)} \SI{3.6}{\ampere}
+
+% [T1 | Transient Analysis | Moderate | Missing:N | Directional:Y | Approx:N/A]
+\textbf{9.} An initially uncharged capacitor is charged through a series resistor from a DC source. If the resistance $R$ is increased while $C$ and the source are unchanged, what happens to the time constant and to how quickly the capacitor reaches a given fraction of its final voltage? \\
+\textbf{(A)} $\tau$ decreases; it charges faster \quad \textbf{(B)} $\tau$ increases; it charges more slowly \\
+\textbf{(C)} $\tau$ is unchanged; charging speed is unchanged \quad \textbf{(D)} $\tau$ increases; it charges faster
+
+% [T1 | Solution to DC Networks | Easy | Missing:N | Directional:N | Approx:N/A]
+\textbf{10.} A resistor $R_1=\SI{10}{\ohm}$ is in series with the parallel combination of $R_2=\SI{20}{\ohm}$ and $R_3=\SI{20}{\ohm}$. What is the total resistance presented to the source? \\
+\textbf{(A)} \SI{30}{\ohm} \quad \textbf{(B)} \SI{50}{\ohm} \quad \textbf{(C)} \SI{10}{\ohm} \quad \textbf{(D)} \SI{20}{\ohm}
+
+% [T1 | Solution to DC Networks | Moderate | Missing:N | Directional:N | Approx:N/A]
+\textbf{11.} An ideal \SI{6}{\ampere} current source feeds three resistors all in parallel: $\SI{2}{\ohm}$, $\SI{3}{\ohm}$, and $\SI{6}{\ohm}$. By the current-divider rule, what is the current in the \SI{3}{\ohm} resistor? \\
+\textbf{(A)} \SI{3}{\ampere} \quad \textbf{(B)} \SI{1}{\ampere} \quad \textbf{(C)} \SI{2}{\ampere} \quad \textbf{(D)} \SI{6}{\ampere}
+
+% [T1 | Solution to DC Networks | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{12.} A \SI{24}{\volt} source drives $R_1=\SI{6}{\ohm}$ to node $A$; from $A$ a resistor $R_2=\SI{12}{\ohm}$ returns to ground. A load $R_L$ is then connected from $A$ to ground (in parallel with $R_2$) and adjusted for maximum power transfer. What maximum power does $R_L$ absorb? \\
+\textbf{(A)} \SI{16}{\watt} \quad \textbf{(B)} \SI{24}{\watt} \quad \textbf{(C)} \SI{8}{\watt} \quad \textbf{(D)} \SI{10.7}{\watt}
+
+
+\section*{Topic 2: AC Electrical Circuits (Items 13--24)}
+
+% [T2 | AC Network | Easy | Missing:N | Directional:Y | Approx:N/A]
+\textbf{13.} A resistor and an inductor are connected in series and driven by a sinusoidal source. If the source frequency is increased while $R$ and $L$ are held constant, what happens to the magnitude of the series impedance $|Z|$? \\
+\textbf{(A)} it increases \quad \textbf{(B)} it decreases \quad \textbf{(C)} it remains the same \quad \textbf{(D)} it cannot be determined
+
+% [T2 | AC Network | Moderate | Missing:N | Directional:N | Approx:N/A]
+\textbf{14.} A source $\mathbf{V}=100\angle0^\circ$~V (rms) is applied to a load impedance $\mathbf{Z}=30+j40~\si{\ohm}$. What is the resulting current phasor? \\
+\textbf{(A)} $2\angle53.13^\circ$~A \quad \textbf{(B)} $1.43\angle{-53.13^\circ}$~A \quad \textbf{(C)} $3.33\angle{-53.13^\circ}$~A \quad \textbf{(D)} $2\angle{-53.13^\circ}$~A
+
+% [T2 | AC Network | Difficult | Missing:N | Directional:N | Approx:N/A] -- MATRIX #3 (AC mesh)
+\textbf{15.} A two-mesh AC network reduces to the mesh-impedance system
+\[
+[Z]=\begin{bmatrix} 10 & -j5 \\ -j5 & 5+j5 \end{bmatrix}\si{\ohm},\qquad
+[V]=\begin{bmatrix}10\angle0^\circ\\0\end{bmatrix}\si{\volt}.
+\]
+Solving $[Z][I]=[V]$ by Cramer's rule, the magnitude of the mesh-1 current $|I_1|$ is MOST NEARLY: \\
+\textbf{(A)} \SI{1.41}{\ampere} \quad \textbf{(B)} \SI{0.78}{\ampere} \quad \textbf{(C)} \SI{0.62}{\ampere} \quad \textbf{(D)} \SI{1.00}{\ampere}
+
+% [T2 | Impedance and Admittance | Easy | Missing:N | Directional:Y | Approx:N/A]
+\textbf{16.} A resistor is connected in parallel with a capacitor and driven by a sinusoidal source. If the source frequency is increased while $R$ and $C$ are held constant, what happens to the magnitude of the total admittance $|Y|=\sqrt{G^{2}+(\omega C)^{2}}$? \\
+\textbf{(A)} it increases \quad \textbf{(B)} it decreases \quad \textbf{(C)} it remains the same \quad \textbf{(D)} it cannot be determined
+
+% [T2 | Impedance and Admittance | Moderate | Missing:N | Directional:N | Approx:N/A]
+\textbf{17.} A practical coil is modeled as a series combination $R=\SI{3}{\ohm}$ and $X_L=\SI{4}{\ohm}$ at the operating frequency. If it is converted to an equivalent parallel network, what is the equivalent parallel resistance $R_p$? \\
+\textbf{(A)} \SI{8.33}{\ohm} \quad \textbf{(B)} \SI{3}{\ohm} \quad \textbf{(C)} \SI{6.25}{\ohm} \quad \textbf{(D)} \SI{5}{\ohm}
+
+% [T2 | Resonance | Easy | Missing:N | Directional:Y | Approx:N/A]
+\textbf{18.} In a series RLC circuit, the inductance $L$ is increased while $C$ is held constant. What happens to the resonant (natural) frequency $\omega_0=1/\sqrt{LC}$? \\
+\textbf{(A)} it increases \quad \textbf{(B)} it decreases \quad \textbf{(C)} it remains the same \quad \textbf{(D)} it cannot be determined
+
+% [T2 | Resonance | Moderate | Missing:N | Directional:Y | Approx:N/A]
+\textbf{19.} In a series RLC circuit operating at a fixed resonant frequency $f_0$, the resistance $R$ is reduced while $L$ and $C$ are held constant. What happens to the quality factor $Q$ and the half-power bandwidth $BW$? \\
+\textbf{(A)} $Q$ decreases, $BW$ increases \quad \textbf{(B)} $Q$ increases, $BW$ decreases \\
+\textbf{(C)} both $Q$ and $BW$ increase \quad \textbf{(D)} both $Q$ and $BW$ decrease
+
+% [T2 | Power in AC | Easy | Missing:N | Directional:Y | Approx:N/A]
+\textbf{20.} A load draws current that lags its voltage. If the phase angle $\theta$ between voltage and current increases (the load becomes more reactive) while the apparent power is held constant, what happens to the power factor $\mathrm{PF}=\cos\theta$ and to the real power $P$? \\
+\textbf{(A)} both increase \quad \textbf{(B)} both decrease \quad \textbf{(C)} PF increases, $P$ decreases \quad \textbf{(D)} PF unchanged, $P$ increases
+
+% [T2 | Power in AC | Moderate | Missing:N | Directional:N | Approx:N/A]
+\textbf{21.} An industrial load draws $P=\SI{10}{\kilo\watt}$ at a power factor of 0.6 lagging from a \SI{230}{\volt}, \SI{60}{\hertz} line. To correct the power factor to unity, what capacitive reactive power must the parallel capacitor supply? \\
+\textbf{(A)} \num{13.3}~kVAR \quad \textbf{(B)} \num{8.0}~kVAR \quad \textbf{(C)} \num{16.7}~kVAR \quad \textbf{(D)} \num{6.0}~kVAR
+
+% [T2 | Two-Port | Moderate | Missing:N | Directional:N | Approx:N/A] -- TWO-PORT (test source)
+\textbf{22.} A resistive two-port is built as a T-network: a series resistor $Z_a=\SI{10}{\ohm}$ from port-1, a shunt resistor $Z_b=\SI{20}{\ohm}$ from the center node to ground, and a series resistor $Z_c=\SI{5}{\ohm}$ to port-2. Using the open-circuit test ($I_2=0$), what is $Z_{11}$? \\
+\textbf{(A)} \SI{20}{\ohm} \quad \textbf{(B)} \SI{25}{\ohm} \quad \textbf{(C)} \SI{15}{\ohm} \quad \textbf{(D)} \SI{30}{\ohm}
+
+% [T2 | Two-Port | Difficult | Missing:N | Directional:N | Approx:N/A] -- TWO-PORT (conversion)
+\textbf{23.} The same T-network has open-circuit impedance parameters $Z_{11}=\SI{30}{\ohm}$, $Z_{12}=Z_{21}=\SI{20}{\ohm}$, $Z_{22}=\SI{25}{\ohm}$. Converting to hybrid parameters, what is $h_{11}$? \\
+\textbf{(A)} \SI{30}{\ohm} \quad \textbf{(B)} \SI{14}{\ohm} \quad \textbf{(C)} \SI{20}{\ohm} \quad \textbf{(D)} \SI{25}{\ohm}
+
+% [T2 | Two-Port | Difficult | Missing:N | Directional:N | Approx:N/A] -- TWO-PORT (ABCD cascade)
+\textbf{24.} Two identical two-ports, each a single series impedance with transmission matrix $\left[\begin{smallmatrix}1 & Z\\ 0 & 1\end{smallmatrix}\right]$ where $Z=\SI{5}{\ohm}$, are connected in cascade. What is the overall $B$ parameter of the combined transmission matrix $[T]=[T_1][T_2]$? \\
+\textbf{(A)} \SI{5}{\ohm} \quad \textbf{(B)} \SI{25}{\ohm} \quad \textbf{(C)} \SI{10}{\ohm} \quad \textbf{(D)} \SI{0}{\ohm}
+
+
+\section*{Topic 3: Electromagnetics (Items 25--32) --- ALL DIFFICULT}
+
+% [T3 | Steady E/M Fields | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{25.} A point charge $Q=\SI{10}{\nano\coulomb}$ is located in free space. Using Coulomb's law / Gauss's law for a spherical surface, what is the magnitude of the electric field intensity at a radial distance $r=\SI{0.3}{\meter}$? \\
+\textbf{(A)} \SI{300}{\volt\per\meter} \quad \textbf{(B)} \SI{90}{\volt\per\meter} \quad \textbf{(C)} \SI{1000}{\volt\per\meter} \quad \textbf{(D)} \SI{3000}{\volt\per\meter}
+
+% [T3 | Steady E/M Fields | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{26.} An infinitely long straight conductor carries a steady current $I=\SI{10}{\ampere}$. Applying Amp\`ere's circuital law, what is the magnetic field intensity $H$ at a perpendicular distance $r=\SI{0.1}{\meter}$ from the conductor? \\
+\textbf{(A)} \SI{15.9}{\ampere\per\meter} \quad \textbf{(B)} \SI{20}{\ampere\per\meter} \quad \textbf{(C)} \SI{100}{\ampere\per\meter} \quad \textbf{(D)} \SI{1.59}{\ampere\per\meter}
+
+% [T3 | Dielectric Materials | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{27.} A parallel-plate capacitor has plate area $A=\SI{0.01}{\meter\squared}$, plate separation $d=\SI{1}{\milli\meter}$, and a dielectric of relative permittivity $\varepsilon_r=4$ filling the gap. What is its capacitance? (Take $\varepsilon_0=\SI{8.854e-12}{\farad\per\meter}$.) \\
+\textbf{(A)} \SI{88.5}{\pico\farad} \quad \textbf{(B)} \SI{35.4}{\pico\farad} \quad \textbf{(C)} \SI{177}{\pico\farad} \quad \textbf{(D)} \SI{354}{\pico\farad}
+
+% [T3 | Dielectric/Magnetic Materials | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{28.} Inside a homogeneous linear dielectric of relative permittivity $\varepsilon_r=2.5$, the electric field intensity is $E=\SI{200}{\volt\per\meter}$. What is the magnitude of the polarization $P$? \\
+\textbf{(A)} \SI{4.43}{\nano\coulomb\per\meter\squared} \quad \textbf{(B)} \SI{2.66}{\nano\coulomb\per\meter\squared} \quad \textbf{(C)} \SI{1.77}{\nano\coulomb\per\meter\squared} \quad \textbf{(D)} \SI{3.54}{\nano\coulomb\per\meter\squared}
+
+% [T3 | Coupled/Magnetic Circuits | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{29.} Two magnetically coupled coils have self-inductances $L_1=\SI{2}{\henry}$ and $L_2=\SI{8}{\henry}$, with a mutual inductance $M=\SI{3}{\henry}$. What is the coefficient of coupling $k$? \\
+\textbf{(A)} 0.375 \quad \textbf{(B)} 0.5 \quad \textbf{(C)} 0.75 \quad \textbf{(D)} 1.0
+
+% [T3 | Coupled/Magnetic Circuits | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{30.} A toroidal magnetic core has a mean magnetic path length $l=\SI{0.2}{\meter}$, cross-sectional area $A=\SI{4e-4}{\meter\squared}$, and relative permeability $\mu_r=1000$. What is the reluctance $\mathcal{R}$ of the magnetic circuit? \\
+\textbf{(A)} \SI{3.98e5}{\per\henry} \quad \textbf{(B)} \SI{1.59e6}{\per\henry} \quad \textbf{(C)} \SI{5.0e5}{\per\henry} \quad \textbf{(D)} \SI{2.0e5}{\per\henry}
+
+% [T3 | Time-Varying Fields | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{31.} A coil of $N=100$ turns links a magnetic flux that increases uniformly from \SI{0.02}{\weber} to \SI{0.05}{\weber} during a time interval of \SI{0.1}{\second}. By Faraday's law, what is the magnitude of the induced EMF? \\
+\textbf{(A)} \SI{3}{\volt} \quad \textbf{(B)} \SI{0.3}{\volt} \quad \textbf{(C)} \SI{300}{\volt} \quad \textbf{(D)} \SI{30}{\volt}
+
+% [T3 | Maxwell / Skin Depth | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{32.} A plane wave penetrates copper ($\sigma=\SI{5.8e7}{\siemens\per\meter}$, $\mu=\mu_0$, nonmagnetic). At $f=\SI{1}{\mega\hertz}$, what is the skin depth $\delta=1/\sqrt{\pi f \mu \sigma}$, MOST NEARLY? \\
+\textbf{(A)} \SI{2.09}{\micro\meter} \quad \textbf{(B)} \SI{66.1}{\micro\meter} \quad \textbf{(C)} \SI{9.5}{\micro\meter} \quad \textbf{(D)} \SI{660}{\micro\meter}
+
+
+\section*{Topic 4: Electronic Devices and Circuits (Items 33--46)}
+
+% [T4 | Diode Wave Shaping | Easy | Missing:Y | Directional:N | Approx:1st(ideal)]
+\textbf{33.} A half-wave rectifier is driven by a sinusoidal source whose peak value is \SI{20}{\volt}, and the output is taken across the load resistor. What is the DC (average) output voltage? \\
+\textbf{(A)} \SI{10}{\volt} \quad \textbf{(B)} \SI{6.37}{\volt} \quad \textbf{(C)} \SI{12.7}{\volt} \quad \textbf{(D)} \SI{20}{\volt}
+
+% [T4 | Diode Wave Shaping | Moderate | Missing:N | Directional:N | Approx:1st(ideal)]
+\textbf{34.} A clamping circuit consists of a coupling capacitor in series from the source, with an ideal diode connected from the capacitor--load junction to ground, oriented so that it conducts on the positive half-cycle (cathode toward the junction). The input is a sinusoid of peak amplitude \SI{10}{\volt} (i.e., swinging $\pm\SI{10}{\volt}$). After steady state, what is the most negative value of the output waveform? \\
+\textbf{(A)} \SI{-10}{\volt} \quad \textbf{(B)} \SI{0}{\volt} \quad \textbf{(C)} \SI{-20}{\volt} \quad \textbf{(D)} \SI{+10}{\volt}
+
+% [T4 | Special Diodes (Zener) | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{35.} A Zener shunt regulator is built as follows: an unregulated source $V_S=\SI{20}{\volt}$ feeds a series resistor $R_S=\SI{200}{\ohm}$; from the $R_S$--output node a \SI{10}{\volt} Zener is returned to ground, and a load $R_L=\SI{1}{\kilo\ohm}$ is connected in parallel with the Zener. Assuming the Zener is in regulation, what is the current through the Zener diode? \\
+\textbf{(A)} \SI{40}{\milli\ampere} \quad \textbf{(B)} \SI{50}{\milli\ampere} \quad \textbf{(C)} \SI{10}{\milli\ampere} \quad \textbf{(D)} \SI{30}{\milli\ampere}
+
+% [T4 | Diode Equivalent Circuits | Moderate | Missing:N | Directional:N | Approx:boundary 1st-vs-ideal]
+\textbf{36.} A silicon diode is connected in series with a \SI{1}{\kilo\ohm} resistor across a \SI{5}{\volt} DC source in the forward direction. If a designer uses the ideal-diode model ($V_D=0$) instead of the more accurate constant-drop model ($V_D=\SI{0.7}{\volt}$), by approximately what percentage does the ideal model OVERESTIMATE the diode current relative to the constant-drop result? \\
+\textbf{(A)} 14\% \quad \textbf{(B)} 0\% \quad \textbf{(C)} 8.5\% \quad \textbf{(D)} 16.3\%
+
+% [T4 | BJT Small Signal | Easy | Missing:Y | Directional:N | Approx:3rd(hybrid-pi)]
+\textbf{37.} A bipolar transistor is biased at a quiescent collector current $I_C=\SI{1}{\milli\ampere}$ and operates at room temperature. What is its small-signal transconductance $g_m$? \\
+\textbf{(A)} \SI{26}{\milli\siemens} \quad \textbf{(B)} \SI{100}{\milli\siemens} \quad \textbf{(C)} \SI{38.5}{\milli\siemens} \quad \textbf{(D)} \SI{19.2}{\milli\siemens}
+
+% [T4 | BJT Small Signal | Moderate | Missing:N | Directional:Y | Approx:3rd]
+\textbf{38.} A common-emitter amplifier has an emitter resistor $R_E$ that, at midband, is short-circuited to ground by a large bypass capacitor. If that emitter bypass capacitor is removed (leaving $R_E$ unbypassed), what happens to the midband voltage gain magnitude and to the input resistance seen at the base? \\
+\textbf{(A)} gain increases, input resistance decreases \quad \textbf{(B)} gain decreases, input resistance increases \\
+\textbf{(C)} both increase \quad \textbf{(D)} both decrease
+
+% [T4 | BJT Small Signal (h-parameters) | Moderate | Missing:N | Directional:N | Approx:3rd] -- TWO-PORT #4
+\textbf{39.} A common-emitter stage is characterized by its hybrid parameters $h_{ie}=\SI{1.1}{\kilo\ohm}$, $h_{fe}=100$, with $h_{re}\approx0$ and $h_{oe}\approx0$. The effective AC load at the collector is $R_L=\SI{2}{\kilo\ohm}$. Using the two-port $h$-parameter model, what is the voltage gain $A_v=-h_{fe}R_L/h_{ie}$? \\
+\textbf{(A)} $-100$ \quad \textbf{(B)} $-182$ \quad \textbf{(C)} $-220$ \quad \textbf{(D)} $-90.9$
+
+% [T4 | FET Small Signal | Difficult | Missing:N | Directional:N | Approx:3rd]
+\textbf{40.} A MOSFET common-source amplifier has $g_m=\SI{2}{\milli\siemens}$ and output resistance $r_o=\SI{50}{\kilo\ohm}$. The drain resistor $R_D=\SI{10}{\kilo\ohm}$ returns to $V_{DD}$, and the output is taken at the drain. What is the magnitude of the midband voltage gain, accounting for $r_o$? \\
+\textbf{(A)} 20 \quad \textbf{(B)} 10 \quad \textbf{(C)} 100 \quad \textbf{(D)} 16.7
+
+% [T4 | Voltage Multipliers | Easy | Missing:Y | Directional:N | Approx:1st]
+\textbf{41.} A full-wave voltage doubler is driven from a transformer secondary whose RMS voltage is \SI{120}{\volt}. Assuming ideal diodes and no load, what is the DC output voltage? \\
+\textbf{(A)} \SI{240}{\volt} \quad \textbf{(B)} \SI{169.7}{\volt} \quad \textbf{(C)} \SI{339}{\volt} \quad \textbf{(D)} \SI{120}{\volt}
+
+% [T4 | Power Supply / Ripple | Moderate | Missing:N | Directional:N | Approx:N/A]
+\textbf{42.} A full-wave rectifier with a capacitor-input filter supplies a DC load current of \SI{100}{\milli\ampere}. The ripple frequency is \SI{120}{\hertz} and the filter capacitor is \SI{1000}{\micro\farad}. Using $V_r \approx I_{dc}/(fC)$, what is the peak-to-peak ripple voltage? \\
+\textbf{(A)} \SI{0.83}{\volt} \quad \textbf{(B)} \SI{1.67}{\volt} \quad \textbf{(C)} \SI{0.42}{\volt} \quad \textbf{(D)} \SI{8.3}{\volt}
+
+% [T4 | BJT DC Bias | Easy | Missing:Y | Directional:N | Approx:large-beta]
+\textbf{43.} A voltage-divider bias network uses $V_{CC}=\SI{12}{\volt}$ with $R_1=\SI{10}{\kilo\ohm}$ from $V_{CC}$ to the base node and $R_2=\SI{5}{\kilo\ohm}$ from the base node to ground. What is the base voltage $V_B$? \\
+\textbf{(A)} \SI{8}{\volt} \quad \textbf{(B)} \SI{4}{\volt} \quad \textbf{(C)} \SI{6}{\volt} \quad \textbf{(D)} \SI{2.4}{\volt}
+
+% [T4 | BJT DC Bias | Moderate | Missing:Y | Directional:N | Approx:large-beta]
+\textbf{44.} Continuing the previous bias network, the emitter is returned to ground through $R_E=\SI{1.65}{\kilo\ohm}$ and the transistor is silicon. What is the quiescent collector current $I_C$? \\
+\textbf{(A)} \SI{4}{\milli\ampere} \quad \textbf{(B)} \SI{3.3}{\milli\ampere} \quad \textbf{(C)} \SI{1}{\milli\ampere} \quad \textbf{(D)} \SI{2}{\milli\ampere}
+
+% [T4 | BJT DC Bias | Difficult | Missing:N | Directional:Y | Approx:large-beta]
+\textbf{45.} In a voltage-divider-biased common-emitter stage, the upper divider resistor $R_1$ (base to $V_{CC}$) is decreased while every other element is held constant. What happens to the collector current $I_C$ and the collector-emitter voltage $V_{CE}$? \\
+\textbf{(A)} $I_C$ decreases, $V_{CE}$ increases \quad \textbf{(B)} $I_C$ increases, $V_{CE}$ increases \\
+\textbf{(C)} $I_C$ increases, $V_{CE}$ decreases \quad \textbf{(D)} both remain unchanged
+
+% [T4 | JFET DC Bias (self-bias) | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{46.} A JFET self-bias circuit has $I_{DSS}=\SI{8}{\milli\ampere}$, pinch-off $V_P=\SI{-4}{\volt}$, the gate returned to ground through a large $R_G$ (so $I_G=0$, $V_G=0$), and a source resistor $R_S=\SI{500}{\ohm}$ so that $V_{GS}=-I_D R_S$. Solving the self-bias line simultaneously with the transfer characteristic, what is the drain current $I_D$? \\
+\textbf{(A)} \SI{3.05}{\milli\ampere} \quad \textbf{(B)} \SI{20.9}{\milli\ampere} \quad \textbf{(C)} \SI{8.0}{\milli\ampere} \quad \textbf{(D)} \SI{1.53}{\milli\ampere}
+
+
+\section*{Topic 5: Electronic Circuit Analysis and Design (Items 47--60)}
+
+% [T5 | Frequency Response | Easy | Missing:N | Directional:Y | Approx:midband] -- BODE/FREQ #1
+\textbf{47.} A coupling capacitor at an amplifier input forms a high-pass pole with the equivalent resistance it sees, giving $f_L=1/(2\pi R_{eq}C)$. If circuit changes cause that equivalent resistance $R_{eq}$ to increase while $C$ is unchanged, what happens to the lower cutoff frequency $f_L$? \\
+\textbf{(A)} it increases \quad \textbf{(B)} it decreases \quad \textbf{(C)} it remains the same \quad \textbf{(D)} it cannot be determined
+
+% [T5 | Frequency Response (Miller) | Moderate | Missing:N | Directional:Y | Approx:3rd] -- BODE/FREQ #2
+\textbf{48.} In a common-emitter stage, the effective input (Miller) capacitance is $C_{in}=C_\pi+C_\mu(1+|A_v|)$, and it forms the high-frequency input pole. If the collector-base capacitance $C_\mu$ is increased (for example, by a slower device), what happens to the upper cutoff frequency $f_H$? \\
+\textbf{(A)} it increases \quad \textbf{(B)} it decreases \quad \textbf{(C)} it remains the same \quad \textbf{(D)} it cannot be determined
+
+% [T5 | Frequency Response (Bode) | Difficult | Missing:N | Directional:N | Approx:N/A] -- BODE/FREQ #3
+\textbf{49.} An amplifier's transfer function has poles at \SI{100}{\hertz} and \SI{10}{\kilo\hertz} and a zero at \SI{1}{\kilo\hertz}. What is the slope of the Bode magnitude plot in the decade between \SI{1}{\kilo\hertz} and \SI{10}{\kilo\hertz}? \\
+\textbf{(A)} $-20$~dB/decade \quad \textbf{(B)} $-40$~dB/decade \quad \textbf{(C)} $0$~dB/decade \quad \textbf{(D)} $+20$~dB/decade
+
+% [T5 | Frequency Response (Bode) | Difficult | Missing:N | Directional:N | Approx:N/A] -- BODE/FREQ #4
+\textbf{50.} A single-pole amplifier has an upper $-3$\,dB frequency $f_H$. At a frequency one full decade above $f_H$, by how many dB has the voltage gain decreased relative to its midband value? \\
+\textbf{(A)} $-3$~dB \quad \textbf{(B)} $-20$~dB \quad \textbf{(C)} $-40$~dB \quad \textbf{(D)} $-23$~dB
+
+% [T5 | Cascade Connections | Moderate | Missing:N | Directional:Y | Approx:N/A] -- BODE/FREQ #5
+\textbf{51.} Two identical single-pole amplifier stages, each having an upper cutoff frequency $f_H$, are cascaded so that the overall gain is the product of the stage gains. Relative to a single stage, what happens to the overall midband gain and to the overall $-3$\,dB bandwidth? \\
+\textbf{(A)} gain increases, bandwidth unchanged \quad \textbf{(B)} gain unchanged, bandwidth decreases \\
+\textbf{(C)} gain increases, bandwidth decreases \quad \textbf{(D)} gain increases, bandwidth increases
+
+% [T5 | Cascode Connection | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{52.} A cascode amplifier places a common-base stage on top of a common-emitter stage. It achieves a much wider bandwidth than a single common-emitter stage primarily because: \\
+\textbf{(A)} the low input resistance ($\approx 1/g_m$) of the common-base stage suppresses the Miller multiplication of $C_\mu$ in the CE stage \\
+\textbf{(B)} the overall voltage gain is greatly reduced \\
+\textbf{(C)} the output resistance of the amplifier is lowered \\
+\textbf{(D)} the base--emitter capacitance $C_\pi$ is physically eliminated
+
+% [T5 | Current Mirrors | Moderate | Missing:N | Directional:N | Approx:N/A]
+\textbf{53.} A basic two-transistor BJT current mirror has a reference current $I_{ref}=\SI{1}{\milli\ampere}$ and matched transistors with $\beta=50$. Accounting for the base-current error, $I_{out}=I_{ref}/(1+2/\beta)$, what is the output current? \\
+\textbf{(A)} \SI{0.962}{\milli\ampere} \quad \textbf{(B)} \SI{1.0}{\milli\ampere} \quad \textbf{(C)} \SI{0.980}{\milli\ampere} \quad \textbf{(D)} \SI{1.04}{\milli\ampere}
+
+% [T5 | Operational Amplifiers | Easy | Missing:N | Directional:N | Approx:ideal op-amp]
+\textbf{54.} An ideal operational amplifier is configured as a non-inverting amplifier: the feedback resistor $R_f=\SI{90}{\kilo\ohm}$ connects the output to the inverting input, and $R_1=\SI{10}{\kilo\ohm}$ connects the inverting input to ground. What is the closed-loop voltage gain? \\
+\textbf{(A)} 9 \quad \textbf{(B)} $-9$ \quad \textbf{(C)} 10 \quad \textbf{(D)} $-10$
+
+% [T5 | Operational Amplifiers | Moderate | Missing:N | Directional:Y | Approx:N/A]
+\textbf{55.} An operational amplifier has a fixed slew rate $SR$. Its full-power bandwidth for an undistorted sinusoid is $f_{FP}=SR/(2\pi V_{peak})$. If the required peak output amplitude $V_{peak}$ is increased, what happens to the full-power bandwidth? \\
+\textbf{(A)} it increases \quad \textbf{(B)} it decreases \quad \textbf{(C)} it remains the same \quad \textbf{(D)} it cannot be determined
+
+% [T5 | Feedback Systems | Easy | Missing:N | Directional:N | Approx:N/A]
+\textbf{56.} A negative-feedback amplifier has an open-loop gain $A=1000$ and a feedback factor $\beta_f=0.1$. What is the closed-loop gain $A_f=A/(1+A\beta_f)$? \\
+\textbf{(A)} 100 \quad \textbf{(B)} 11 \quad \textbf{(C)} 0.99 \quad \textbf{(D)} 9.90
+
+% [T5 | Feedback Systems | Moderate | Missing:N | Directional:Y | Approx:N/A]
+\textbf{57.} In a voltage-series (series-shunt) feedback amplifier, the feedback fraction $\beta_f$ is increased while the open-loop gain stays the same. What happens to the closed-loop gain, the input resistance, and the closed-loop bandwidth, respectively? \\
+\textbf{(A)} gain decreases, input resistance increases, bandwidth increases \\
+\textbf{(B)} gain increases, input resistance decreases, bandwidth decreases \\
+\textbf{(C)} gain decreases, input resistance decreases, bandwidth increases \\
+\textbf{(D)} all three remain unchanged
+
+% [T5 | Active Filters | Easy | Missing:N | Directional:N | Approx:N/A]
+\textbf{58.} A first-order RC active low-pass filter has $R=\SI{1.6}{\kilo\ohm}$ and $C=\SI{0.1}{\micro\farad}$ setting the pole. What is the $-3$\,dB cutoff frequency $f_c$? \\
+\textbf{(A)} \SI{995}{\hertz} \quad \textbf{(B)} \SI{1.59}{\kilo\hertz} \quad \textbf{(C)} \SI{100}{\hertz} \quad \textbf{(D)} \SI{10}{\kilo\hertz}
+
+% [T5 | Oscillators (Colpitts) | Difficult | Missing:Y | Directional:N | Approx:Barkhausen assumed]
+\textbf{59.} A Colpitts oscillator uses a tank with $L=\SI{100}{\micro\henry}$ and two capacitors $C_1=\SI{100}{\pico\farad}$ and $C_2=\SI{100}{\pico\farad}$ in series across the inductor. Assuming the Barkhausen criterion is satisfied, what is the frequency of oscillation? \\
+\textbf{(A)} \SI{1.59}{\mega\hertz} \quad \textbf{(B)} \SI{3.18}{\mega\hertz} \quad \textbf{(C)} \SI{2.25}{\mega\hertz} \quad \textbf{(D)} \SI{4.50}{\mega\hertz}
+
+% [T5 | Oscillators (RC phase-shift) | Difficult | Missing:Y | Directional:N | Approx:Barkhausen assumed]
+\textbf{60.} An RC phase-shift oscillator uses three identical RC sections, each with $R=\SI{10}{\kilo\ohm}$ and $C=\SI{1}{\nano\farad}$. Using $f=1/(2\pi\sqrt{6}\,RC)$, what is the frequency of oscillation? \\
+\textbf{(A)} \SI{2.65}{\kilo\hertz} \quad \textbf{(B)} \SI{6.50}{\kilo\hertz} \quad \textbf{(C)} \SI{15.9}{\kilo\hertz} \quad \textbf{(D)} \SI{3.98}{\kilo\hertz}
+
+
+\section*{Topic 6: Electronic Systems and Design (Items 61--68)}
+
+% [T6 | SCR/Thyristors | Easy | Missing:N | Directional:N | Approx:N/A]
+\textbf{61.} A single SCR in a half-wave controlled rectifier is gated with a firing (delay) angle $\alpha=60^\circ$. Assuming the SCR conducts from the firing instant to the next zero crossing, what is the conduction angle? \\
+\textbf{(A)} $60^\circ$ \quad \textbf{(B)} $90^\circ$ \quad \textbf{(C)} $300^\circ$ \quad \textbf{(D)} $120^\circ$
+
+% [T6 | SCR/Thyristors | Moderate | Missing:N | Directional:Y | Approx:N/A]
+\textbf{62.} A half-wave SCR-controlled rectifier feeds a purely resistive load. The firing angle $\alpha$ is increased from $30^\circ$ to $90^\circ$. What happens to the average (DC) output voltage? \\
+\textbf{(A)} decreases \quad \textbf{(B)} increases \quad \textbf{(C)} remains the same \quad \textbf{(D)} cannot be determined
+
+% [T6 | Optoelectronic Devices | Moderate | Missing:N | Directional:N | Approx:N/A]
+\textbf{63.} A solar cell has an open-circuit voltage $V_{oc}=\SI{0.6}{\volt}$, a short-circuit current $I_{sc}=\SI{2}{\ampere}$, and a maximum power-point output $P_{max}=\SI{0.84}{\watt}$. What is its fill factor? \\
+\textbf{(A)} 0.84 \quad \textbf{(B)} 0.60 \quad \textbf{(C)} 0.70 \quad \textbf{(D)} 0.50
+
+% [T6 | Transducers / DAQ | Difficult | Missing:Y | Directional:N | Approx:N/A]
+\textbf{64.} A successive-approximation-register (SAR) ADC has a resolution of 12 bits and is clocked at \SI{2}{\mega\hertz}, taking one clock cycle per bit decision. What is its conversion time? \\
+\textbf{(A)} \SI{0.5}{\micro\second} \quad \textbf{(B)} \SI{6}{\micro\second} \quad \textbf{(C)} \SI{24}{\micro\second} \quad \textbf{(D)} \SI{1.22}{\milli\volt}
+
+% [T6 | PLC | Easy | Missing:N | Directional:N | Approx:N/A]
+\textbf{65.} Within one scan cycle of a programmable logic controller, the operations occur in which order? \\
+\textbf{(A)} input scan $\rightarrow$ program execution $\rightarrow$ output scan \\
+\textbf{(B)} program execution $\rightarrow$ input scan $\rightarrow$ output scan \\
+\textbf{(C)} output scan $\rightarrow$ input scan $\rightarrow$ program execution \\
+\textbf{(D)} input scan $\rightarrow$ output scan $\rightarrow$ program execution
+
+% [T6 | Building Management Systems | Easy | Missing:N | Directional:N | Approx:N/A]
+\textbf{66.} In a building management system, which open protocol is specifically standardized for the digital control of lighting drivers and electronic ballasts? \\
+\textbf{(A)} BACnet \quad \textbf{(B)} Modbus \quad \textbf{(C)} KNX \quad \textbf{(D)} DALI
+
+% [T6 | Building Management Systems | Moderate | Missing:N | Directional:Y | Approx:N/A]
+\textbf{67.} A loudspeaker is modeled as a point source radiating into free space (spherical spreading), for which $\text{SPL}=\text{SWL}-20\log_{10}(d)-11$ dB. If the listening distance $d$ from the source is doubled, what happens to the sound pressure level? \\
+\textbf{(A)} it increases by \SI{6}{\decibel} \quad \textbf{(B)} it decreases by \SI{6}{\decibel} \quad \textbf{(C)} it is unchanged \quad \textbf{(D)} it decreases by \SI{3}{\decibel}
+
+% [T6 | Building Management Systems | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{68.} A surveillance design must record one IP camera continuously at a constant bit rate of \SI{4}{\mega\bit\per\second}. Using the convention $\SI{1}{\giga\byte}=\SI{8000}{\mega\bit}$, how much storage is required for 24 hours of footage? \\
+\textbf{(A)} \SI{345.6}{\giga\byte} \quad \textbf{(B)} \SI{43.2}{\giga\byte} \quad \textbf{(C)} \SI{4.32}{\giga\byte} \quad \textbf{(D)} \SI{86.4}{\giga\byte}
+
+\section*{Topic 7: Logic Circuits and Switching Theory (Items 69--80)}
+
+% [T7 | Boolean Algebra | Easy | Missing:N | Directional:N | Approx:N/A]
+\textbf{69.} Applying DeMorgan's theorem, the complement of $F=A+BC$ is: \\
+\textbf{(A)} $A'+B'+C'$ \quad \textbf{(B)} $A'B'C'$ \quad \textbf{(C)} $A'(B'+C')$ \quad \textbf{(D)} $A+B'+C'$
+
+% [T7 | Boolean Algebra | Moderate | Missing:N | Directional:N | Approx:N/A]
+\textbf{70.} Simplify $F=AB+AB'+A'B$ to its minimal form. \\
+\textbf{(A)} $A$ \quad \textbf{(B)} $A+B$ \quad \textbf{(C)} $B$ \quad \textbf{(D)} $AB$
+
+% [T7 | Logic Gates | Easy | Missing:N | Directional:N | Approx:N/A]
+\textbf{71.} Which single gate type is functionally complete, i.e., able to realize any Boolean function using only copies of itself? \\
+\textbf{(A)} NAND \quad \textbf{(B)} AND \quad \textbf{(C)} OR \quad \textbf{(D)} XOR
+
+% [T7 | K-map Minimization | Moderate | Missing:N | Directional:N | Approx:N/A]
+\textbf{72.} A four-variable function $F(A,B,C,D)=\sum m(0,1,2,3)$ is minimized using a Karnaugh map. The simplest SOP expression is: \\
+\textbf{(A)} $A'C'$ \quad \textbf{(B)} $B'C'$ \quad \textbf{(C)} $A'D'$ \quad \textbf{(D)} $A'B'$
+
+% [T7 | K-map Minimization | Moderate | Missing:N | Directional:N | Approx:N/A]
+\textbf{73.} Minimize $F(A,B,C,D)=\sum m(0,2,8,10)$ using a Karnaugh map. The result is: \\
+\textbf{(A)} $B'D$ \quad \textbf{(B)} $A'C'$ \quad \textbf{(C)} $B'D'$ \quad \textbf{(D)} $BD'$
+
+% [T7 | K-map Minimization (don't-cares) | Moderate | Missing:N | Directional:N | Approx:N/A]
+\textbf{74.} Minimize $F(A,B,C,D)=\sum m(1,3,5,7)$ with don't-care conditions $d(9,11,13,15)$. The simplest SOP expression is: \\
+\textbf{(A)} $D$ \quad \textbf{(B)} $A'D$ \quad \textbf{(C)} $C+D$ \quad \textbf{(D)} $BD$
+
+% [T7 | K-map Minimization | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{75.} For $F(A,B,C,D)=\sum m(0,1,2,5,8,9,10)$, after full Karnaugh-map minimization, how many product (AND) terms appear in the minimal SOP expression? \\
+\textbf{(A)} 2 \quad \textbf{(B)} 3 \quad \textbf{(C)} 4 \quad \textbf{(D)} 5
+
+% [T7 | Sequential Logic | Easy | Missing:N | Directional:N | Approx:N/A]
+\textbf{76.} A JK flip-flop is clocked with both inputs held at $J=K=1$. On each active clock edge, the output: \\
+\textbf{(A)} holds its previous state \quad \textbf{(B)} sets to logic 1 \quad \textbf{(C)} resets to logic 0 \quad \textbf{(D)} toggles
+
+% [T7 | Sequential Logic | Moderate | Missing:N | Directional:N | Approx:N/A]
+\textbf{77.} What is the minimum number of flip-flops required to implement a modulo-10 (decade) counter? \\
+\textbf{(A)} 10 \quad \textbf{(B)} 3 \quad \textbf{(C)} 4 \quad \textbf{(D)} 5
+
+% [T7 | Sequential Logic | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{78.} A T flip-flop with characteristic equation $Q^{+}=T\oplus Q$ starts at $Q=0$. Its $T$ input receives the successive values $1,0,1,1$ over four consecutive clock edges. What is $Q$ after the fourth clock edge? \\
+\textbf{(A)} 1 \quad \textbf{(B)} 0 \quad \textbf{(C)} continuously toggling \quad \textbf{(D)} cannot be determined
+
+% [T7 | Algorithmic State Machine | Easy | Missing:N | Directional:N | Approx:N/A]
+\textbf{79.} In an ASM (algorithmic state machine) chart, the diamond-shaped box represents: \\
+\textbf{(A)} an unconditional (Moore) output asserted throughout a state \\
+\textbf{(B)} a state of the machine \\
+\textbf{(C)} the clock generator \\
+\textbf{(D)} a decision (test) based on input conditions that selects the next path
+
+% [T7 | Asynchronous Sequential Logic | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{80.} In a fundamental-mode asynchronous sequential circuit, two state variables attempt to change simultaneously in response to one input change, and the stable state finally reached depends on which variable changes first. This is known as: \\
+\textbf{(A)} a static hazard \quad \textbf{(B)} a critical race \quad \textbf{(C)} a non-critical race \quad \textbf{(D)} a dynamic hazard
+
+
+\section*{Topic 8: Microprocessor and Microcontroller Systems and Design (Items 81--92)}
+
+% [T8 | Microprocessor Unit | Easy | Missing:N | Directional:N | Approx:N/A]
+\textbf{81.} For each machine instruction, a microprocessor performs its operations in which sequence? \\
+\textbf{(A)} decode $\rightarrow$ fetch $\rightarrow$ execute \quad \textbf{(B)} execute $\rightarrow$ fetch $\rightarrow$ decode \\
+\textbf{(C)} fetch $\rightarrow$ decode $\rightarrow$ execute \quad \textbf{(D)} fetch $\rightarrow$ execute $\rightarrow$ decode
+
+% [T8 | Microprocessor Unit | Moderate | Missing:N | Directional:N | Approx:N/A] -- uP TIMING
+\textbf{82.} A microprocessor is clocked at \SI{4}{\mega\hertz}. A particular instruction takes 7 clock (T) states to complete. What is its execution time? \\
+\textbf{(A)} \SI{1.75}{\micro\second} \quad \textbf{(B)} \SI{28}{\micro\second} \quad \textbf{(C)} \SI{0.875}{\micro\second} \quad \textbf{(D)} \SI{7}{\micro\second}
+
+% [T8 | Microprocessor Unit | Difficult | Missing:N | Directional:N | Approx:N/A] -- uP THROUGHPUT
+\textbf{83.} A processor runs at a clock frequency of \SI{20}{\mega\hertz} and requires, on average, 4 clock cycles per instruction. What is its throughput, in MIPS? \\
+\textbf{(A)} 80 \quad \textbf{(B)} 20 \quad \textbf{(C)} 0.2 \quad \textbf{(D)} 5
+
+% [T8 | Memory Subsystem | Easy | Missing:N | Directional:N | Approx:N/A]
+\textbf{84.} A microprocessor has a 16-bit address bus and is byte-addressable. How many distinct memory locations can it directly address? \\
+\textbf{(A)} 16 \quad \textbf{(B)} 64K \quad \textbf{(C)} 32K \quad \textbf{(D)} 1M
+
+% [T8 | Memory Subsystem | Difficult | Missing:N | Directional:N | Approx:N/A] -- uP DECODING
+\textbf{85.} A system must provide \SI{64}{\kibi\byte} of memory built entirely from \SI{8}{\kibi\byte}$\times$8 RAM chips. How many chips are required, and how many high-order address lines must the chip-select decoder use? \\
+\textbf{(A)} 8 chips, 16 lines \quad \textbf{(B)} 4 chips, 2 lines \quad \textbf{(C)} 8 chips, 3 lines \quad \textbf{(D)} 16 chips, 4 lines
+
+% [T8 | I/O Subsystem | Easy | Missing:N | Directional:N | Approx:N/A]
+\textbf{86.} Which data-transfer method moves a block of data between an I/O device and memory with minimal per-word CPU involvement, by taking control of the system buses? \\
+\textbf{(A)} direct memory access (DMA) \quad \textbf{(B)} polled (programmed) I/O \quad \textbf{(C)} per-byte interrupt-driven I/O \quad \textbf{(D)} memory-mapped addressing
+
+% [T8 | I/O Subsystem | Moderate | Missing:N | Directional:Y | Approx:N/A]
+\textbf{87.} A UART frame uses 1 start bit, 8 data bits, no parity, and 1 stop bit. If the baud rate is doubled while the frame format is unchanged, what happens to the time required to transmit one character? \\
+\textbf{(A)} it doubles \quad \textbf{(B)} it is halved \quad \textbf{(C)} it is unchanged \quad \textbf{(D)} it is quadrupled
+
+% [T8 | ISA \& Assembly | Easy | Missing:N | Directional:N | Approx:N/A]
+\textbf{88.} On a microprocessor using a full descending stack, the PUSH operation: \\
+\textbf{(A)} stores the data, then increments the stack pointer \\
+\textbf{(B)} decrements the stack pointer, then stores the data \\
+\textbf{(C)} increments the stack pointer, then stores the data \\
+\textbf{(D)} stores the data, then decrements the stack pointer
+
+% [T8 | ISA \& Assembly | Difficult | Missing:N | Directional:N | Approx:N/A] -- uP TRACE
+\textbf{89.} A generic processor executes the following sequence, starting with the accumulator $\text{ACC}=0$:
+\begin{verbatim}
+   MOV ACC, #5    ; ACC <- 5
+   ADD ACC, #3    ; ACC <- ACC + 3
+   SHL ACC        ; shift left by 1 (ACC <- ACC x 2)
+   SUB ACC, #2    ; ACC <- ACC - 2
+\end{verbatim}
+What is the final value in ACC? \\
+\textbf{(A)} 6 \quad \textbf{(B)} 13 \quad \textbf{(C)} 14 \quad \textbf{(D)} 16
+
+% [T8 | Microcontrollers | Easy | Missing:N | Directional:N | Approx:N/A]
+\textbf{90.} The defining architectural distinction of a Harvard-architecture microcontroller versus a von Neumann machine is: \\
+\textbf{(A)} separate program and data memories accessed over separate buses \\
+\textbf{(B)} a single bus shared by program and data \\
+\textbf{(C)} the presence of an arithmetic-logic unit \\
+\textbf{(D)} the use of an accumulator register
+
+% [T8 | Microcontrollers | Moderate | Missing:Y | Directional:N | Approx:N/A] -- uP PWM/TIMER
+\textbf{91.} A microcontroller PWM peripheral is driven from a \SI{16}{\mega\hertz} clock through a prescaler of 8, and the timer counts up to a period value of 250 before reloading. Using $f_{PWM}=f_{clk}/(\text{prescaler}\times\text{period})$, what is the PWM output frequency? \\
+\textbf{(A)} \SI{64}{\kilo\hertz} \quad \textbf{(B)} \SI{2}{\kilo\hertz} \quad \textbf{(C)} \SI{500}{\hertz} \quad \textbf{(D)} \SI{8}{\kilo\hertz}
+
+% [T8 | Microcontrollers | Moderate | Missing:N | Directional:Y | Approx:N/A]
+\textbf{92.} In a successive-approximation ADC, the number of bits $n$ is increased while the ADC clock frequency is held constant. What happens to the resolution (the analog step size, i.e. one LSB) and to the total conversion time? \\
+\textbf{(A)} the step size decreases (finer resolution) and the conversion time increases \\
+\textbf{(B)} the step size increases and the conversion time decreases \\
+\textbf{(C)} both the step size and the conversion time increase \\
+\textbf{(D)} both the step size and the conversion time decrease
+
+\section*{Topic 9: Feedback and Control Systems (Items 93--100)}
+
+% [T9 | Block Diagram / SFG | Moderate | Missing:N | Directional:N | Approx:N/A]
+\textbf{93.} A single negative-feedback loop has a forward-path gain $G=10$ and a feedback-path gain $H=0.4$. What is the closed-loop transfer function $G/(1+GH)$? \\
+\textbf{(A)} 10 \quad \textbf{(B)} 0.2 \quad \textbf{(C)} 2 \quad \textbf{(D)} 2.5
+
+% [T9 | LTI Transient | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{94.} A second-order underdamped system has a damping ratio $\zeta=0.5$. What is the percent overshoot of its unit-step response, $\%OS=e^{-\pi\zeta/\sqrt{1-\zeta^{2}}}\times100\%$? \\
+\textbf{(A)} 16.3\% \quad \textbf{(B)} 9.5\% \quad \textbf{(C)} 25\% \quad \textbf{(D)} 4.3\%
+
+% [T9 | Modeling / Transfer Function | Easy | Missing:N | Directional:N | Approx:N/A]
+\textbf{95.} A first-order system has transfer function $H(s)=\dfrac{10}{s+5}$. What is its DC (zero-frequency) gain? \\
+\textbf{(A)} 10 \quad \textbf{(B)} 2 \quad \textbf{(C)} 5 \quad \textbf{(D)} 0.5
+
+% [T9 | Modeling / Transfer Function | Moderate | Missing:N | Directional:N | Approx:N/A]
+\textbf{96.} A system has transfer function $H(s)=\dfrac{100}{s^{2}+7s+12}$. Where are its poles located? \\
+\textbf{(A)} $-1,\,-12$ \quad \textbf{(B)} $-2,\,-6$ \quad \textbf{(C)} $+3,\,+4$ \quad \textbf{(D)} $-3,\,-4$
+
+% [T9 | Stability (Routh-Hurwitz) | Difficult | Missing:N | Directional:N | Approx:N/A]
+\textbf{97.} The characteristic equation of a feedback system is $s^{3}+3s^{2}+3s+(1+K)=0$. By the Routh-Hurwitz criterion, for what range of $K$ is the system stable? \\
+\textbf{(A)} $K>0$ \quad \textbf{(B)} $0<K<6$ \quad \textbf{(C)} $-1<K<8$ \quad \textbf{(D)} $K<8$ only
+
+% [T9 | Root Locus | Moderate | Missing:N | Directional:N | Approx:N/A]
+\textbf{98.} For the open-loop transfer function $KG(s)H(s)=\dfrac{K}{s(s+2)(s+4)}$, what is the centroid (the point where the root-locus asymptotes intersect the real axis)? \\
+\textbf{(A)} $-2$ \quad \textbf{(B)} $-3$ \quad \textbf{(C)} $-6$ \quad \textbf{(D)} $-1.5$
+
+% [T9 | Steady-State Error | Easy | Missing:N | Directional:Y | Approx:N/A]
+\textbf{99.} A unity-feedback control system is of Type 1 (one pure integrator in the open-loop transfer function). If the forward-path gain $K$ is increased, what happens to the steady-state error for a unit-step input? \\
+\textbf{(A)} it increases \quad \textbf{(B)} it decreases toward a nonzero value \quad \textbf{(C)} it remains zero \quad \textbf{(D)} it becomes infinite
+
+% [T9 | Steady-State / System Type | Difficult | Missing:N | Directional:Y | Approx:N/A]
+\textbf{100.} An additional pole at the origin (a pure integrator) is inserted into the open-loop transfer function of a unity-feedback system. What happens to the system type number and to the steady-state error for a ramp input? \\
+\textbf{(A)} the type decreases and the ramp error increases \\
+\textbf{(B)} the system type increases by one and the steady-state ramp error decreases \\
+\textbf{(C)} the type is unchanged and the error is unchanged \\
+\textbf{(D)} the type increases but the ramp error increases
+
+
+\newpage
+%==============================================================
+\section*{SECTION 2 --- ANSWER KEY}
+%==============================================================
+
+{\small
+\begin{longtable}{c c c l l}
+\toprule
+\textbf{Item} & \textbf{Ans} & \textbf{Diff.} & \textbf{Topic} & \textbf{Item Type} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Item} & \textbf{Ans} & \textbf{Diff.} & \textbf{Topic} & \textbf{Item Type} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\textit{continued on next page}}\\
+\endfoot
+\bottomrule
+\endlastfoot
+1  & B & E & T1 DC Circuits      & Circuit Analysis \\
+2  & C & M & T1 DC Circuits      & Circuit Analysis \\
+3  & A & E & T1 DC Circuits      & Matrix \\
+4  & D & M & T1 DC Circuits      & Matrix \\
+5  & B & D & T1 DC Circuits      & Matrix \\
+6  & B & E & T1 DC Circuits      & Directional \\
+7  & C & M & T1 DC Circuits      & Circuit Analysis \\
+8  & B & D & T1 DC Circuits      & Circuit Analysis \\
+9  & B & M & T1 DC Circuits      & Directional \\
+10 & D & E & T1 DC Circuits      & Circuit Analysis \\
+11 & C & M & T1 DC Circuits      & Circuit Analysis \\
+12 & A & D & T1 DC Circuits      & Circuit Analysis \\
+13 & A & E & T2 AC Circuits      & Directional \\
+14 & D & M & T2 AC Circuits      & Circuit Analysis \\
+15 & B & D & T2 AC Circuits      & Matrix \\
+16 & A & E & T2 AC Circuits      & Directional \\
+17 & A & M & T2 AC Circuits      & Circuit Analysis \\
+18 & B & E & T2 AC Circuits      & Directional \\
+19 & B & M & T2 AC Circuits      & Directional \\
+20 & B & E & T2 AC Circuits      & Directional \\
+21 & A & M & T2 AC Circuits      & Circuit Analysis \\
+22 & D & M & T2 AC Circuits      & Two-Port \\
+23 & B & D & T2 AC Circuits      & Two-Port \\
+24 & C & D & T2 AC Circuits      & Two-Port \\
+25 & C & D & T3 Electromagnetics & Circuit Analysis \\
+26 & A & D & T3 Electromagnetics & Circuit Analysis \\
+27 & D & D & T3 Electromagnetics & Circuit Analysis \\
+28 & B & D & T3 Electromagnetics & Circuit Analysis \\
+29 & C & D & T3 Electromagnetics & Circuit Analysis \\
+30 & A & D & T3 Electromagnetics & Circuit Analysis \\
+31 & D & D & T3 Electromagnetics & Circuit Analysis \\
+32 & B & D & T3 Electromagnetics & Circuit Analysis \\
+33 & B & E & T4 Devices          & Circuit Analysis \\
+34 & C & M & T4 Devices          & Circuit Analysis \\
+35 & A & D & T4 Devices          & Circuit Analysis \\
+36 & D & M & T4 Devices          & Approximation \\
+37 & C & E & T4 Devices          & Circuit Analysis \\
+38 & B & M & T4 Devices          & Directional \\
+39 & B & M & T4 Devices          & Two-Port \\
+40 & D & D & T4 Devices          & Circuit Analysis \\
+41 & C & E & T4 Devices          & Circuit Analysis \\
+42 & A & M & T4 Devices          & Circuit Analysis \\
+43 & B & E & T4 Devices          & Circuit Analysis \\
+44 & D & M & T4 Devices          & Circuit Analysis \\
+45 & C & D & T4 Devices          & Directional \\
+46 & A & D & T4 Devices          & Circuit Analysis \\
+47 & B & E & T5 Ckt Analysis/Design & Directional \\
+48 & B & M & T5 Ckt Analysis/Design & Directional \\
+49 & C & D & T5 Ckt Analysis/Design & Bode \\
+50 & B & D & T5 Ckt Analysis/Design & Bode \\
+51 & C & M & T5 Ckt Analysis/Design & Directional \\
+52 & A & D & T5 Ckt Analysis/Design & Conceptual \\
+53 & A & M & T5 Ckt Analysis/Design & Approximation \\
+54 & C & E & T5 Ckt Analysis/Design & Circuit Analysis \\
+55 & B & M & T5 Ckt Analysis/Design & Directional \\
+56 & D & E & T5 Ckt Analysis/Design & Circuit Analysis \\
+57 & A & M & T5 Ckt Analysis/Design & Directional \\
+58 & A & E & T5 Ckt Analysis/Design & Circuit Analysis \\
+59 & C & D & T5 Ckt Analysis/Design & Circuit Analysis \\
+60 & B & D & T5 Ckt Analysis/Design & Circuit Analysis \\
+61 & D & E & T6 Systems/Design    & Conceptual \\
+62 & A & M & T6 Systems/Design    & Directional \\
+63 & C & M & T6 Systems/Design    & Circuit Analysis \\
+64 & B & D & T6 Systems/Design    & Circuit Analysis \\
+65 & A & E & T6 Systems/Design    & Conceptual \\
+66 & D & E & T6 Systems/Design    & Conceptual \\
+67 & B & M & T6 Systems/Design    & Directional \\
+68 & B & D & T6 Systems/Design    & Circuit Analysis \\
+69 & C & E & T7 Logic Circuits    & Conceptual \\
+70 & B & M & T7 Logic Circuits    & Conceptual \\
+71 & A & E & T7 Logic Circuits    & Conceptual \\
+72 & D & M & T7 Logic Circuits    & Conceptual \\
+73 & C & M & T7 Logic Circuits    & Conceptual \\
+74 & A & M & T7 Logic Circuits    & Conceptual \\
+75 & B & D & T7 Logic Circuits    & Conceptual \\
+76 & D & E & T7 Logic Circuits    & Conceptual \\
+77 & C & M & T7 Logic Circuits    & Conceptual \\
+78 & A & D & T7 Logic Circuits    & $\mu$P Trace \\
+79 & D & E & T7 Logic Circuits    & Conceptual \\
+80 & B & D & T7 Logic Circuits    & Conceptual \\
+81 & C & E & T8 Microprocessors   & Conceptual \\
+82 & A & M & T8 Microprocessors   & $\mu$P Timing \\
+83 & D & D & T8 Microprocessors   & $\mu$P Timing \\
+84 & B & E & T8 Microprocessors   & Conceptual \\
+85 & C & D & T8 Microprocessors   & $\mu$P Memory Decode \\
+86 & A & E & T8 Microprocessors   & Conceptual \\
+87 & B & M & T8 Microprocessors   & Directional \\
+88 & B & E & T8 Microprocessors   & Conceptual \\
+89 & C & D & T8 Microprocessors   & $\mu$P Trace \\
+90 & A & E & T8 Microprocessors   & Conceptual \\
+91 & D & M & T8 Microprocessors   & $\mu$P Timing \\
+92 & A & M & T8 Microprocessors   & Directional \\
+93 & C & M & T9 Control Systems   & Circuit Analysis \\
+94 & A & D & T9 Control Systems   & Circuit Analysis \\
+95 & B & E & T9 Control Systems   & Circuit Analysis \\
+96 & D & M & T9 Control Systems   & Circuit Analysis \\
+97 & C & D & T9 Control Systems   & Circuit Analysis \\
+98 & A & M & T9 Control Systems   & Circuit Analysis \\
+99 & C & E & T9 Control Systems   & Directional \\
+100& B & D & T9 Control Systems   & Directional \\
+\end{longtable}
+}
+
+\paragraph{Gate audit (self-check).}
+Total items: 100. Difficulty (per-topic mandate): 30 Easy / 36 Moderate / 34 Difficult.
+\textbf{Directional} (20): 6, 9, 13, 16, 18, 19, 20, 38, 45, 47, 48, 51, 55, 57, 62, 67, 87, 92, 99, 100.
+\textbf{Apparently-missing-information} (15): 22, 33, 35, 37, 39, 41, 43, 44, 46, 53, 54, 59, 60, 64, 84 (plus 91).
+\textbf{Approximation-tier} ($\ge 8$): 33, 34, 35, 36, 37, 41, 43, 44, 54 --- with \textbf{boundary} cases 36 and 53.
+\textbf{Two-port} (4): 22, 23, 24, 39 --- conversion = 23, ABCD cascade = 24.
+\textbf{Mesh/Node matrix} (4): 3 (nodal), 4 (mesh), 5 (3-mesh), 15 (AC mesh).
+\textbf{$\mu$P quantitative} (4): 82 (timing), 85 (memory decode), 89 (trace), 91 (PWM/timer).
+\textbf{Bode / frequency response} (5): 47, 48, 49, 50, 51.
+\textbf{Electromagnetics}: items 25--32 are all Difficult.
+
+
+\newpage
+%==============================================================
+\section*{SECTION 3 --- COMPLETE SOLUTIONS}
+%==============================================================
+
+\subsection*{Solution to Item 1}
+\textbf{Asked:} each resistor of the Y equivalent of a balanced $\Delta$ of three \SI{9}{\ohm} resistors.\\
+\textbf{Circuit Reconstruction:} three resistors forming a closed triangle among $a,b,c$; the Y has one resistor from each terminal to a common star point.\\
+For a balanced delta, $R_Y=\dfrac{R_\Delta\cdot R_\Delta}{R_\Delta+R_\Delta+R_\Delta}=\dfrac{9\cdot 9}{27}=\SI{3}{\ohm}.$\\
+\textbf{Trap Analysis:} (D) \SI{27}{\ohm} is the denominator sum; (C) \SI{9}{\ohm} forgets the transformation; (A) halves incorrectly.\\
+\textbf{Shortcut:} balanced delta $\Rightarrow R_Y=R_\Delta/3$.
+
+\subsection*{Solution to Item 2}
+\textbf{Asked:} current in $R_3$.\\
+\textbf{Circuit Reconstruction:} $R_1$ in series with ($R_2\parallel R_3$) across \SI{12}{\volt}.\\
+$R_2\parallel R_3=\dfrac{6\cdot12}{18}=\SI{4}{\ohm}$; $R_T=4+4=\SI{8}{\ohm}$; $I_T=12/8=\SI{1.5}{\ampere}$.\\
+Voltage across the pair $=1.5\times4=\SI{6}{\volt}$, so $I_{R_3}=6/12=\SI{0.5}{\ampere}.$\\
+\textbf{Trap Analysis:} (A) \SI{1.0}{\ampere} is $I_{R_2}$; (D) \SI{1.5}{\ampere} is $I_T$; (B) misapplies the divider.\\
+\textbf{Shortcut:} current divider $I_{R_3}=I_T\dfrac{R_2}{R_2+R_3}=1.5\cdot\frac{6}{18}=\SI{0.5}{\ampere}.$
+
+\subsection*{Solution to Item 3}
+\textbf{Asked:} $V_2$ from the nodal matrix.\\
+\textbf{Circuit Reconstruction:} node 1 has \SI{3}{\ampere} injected; \SI{0.5}{\siemens} to ground, \SI{0.5}{\siemens} to node 2; node 2 has \SI{0.5}{\siemens} to ground.\\
+\[
+[Y]=\begin{bmatrix}1 & -0.5\\ -0.5 & 1\end{bmatrix},\quad [I]=\begin{bmatrix}3\\0\end{bmatrix},\quad \det=1-0.25=0.75.
+\]
+$V_2=\dfrac{1}{0.75}\det\begin{bmatrix}1 & 3\\ -0.5 & 0\end{bmatrix}=\dfrac{0-(3)(-0.5)}{0.75}=\dfrac{1.5}{0.75}=\SI{2}{\volt}.$ (and $V_1=\SI{4}{\volt}$).\\
+\textbf{Trap Analysis:} (B) \SI{4}{\volt} is $V_1$; others drop the off-diagonal coupling.\\
+\textbf{Shortcut:} ladder divider --- node 1 sees $0.5+ (0.5\parallel \text{path})$; $V_2=V_1/2$.
+
+\subsection*{Solution to Item 4}
+\textbf{Asked:} $I_2$ by Cramer's rule.\\
+\textbf{Circuit Reconstruction:} mesh 1 (\SI{10}{\volt}, $R_1=\SI{2}{\ohm}$, shared $R_3=\SI{4}{\ohm}$); mesh 2 (shared $R_3$, $R_2=\SI{2}{\ohm}$).\\
+\[
+\begin{bmatrix}6 & -4\\ -4 & 6\end{bmatrix}\!\begin{bmatrix}I_1\\ I_2\end{bmatrix}=\begin{bmatrix}10\\0\end{bmatrix},\quad \det=36-16=20.
+\]
+$I_2=\dfrac{1}{20}\det\begin{bmatrix}6 & 10\\ -4 & 0\end{bmatrix}=\dfrac{0-(10)(-4)}{20}=\dfrac{40}{20}=\SI{2}{\ampere}.$\\
+\textbf{Trap Analysis:} (A) \SI{3}{\ampere} is $I_1$; sign slips give the rest.\\
+\textbf{Shortcut:} symmetric matrix; $I_1=3$, $I_2=2$ A.
+
+\subsection*{Solution to Item 5}
+\textbf{Asked:} source current $I_1$.\\
+\textbf{Circuit Reconstruction:} three-mesh ladder; only mesh 1 carries the \SI{10}{\volt} source.\\
+$\det[Z]=6(35-9)-(-2)(-10-0)=156-20=136.$\\
+$I_1=\dfrac{1}{136}\det\!\begin{bmatrix}10 & -2 & 0\\ 0 & 7 & -3\\ 0 & -3 & 5\end{bmatrix}=\dfrac{10(35-9)}{136}=\dfrac{260}{136}=\SI{1.91}{\ampere}.$\\
+\textbf{Trap Analysis:} (C) \SI{2.5}{\ampere} ignores mesh coupling ($10/4$); (A),(D) use wrong minors.\\
+\textbf{Shortcut:} expand the numerator along its first column --- only the top-left $10$ survives.
+
+\subsection*{Solution to Item 6}
+\textbf{Asked (Directional):} effect on load power when $R_L$ rises above $R_\text{th}$.\\
+\textbf{Directional Reasoning:} $P_L=\dfrac{V_\text{th}^2R_L}{(R_\text{th}+R_L)^2}$ peaks exactly at $R_L=R_\text{th}$. Moving $R_L$ to either side of the match reduces $P_L$. Increasing $R_L$ beyond \SI{50}{\ohm} therefore \emph{decreases} the delivered power.\\
+\textbf{Trap Analysis:} (A) confuses ``more resistance $\to$ more power''; (C) ignores the parabola; (D) ``cannot be determined'' is the deliberate trap --- it can.\\
+\textbf{Shortcut:} the max-power curve is symmetric on a log axis about $R_L=R_\text{th}$.
+
+\subsection*{Solution to Item 7}
+\textbf{Asked:} $V_\text{th}$ at $A$--$B$.\\
+\textbf{Circuit Reconstruction:} open-circuit $\Rightarrow$ no load current; $R_1$--$R_2$ act as a divider.\\
+$V_\text{th}=12\cdot\dfrac{6}{3+6}=\SI{8}{\volt}.$ (also $R_\text{th}=3\parallel6=\SI{2}{\ohm}$.)\\
+\textbf{Trap Analysis:} (A) \SI{12}{\volt} forgets the divider; (B),(D) invert the ratio.\\
+\textbf{Shortcut:} open-circuit voltage = divider output.
+
+\subsection*{Solution to Item 8}
+\textbf{Asked:} downward current in $R_3$ (superposition).\\
+\textbf{Circuit Reconstruction:} top node $N$; three legs to ground (12\,V--2\,$\Omega$, 8\,V--2\,$\Omega$, 4\,$\Omega$).\\
+Node equation: $\dfrac{V-12}{2}+\dfrac{V}{4}+\dfrac{V-8}{2}=0\Rightarrow 5V=40\Rightarrow V=\SI{8}{\volt}$, so $I_{R_3}=8/4=\SI{2}{\ampere}.$\\
+By superposition: \SI{12}{\volt} alone $\to 1.2$ A; \SI{8}{\volt} alone $\to 0.8$ A; sum $=\SI{2}{\ampere}$.\\
+\textbf{Trap Analysis:} (A),(C) are the individual contributions left unsummed; (D) is a branch current.\\
+\textbf{Shortcut:} one node equation beats two superposition passes.
+
+\subsection*{Solution to Item 9}
+\textbf{Asked (Directional):} effect of larger $R$ on $\tau$ and charging speed.\\
+\textbf{Directional Reasoning:} $\tau=RC$. Larger $R\Rightarrow$ larger $\tau\Rightarrow$ $v_C(t)=V_f(1-e^{-t/\tau})$ rises more slowly toward $V_f$.\\
+\textbf{Trap Analysis:} (D) couples a larger $\tau$ with faster charging (contradiction); (A) inverts the relation; (C) ignores $R$ entirely.\\
+\textbf{Shortcut:} $\tau\propto R$; bigger $\tau$ = lazier exponential.
+
+\subsection*{Solution to Item 10}
+\textbf{Asked:} total resistance.\\
+$R_2\parallel R_3=20\parallel20=\SI{10}{\ohm}$; $R_T=10+10=\SI{20}{\ohm}.$\\
+\textbf{Trap Analysis:} (A) \SI{30}{\ohm} adds all in series; (B) \SI{50}{\ohm} adds all; (C) \SI{10}{\ohm} forgets $R_1$.\\
+\textbf{Shortcut:} equal parallel resistors halve.
+
+\subsection*{Solution to Item 11}
+\textbf{Asked:} current in the \SI{3}{\ohm} branch from a \SI{6}{\ampere} source.\\
+Conductances: $G_2=\tfrac12$, $G_3=\tfrac13$, $G_6=\tfrac16$; $\sum G=1$ S. $I_{3\Omega}=6\cdot\dfrac{1/3}{1}=\SI{2}{\ampere}.$\\
+\textbf{Trap Analysis:} (A) \SI{3}{\ampere} is the \SI{2}{\ohm} branch; (D) \SI{6}{\ampere} is the total.\\
+\textbf{Shortcut:} parallel current divides in proportion to conductance.
+
+\subsection*{Solution to Item 12}
+\textbf{Asked:} maximum power into matched $R_L$.\\
+\textbf{Circuit Reconstruction:} Th\'evenin seen by $R_L$ (at node $A$): deactivate source $\Rightarrow R_\text{th}=6\parallel12=\SI{4}{\ohm}$; $V_\text{th}=24\cdot\frac{12}{18}=\SI{16}{\volt}.$\\
+$P_{max}=\dfrac{V_\text{th}^2}{4R_\text{th}}=\dfrac{256}{16}=\SI{16}{\watt}.$\\
+\textbf{Trap Analysis:} (D) \SI{10.7}{\watt} uses $V_\text{th}^2/(R_\text{th}+R_L)$ with mismatched load; (B),(C) misplace factors.\\
+\textbf{Shortcut:} matched load $\Rightarrow P_{max}=V_\text{th}^2/4R_\text{th}$.
+
+
+\subsection*{Solution to Item 13}
+\textbf{Asked (Directional):} effect of higher frequency on $|Z|$ of series $RL$.\\
+\textbf{Directional Reasoning:} $|Z|=\sqrt{R^2+(\omega L)^2}$. As $\omega\uparrow$, $\omega L\uparrow$, so $|Z|$ \emph{increases}.\\
+\textbf{Trap Analysis:} (B) is the capacitive behavior; (C) ignores reactance; (D) is solvable.\\
+\textbf{Shortcut:} inductive reactance grows with frequency.
+
+\subsection*{Solution to Item 14}
+\textbf{Asked:} current phasor for $\mathbf Z=30+j40$.\\
+$|\mathbf Z|=\sqrt{30^2+40^2}=\SI{50}{\ohm}$, $\angle\mathbf Z=53.13^\circ$. $\mathbf I=\dfrac{100\angle0^\circ}{50\angle53.13^\circ}=2\angle{-53.13^\circ}$ A.\\
+\textbf{Trap Analysis:} (A) wrong sign of angle (forgets current lags an inductive load); (B),(C) wrong magnitude.\\
+\textbf{Shortcut:} current angle $=-\angle\mathbf Z$ for a voltage at $0^\circ$.
+
+\subsection*{Solution to Item 15}
+\textbf{Asked:} $|I_1|$ from the complex mesh matrix.\\
+$\det[Z]=(10)(5+j5)-(-j5)(-j5)=50+j50-(-25)=75+j50.$\\
+$I_1=\dfrac{(10)(5+j5)-0}{75+j50}=\dfrac{50+j50}{75+j50}=\dfrac{70.71\angle45^\circ}{90.14\angle33.69^\circ}=0.784\angle11.3^\circ$ A.\\
+$|I_1|\approx\SI{0.78}{\ampere}.$\\
+\textbf{Trap Analysis:} (A) drops the $j^2$ sign in the determinant; (C),(D) misuse magnitudes.\\
+\textbf{Shortcut:} note $(-j5)^2=-25$ \emph{adds} to the determinant.
+
+\subsection*{Solution to Item 16}
+\textbf{Asked (Directional):} effect of higher frequency on $|Y|$ of parallel $RC$.\\
+\textbf{Directional Reasoning:} $|Y|=\sqrt{G^2+(\omega C)^2}$. As $\omega\uparrow$, susceptance $\omega C\uparrow$, so $|Y|$ \emph{increases} (the capacitor admits more current).\\
+\textbf{Trap Analysis:} (B) confuses admittance with impedance; (C) ignores $B$.\\
+\textbf{Shortcut:} capacitive susceptance rises with frequency.
+
+\subsection*{Solution to Item 17}
+\textbf{Asked:} equivalent parallel resistance of series $R=3,\ X_L=4$.\\
+$R_p=\dfrac{R^2+X^2}{R}=\dfrac{9+16}{3}=\SI{8.33}{\ohm}.$\\
+\textbf{Trap Analysis:} (C) \SI{6.25}{\ohm} is $X_p=(R^2+X^2)/X$; (D) \SI{5}{\ohm} is $|Z|$.\\
+\textbf{Shortcut:} $R_p=|Z|^2/R$.
+
+\subsection*{Solution to Item 18}
+\textbf{Asked (Directional):} effect of larger $L$ on $\omega_0$.\\
+\textbf{Directional Reasoning:} $\omega_0=1/\sqrt{LC}$. Larger $L\Rightarrow$ larger $\sqrt{LC}\Rightarrow$ smaller $\omega_0$: it \emph{decreases}.\\
+\textbf{Trap Analysis:} (A) inverts the root dependence; (C) ignores $L$.\\
+\textbf{Shortcut:} $\omega_0\propto L^{-1/2}$.
+
+\subsection*{Solution to Item 19}
+\textbf{Asked (Directional):} effect of smaller $R$ on $Q$ and $BW$ in series RLC.\\
+\textbf{Directional Reasoning:} $Q=\omega_0L/R$ --- smaller $R\Rightarrow Q$ \emph{increases}. $BW=\omega_0/Q$ --- larger $Q\Rightarrow BW$ \emph{decreases} (sharper, more selective).\\
+\textbf{Trap Analysis:} (C),(D) move $Q$ and $BW$ in the same direction (they are inverse).\\
+\textbf{Shortcut:} high-$Q$ = narrowband.
+
+\subsection*{Solution to Item 20}
+\textbf{Asked (Directional):} effect of larger $\theta$ on PF and $P$ at fixed $S$.\\
+\textbf{Directional Reasoning:} $\mathrm{PF}=\cos\theta$ decreases as $\theta$ grows; $P=S\cos\theta$ therefore also \emph{decreases}. Both decrease.\\
+\textbf{Trap Analysis:} (C),(D) hold one constant; only (B) is consistent.\\
+\textbf{Shortcut:} more reactive $\Rightarrow$ less real power for the same VA.
+
+\subsection*{Solution to Item 21}
+\textbf{Asked:} capacitive reactive power (kVAR) to reach unity PF.\\
+$\theta_1=\cos^{-1}0.6=53.13^\circ$, $\tan\theta_1=1.333$. $Q_1=P\tan\theta_1=10\times1.333=\num{13.3}$~kVAR. For unity PF, the capacitor must supply all of it: $Q_C=\num{13.3}$~kVAR.\\
+\textbf{Missing Information Supplied:} unity target $\Rightarrow$ final reactive power $=0$; line voltage/frequency are distractors.\\
+\textbf{Trap Analysis:} (C) \num{16.7}~kVAR is $S=P/\mathrm{PF}$; (B),(D) use wrong trig.\\
+\textbf{Shortcut:} $Q_C=P(\tan\theta_1-\tan\theta_2)$ with $\theta_2=0$.
+
+\subsection*{Solution to Item 22}
+\textbf{Asked:} $Z_{11}$ of a T-network (open-circuit test).\\
+\textbf{Circuit Reconstruction:} $Z_a$ series, $Z_b$ shunt at center, $Z_c$ series to port 2.\\
+\textbf{Missing Information Supplied:} $Z_{11}=V_1/I_1$ with $I_2=0$ (port 2 open) $\Rightarrow$ no current in $Z_c$, so $Z_{11}=Z_a+Z_b=10+20=\SI{30}{\ohm}.$\\
+\textbf{Trap Analysis:} (A) \SI{20}{\ohm} is $Z_{12}=Z_b$; (B) \SI{25}{\ohm} is $Z_{22}$; (C) wrong series sum.\\
+\textbf{Shortcut:} open port 2 $\Rightarrow$ $Z_c$ carries no current.
+
+\subsection*{Solution to Item 23}
+\textbf{Asked:} $h_{11}$ from a Z-parameter set (conversion).\\
+$h_{11}=\dfrac{Z_{11}Z_{22}-Z_{12}Z_{21}}{Z_{22}}=\dfrac{(30)(25)-(20)(20)}{25}=\dfrac{750-400}{25}=\SI{14}{\ohm}.$\\
+\textbf{Trap Analysis:} (A) \SI{30}{\ohm} just copies $Z_{11}$; (C),(D) copy other entries.\\
+\textbf{Shortcut:} $h_{11}=\Delta Z/Z_{22}$, where $\Delta Z=\det[Z]$.
+
+\subsection*{Solution to Item 24}
+\textbf{Asked:} overall $B$ of two cascaded series-impedance two-ports.\\
+$[T_1][T_2]=\begin{bmatrix}1&5\\0&1\end{bmatrix}\begin{bmatrix}1&5\\0&1\end{bmatrix}=\begin{bmatrix}1&10\\0&1\end{bmatrix}\Rightarrow B=\SI{10}{\ohm}.$\\
+\textbf{Trap Analysis:} (B) \SI{25}{\ohm} multiplies the $B$'s; (A) keeps a single stage; (D) treats as shunt.\\
+\textbf{Shortcut:} cascaded series impedances simply add ($B_1+B_2$).
+
+
+\subsection*{Solution to Item 25}
+\textbf{Asked:} $E$ at \SI{0.3}{\meter} from a \SI{10}{\nano\coulomb} point charge.\\
+$E=\dfrac{kQ}{r^2}=\dfrac{(9\times10^9)(10\times10^{-9})}{0.3^2}=\dfrac{90}{0.09}=\SI{1000}{\volt\per\meter}.$\\
+\textbf{Trap Analysis:} (A) \SI{300}{\volt\per\meter} uses $r$ not $r^2$; (B) drops $k$; (D) squares wrongly.\\
+\textbf{Shortcut:} $E=kQ/r^2$ with $k=9\times10^9$.
+
+\subsection*{Solution to Item 26}
+\textbf{Asked:} $H$ at \SI{0.1}{\meter} from a long wire carrying \SI{10}{\ampere}.\\
+Amp\`ere: $H=\dfrac{I}{2\pi r}=\dfrac{10}{2\pi(0.1)}=\SI{15.9}{\ampere\per\meter}.$\\
+\textbf{Trap Analysis:} (D) \SI{1.59}{\ampere\per\meter} slips a decade; (C) drops $2\pi$.\\
+\textbf{Shortcut:} $H=I/(2\pi r)$ (note: $B=\mu_0 H$ if flux density were asked).
+
+\subsection*{Solution to Item 27}
+\textbf{Asked:} parallel-plate capacitance with dielectric.\\
+$C=\dfrac{\varepsilon_0\varepsilon_r A}{d}=\dfrac{(8.854\times10^{-12})(4)(0.01)}{10^{-3}}=\SI{354}{\pico\farad}.$\\
+\textbf{Trap Analysis:} (A) \SI{88.5}{\pico\farad} omits $\varepsilon_r$; (C) halves; (B) wrong decade.\\
+\textbf{Shortcut:} $C=\varepsilon_r\cdot(\varepsilon_0 A/d)$.
+
+\subsection*{Solution to Item 28}
+\textbf{Asked:} polarization $P$ in a dielectric.\\
+$P=\varepsilon_0(\varepsilon_r-1)E=(8.854\times10^{-12})(1.5)(200)=\SI{2.66}{\nano\coulomb\per\meter\squared}.$\\
+\textbf{Trap Analysis:} (A) \SI{4.43}{\nano\coulomb\per\meter\squared} is $D=\varepsilon_0\varepsilon_r E$; uses $\varepsilon_r$ instead of $(\varepsilon_r-1)$.\\
+\textbf{Shortcut:} $P=D-\varepsilon_0 E=\varepsilon_0(\varepsilon_r-1)E$.
+
+\subsection*{Solution to Item 29}
+\textbf{Asked:} coupling coefficient.\\
+$k=\dfrac{M}{\sqrt{L_1L_2}}=\dfrac{3}{\sqrt{16}}=0.75.$\\
+\textbf{Trap Analysis:} (B) 0.5 uses $\sqrt{L_1+L_2}$; (A) divides by $(L_1+L_2)$.\\
+\textbf{Shortcut:} geometric mean of the inductances in the denominator.
+
+\subsection*{Solution to Item 30}
+\textbf{Asked:} reluctance of a toroid.\\
+$\mathcal R=\dfrac{l}{\mu_0\mu_r A}=\dfrac{0.2}{(4\pi\times10^{-7})(1000)(4\times10^{-4})}=\dfrac{0.2}{5.03\times10^{-7}}=\SI{3.98e5}{\per\henry}.$\\
+\textbf{Trap Analysis:} (B) drops a factor of 4 (area); (C),(D) round $\mu_0$ poorly.\\
+\textbf{Shortcut:} $\mathcal R=l/(\mu A)$.
+
+\subsection*{Solution to Item 31}
+\textbf{Asked:} induced EMF (Faraday).\\
+$|\varepsilon|=N\dfrac{\Delta\Phi}{\Delta t}=100\cdot\dfrac{0.05-0.02}{0.1}=100(0.3)=\SI{30}{\volt}.$\\
+\textbf{Trap Analysis:} (A) \SI{3}{\volt} drops $N$; (C) multiplies an extra decade.\\
+\textbf{Shortcut:} $\varepsilon=N\,\Delta\Phi/\Delta t$ for a uniform rate.
+
+\subsection*{Solution to Item 32}
+\textbf{Asked:} skin depth in copper at \SI{1}{\mega\hertz}.\\
+$\delta=\dfrac{1}{\sqrt{\pi f\mu\sigma}}=\dfrac{1}{\sqrt{\pi(10^6)(4\pi\times10^{-7})(5.8\times10^7)}}=\dfrac{1}{1.51\times10^4}=\SI{66.1}{\micro\meter}.$\\
+\textbf{Trap Analysis:} (D) \SI{660}{\micro\meter} mis-roots; (A),(C) misuse $\mu$ or $\sigma$.\\
+\textbf{Shortcut:} copper rule of thumb $\delta\approx66/\sqrt{f_\text{MHz}}\ \mu\text{m}$.
+
+
+\subsection*{Solution to Item 33}
+\textbf{Asked:} DC output of a half-wave rectifier, $V_m=\SI{20}{\volt}$.\\
+\textbf{Approximation Applied:} ideal-diode (first) model --- the diode is a perfect switch, so the load sees the positive half-sinusoid unaltered.\\
+\textbf{Missing Information Supplied:} the stem omits the diode model; the standard board assumption is the ideal diode, giving $V_{dc}=V_m/\pi$.\\
+$V_{dc}=\dfrac{V_m}{\pi}=\dfrac{20}{\pi}=\SI{6.37}{\volt}.$\\
+\textbf{Trap Analysis:} (C) \SI{12.7}{\volt} is the full-wave value $2V_m/\pi$; (A) \SI{10}{\volt} is $V_m/2$.\\
+\textbf{Shortcut:} half-wave average $=V_m/\pi$.
+
+\subsection*{Solution to Item 34}
+\textbf{Asked:} most negative output level of the clamper.\\
+\textbf{Circuit Reconstruction:} series capacitor; diode from the junction to ground conducting on positive peaks $\Rightarrow$ a \emph{negative} clamp that pins the positive peak at $0$.\\
+\textbf{Approximation Applied:} ideal diode and large $C$ (negligible droop).\\
+The waveform shifts down so its $+10$\,V peak sits at $0$; it then swings down by the full peak-to-peak $20$\,V, reaching $\SI{-20}{\volt}.$\\
+\textbf{Trap Analysis:} (A) \SI{-10}{\volt} forgets the DC shift; (D) is the wrong clamp polarity.\\
+\textbf{Shortcut:} a clamper shifts; the swing ($2V_m$) is preserved.
+
+\subsection*{Solution to Item 35}
+\textbf{Asked:} Zener current.\\
+\textbf{Circuit Reconstruction:} $V_S$--$R_S$--node; Zener and $R_L$ both from node to ground.\\
+\textbf{Missing Information Supplied:} assume the Zener holds $V_Z=\SI{10}{\volt}$ (ideal-Zener model).\\
+$I_{R_S}=\dfrac{20-10}{200}=\SI{50}{\milli\ampere}$, $I_L=\dfrac{10}{1000}=\SI{10}{\milli\ampere}$, $I_Z=I_{R_S}-I_L=\SI{40}{\milli\ampere}.$\\
+\textbf{Trap Analysis:} (B) \SI{50}{\milli\ampere} forgets the load branch; (C) \SI{10}{\milli\ampere} is $I_L$.\\
+\textbf{Shortcut:} $I_Z=I_{R_S}-I_L$ (KCL at the node).
+
+\subsection*{Solution to Item 36}
+\textbf{Asked (Approximation boundary):} percent over-estimate of current when using the ideal model instead of the \SI{0.7}{\volt} model.\\
+\textbf{Approximation Applied / Boundary:} ideal $I=5/1000=\SI{5}{\milli\ampere}$; constant-drop $I=(5-0.7)/1000=\SI{4.3}{\milli\ampere}$.\\
+Error $=\dfrac{5-4.3}{4.3}\times100\%=16.3\%.$\\
+\textbf{Trap Analysis:} (A) 14\% normalizes to the wrong base ($0.7/5$); (B) 0\% ignores the drop; (C) halves.\\
+\textbf{Shortcut:} the ideal model errs most when $V_D$ is a large fraction of the source.
+
+\subsection*{Solution to Item 37}
+\textbf{Asked:} $g_m$ at $I_C=\SI{1}{\milli\ampere}$.\\
+\textbf{Missing Information Supplied:} ``room temperature'' $\Rightarrow V_T=\SI{26}{\milli\volt}$.\\
+$g_m=\dfrac{I_C}{V_T}=\dfrac{10^{-3}}{0.026}=\SI{38.5}{\milli\siemens}.$\\
+\textbf{Trap Analysis:} (A) \SI{26}{\milli\siemens} inverts the ratio; (D) uses $V_T=52$\,mV.\\
+\textbf{Shortcut:} $g_m\approx I_C/26\,\text{mV}=40I_C$ (with $I_C$ in mA).
+
+\subsection*{Solution to Item 38}
+\textbf{Asked (Directional):} removing the emitter bypass capacitor.\\
+\textbf{Circuit Reconstruction:} bypassed $R_E$ (midband short) vs.\ unbypassed $R_E$ in the small-signal model.\\
+\textbf{Directional Reasoning:} with $R_E$ unbypassed, $A_v\approx-R_C/R_E$ (degeneration) --- much smaller, so gain \emph{decreases}; input resistance at the base $\approx r_\pi+(1+\beta)R_E$ \emph{increases}.\\
+\textbf{Trap Analysis:} (A) swaps both; (C),(D) move them together.\\
+\textbf{Shortcut:} emitter degeneration trades gain for higher $R_\text{in}$ and stability.
+
+\subsection*{Solution to Item 39}
+\textbf{Asked:} voltage gain from CE $h$-parameters.\\
+\textbf{Missing Information Supplied:} with $h_{re}\approx0,\ h_{oe}\approx0$, the simplified two-port gain is $A_v=-h_{fe}R_L/h_{ie}$.\\
+$A_v=-\dfrac{(100)(2000)}{1100}=-182.$\\
+\textbf{Trap Analysis:} (A) $-100$ uses $h_{fe}$ only; (C) $-220$ forgets $h_{ie}$ scaling; (D) inverts.\\
+\textbf{Shortcut:} $A_v\approx-h_{fe}R_L/h_{ie}$.
+
+\subsection*{Solution to Item 40}
+\textbf{Asked:} CS gain including $r_o$.\\
+\textbf{Circuit Reconstruction:} small-signal: $g_m v_{gs}$ into $R_D\parallel r_o$.\\
+$R_D\parallel r_o=10\parallel50=\SI{8.33}{\kilo\ohm}$; $|A_v|=g_m(R_D\parallel r_o)=(2\times10^{-3})(8333)=16.7.$\\
+\textbf{Trap Analysis:} (A) 20 ignores $r_o$; (B) uses $r_o$ alone.\\
+\textbf{Shortcut:} $|A_v|=g_m(R_D\parallel r_o)$.
+
+\subsection*{Solution to Item 41}
+\textbf{Asked:} DC output of a full-wave voltage doubler, \SI{120}{\volt} rms.\\
+\textbf{Missing Information Supplied:} rms $\to$ peak: $V_m=120\sqrt2=\SI{169.7}{\volt}$; doubler gives $\approx2V_m$.\\
+$V_{out}\approx2(169.7)=\SI{339}{\volt}.$\\
+\textbf{Trap Analysis:} (A) \SI{240}{\volt} doubles the rms (forgets $\sqrt2$); (B) is a single peak.\\
+\textbf{Shortcut:} doubler $\approx2\sqrt2\,V_{rms}=2.83V_{rms}$.
+
+\subsection*{Solution to Item 42}
+\textbf{Asked:} peak-to-peak ripple.\\
+$V_r=\dfrac{I_{dc}}{fC}=\dfrac{0.1}{(120)(1000\times10^{-6})}=\SI{0.83}{\volt}.$\\
+\textbf{Trap Analysis:} (B) \SI{1.67}{\volt} uses $f=60$\,Hz (half-wave); (D) wrong decade on $C$.\\
+\textbf{Shortcut:} full-wave $f=120$\,Hz doubles the discharge frequency, halving ripple.
+
+\subsection*{Solution to Item 43}
+\textbf{Asked:} base voltage of a voltage divider.\\
+\textbf{Missing Information Supplied:} large $\beta$ $\Rightarrow I_B\approx0$, so the divider is unloaded.\\
+$V_B=V_{CC}\dfrac{R_2}{R_1+R_2}=12\cdot\dfrac{5}{15}=\SI{4}{\volt}.$\\
+\textbf{Trap Analysis:} (A) \SI{8}{\volt} inverts the ratio; (D) \SI{2.4}{\volt} uses a wrong divider.\\
+\textbf{Shortcut:} unloaded divider output.
+
+\subsection*{Solution to Item 44}
+\textbf{Asked:} quiescent $I_C$.\\
+\textbf{Missing Information Supplied:} silicon $\Rightarrow V_{BE}=\SI{0.7}{\volt}$; large $\beta\Rightarrow I_C\approx I_E$.\\
+$V_E=V_B-0.7=4-0.7=\SI{3.3}{\volt}$; $I_C\approx I_E=\dfrac{3.3}{1650}=\SI{2}{\milli\ampere}.$\\
+\textbf{Trap Analysis:} (B) \SI{3.3}{\milli\ampere} forgets $R_E$ value; (A) ignores $V_{BE}$.\\
+\textbf{Shortcut:} $I_C\approx (V_B-0.7)/R_E$.
+
+\subsection*{Solution to Item 45}
+\textbf{Asked (Directional):} decreasing $R_1$.\\
+\textbf{Directional Reasoning:} $V_B=V_{CC}R_2/(R_1+R_2)$ rises as $R_1\downarrow$; $V_E=V_B-0.7\uparrow\Rightarrow I_C=V_E/R_E\uparrow$; then $V_{CE}=V_{CC}-I_C(R_C+R_E)\downarrow.$ So $I_C$ \emph{increases}, $V_{CE}$ \emph{decreases}.\\
+\textbf{Trap Analysis:} (A) reverses; (B) lets both rise (ignores the IR drops); (D) ``unchanged''.\\
+\textbf{Shortcut:} lower top resistor $\to$ higher $V_B$ $\to$ hotter bias.
+
+\subsection*{Solution to Item 46}
+\textbf{Asked:} JFET self-bias $I_D$.\\
+\textbf{Circuit Reconstruction:} $V_G=0$, $V_{GS}=-I_DR_S$, intersected with $I_D=I_{DSS}(1-V_{GS}/V_P)^2$.\\
+With $I_D$ in mA: $I_D=8(1-0.125I_D)^2\Rightarrow I_D^2-24I_D+64=0\Rightarrow I_D=3.05$ or $20.9$.\\
+\textbf{Missing Information Supplied:} pick the physical root with $|V_{GS}|<|V_P|$: $I_D=\SI{3.05}{\milli\ampere}$ gives $V_{GS}=-1.53$\,V (valid); the $20.9$\,mA root gives $V_{GS}=-10.5$\,V (beyond pinch-off --- rejected).\\
+\textbf{Trap Analysis:} (B) \SI{20.9}{\milli\ampere} is the extraneous root; (D) \SI{1.53}{\milli\ampere} is $|V_{GS}|$ misread as current.\\
+\textbf{Shortcut:} only the root inside $[0,I_{DSS}]$ with valid $V_{GS}$ is real.
+
+
+\subsection*{Solution to Item 47}
+\textbf{Asked (Directional):} effect of larger $R_{eq}$ on $f_L$.\\
+\textbf{Directional Reasoning:} $f_L=1/(2\pi R_{eq}C)$. Larger $R_{eq}\Rightarrow$ lower-frequency pole $\Rightarrow f_L$ \emph{decreases}.\\
+\textbf{Trap Analysis:} (A) inverts the inverse relationship; (C) ignores $R_{eq}$.\\
+\textbf{Shortcut:} bigger $RC$ = lower corner.
+
+\subsection*{Solution to Item 48}
+\textbf{Asked (Directional):} effect of larger $C_\mu$ on $f_H$.\\
+\textbf{Directional Reasoning:} $C_{in}=C_\pi+C_\mu(1+|A_v|)$ rises with $C_\mu$; $f_H=1/(2\pi R'_sC_{in})$ then \emph{decreases}.\\
+\textbf{Trap Analysis:} (A) ignores that larger capacitance lowers the high-frequency pole.\\
+\textbf{Shortcut:} more Miller capacitance $\to$ narrower bandwidth.
+
+\subsection*{Solution to Item 49}
+\textbf{Asked (Bode):} slope between \SI{1}{\kilo\hertz} and \SI{10}{\kilo\hertz}.\\
+Below 100\,Hz: $0$ dB/dec. The 100\,Hz pole gives $-20$; the 1\,kHz zero adds $+20$. Between 1\,kHz and 10\,kHz the net slope is $-20+20=0$ dB/decade (the 10\,kHz pole has not yet acted).\\
+\textbf{Trap Analysis:} (A) $-20$ forgets the zero; (B) $-40$ double-counts.\\
+\textbf{Shortcut:} tally $\pm20$ per singularity as you cross it.
+
+\subsection*{Solution to Item 50}
+\textbf{Asked (Bode):} drop one decade above $f_H$ relative to midband.\\
+$20\log\dfrac{1}{\sqrt{1+(10)^2}}=20\log\dfrac{1}{10.05}\approx-20\,\text{dB}.$\\
+\textbf{Trap Analysis:} (A) $-3$ is the value \emph{at} $f_H$; (D) $-23$ adds the $-3$ to the asymptote; (C) $-40$ assumes two poles.\\
+\textbf{Shortcut:} single pole $\Rightarrow$ asymptote falls $20$ dB per decade past the corner.
+
+\subsection*{Solution to Item 51}
+\textbf{Asked (Directional):} cascading two identical stages.\\
+\textbf{Directional Reasoning:} overall gain $=A_v^2$ \emph{increases}; overall $-3$\,dB bandwidth shrinks: $f_{H,\text{tot}}=f_H\sqrt{2^{1/2}-1}\approx0.64f_H$, so it \emph{decreases}.\\
+\textbf{Trap Analysis:} (A),(D) keep or grow the bandwidth; (B) ignores the gain increase.\\
+\textbf{Shortcut:} $n$ identical stages: $BW$ shrinks by $\sqrt{2^{1/n}-1}$.
+
+\subsection*{Solution to Item 52}
+\textbf{Asked (Conceptual):} why the cascode is wideband.\\
+The common-base stage presents a load of only $\approx1/g_m$ to the CE collector, so the CE voltage gain to its own collector is near unity. With $|A_v|\!\approx\!1$, the Miller term $C_\mu(1+|A_v|)$ collapses, pushing $f_H$ much higher --- answer (A).\\
+\textbf{Trap Analysis:} (B) gain is preserved overall; (C) describes a buffer; (D) $C_\pi$ is not removed.\\
+\textbf{Shortcut:} cascode = ``Miller killer''.
+
+\subsection*{Solution to Item 53}
+\textbf{Asked (Approximation boundary):} mirror output with finite $\beta$.\\
+$I_{out}=\dfrac{I_{ref}}{1+2/\beta}=\dfrac{1}{1+2/50}=\dfrac{1}{1.04}=\SI{0.962}{\milli\ampere}.$\\
+\textbf{Missing Information Supplied:} matched transistors assumed; the $2/\beta$ term is the base-current error that the ideal ($\beta\!\to\!\infty$) mirror ignores.\\
+\textbf{Trap Analysis:} (B) \SI{1.0}{\milli\ampere} is the ideal value; (D) adds instead of subtracting the error.\\
+\textbf{Shortcut:} error $\approx2/\beta=4\%$.
+
+\subsection*{Solution to Item 54}
+\textbf{Asked:} non-inverting gain.\\
+\textbf{Approximation Applied:} ideal op-amp ($V_+=V_-$, $I_\text{in}=0$).\\
+$A_v=1+\dfrac{R_f}{R_1}=1+\dfrac{90}{10}=10.$\\
+\textbf{Trap Analysis:} (A) 9 is the inverting magnitude $R_f/R_1$; (B),(D) add a wrong sign.\\
+\textbf{Shortcut:} non-inverting gain is always $\ge1$ and positive.
+
+\subsection*{Solution to Item 55}
+\textbf{Asked (Directional):} effect of larger $V_{peak}$ on $f_{FP}$.\\
+\textbf{Directional Reasoning:} $f_{FP}=SR/(2\pi V_{peak})$. With $SR$ fixed, larger $V_{peak}\Rightarrow f_{FP}$ \emph{decreases} --- big swings slew-limit sooner.\\
+\textbf{Trap Analysis:} (A) inverts; (C) ignores the amplitude dependence.\\
+\textbf{Shortcut:} full-power bandwidth and output amplitude trade off inversely.
+
+\subsection*{Solution to Item 56}
+\textbf{Asked:} closed-loop gain.\\
+$A_f=\dfrac{A}{1+A\beta_f}=\dfrac{1000}{1+(1000)(0.1)}=\dfrac{1000}{101}=9.90.$\\
+\textbf{Trap Analysis:} (A) 100 drops the ``$1+$''; (C) 0.99 inverts; (B) 11 uses $1/\beta_f$ loosely.\\
+\textbf{Shortcut:} for large loop gain, $A_f\approx1/\beta_f=10$; the $101$ gives $9.90$.
+
+\subsection*{Solution to Item 57}
+\textbf{Asked (Directional):} larger $\beta_f$ in voltage-series feedback.\\
+\textbf{Directional Reasoning:} loop gain $A\beta_f\uparrow\Rightarrow A_f=A/(1+A\beta_f)$ \emph{decreases}; $R_{if}=R_i(1+A\beta_f)$ \emph{increases}; closed-loop $BW=(1+A\beta_f)f_H$ \emph{increases}.\\
+\textbf{Trap Analysis:} (B) reverses all; (C) wrong $R_\text{in}$ direction; (D) ``unchanged''.\\
+\textbf{Shortcut:} more negative feedback: less gain, more BW, higher series-input $R$.
+
+\subsection*{Solution to Item 58}
+\textbf{Asked:} first-order cutoff.\\
+$f_c=\dfrac{1}{2\pi RC}=\dfrac{1}{2\pi(1600)(0.1\times10^{-6})}=\SI{995}{\hertz}.$\\
+\textbf{Trap Analysis:} (B) \SI{1.59}{\kilo\hertz} drops the $2\pi$; (C),(D) wrong decade.\\
+\textbf{Shortcut:} $f_c=1/(2\pi RC)$.
+
+\subsection*{Solution to Item 59}
+\textbf{Asked:} Colpitts frequency.\\
+\textbf{Missing Information Supplied:} Barkhausen satisfied (so we solve for $f$, not whether it oscillates); the two capacitors are in series: $C_{eq}=\dfrac{C_1C_2}{C_1+C_2}=\SI{50}{\pico\farad}$.\\
+$f=\dfrac{1}{2\pi\sqrt{LC_{eq}}}=\dfrac{1}{2\pi\sqrt{(100\times10^{-6})(50\times10^{-12})}}=\SI{2.25}{\mega\hertz}.$\\
+\textbf{Trap Analysis:} (A) \SI{1.59}{\mega\hertz} uses $C_1+C_2$; (B) uses one capacitor.\\
+\textbf{Shortcut:} Colpitts $C_{eq}$ is the \emph{series} combination.
+
+\subsection*{Solution to Item 60}
+\textbf{Asked:} RC phase-shift oscillator frequency.\\
+\textbf{Missing Information Supplied:} Barkhausen assumed; the $\sqrt6$ factor is the three-section phase condition.\\
+$f=\dfrac{1}{2\pi\sqrt6\,RC}=\dfrac{1}{2\pi(2.449)(10^4)(10^{-9})}=\SI{6.50}{\kilo\hertz}.$\\
+\textbf{Trap Analysis:} (C) \SI{15.9}{\kilo\hertz} drops $\sqrt6$; (A),(D) misplace it.\\
+\textbf{Shortcut:} memorize $f=1/(2\pi\sqrt6\,RC)$ for the 3-RC topology.
+
+
+\subsection*{Solution to Item 61}
+\textbf{Asked:} conduction angle for $\alpha=60^\circ$.\\
+$\theta_c=180^\circ-\alpha=180^\circ-60^\circ=120^\circ.$\\
+\textbf{Trap Analysis:} (A) $60^\circ$ is $\alpha$ itself; (C) $300^\circ$ assumes full-wave wrap.\\
+\textbf{Shortcut:} half-wave conduction ends at the $180^\circ$ zero crossing.
+
+\subsection*{Solution to Item 62}
+\textbf{Asked (Directional):} firing angle $\uparrow$.\\
+\textbf{Directional Reasoning:} $V_{dc}=\dfrac{V_m}{2\pi}(1+\cos\alpha)$ decreases monotonically as $\alpha$ grows from $30^\circ$ to $90^\circ$ ($\cos\alpha\downarrow$). So $V_{dc}$ \emph{decreases}.\\
+\textbf{Trap Analysis:} (B) reverses; (D) ``cannot be determined'' is the trap --- it is fully determined.\\
+\textbf{Shortcut:} later firing = less area under the curve.
+
+\subsection*{Solution to Item 63}
+\textbf{Asked:} fill factor.\\
+$FF=\dfrac{P_{max}}{V_{oc}I_{sc}}=\dfrac{0.84}{(0.6)(2)}=0.70.$\\
+\textbf{Trap Analysis:} (A) 0.84 is $P_{max}$; (B) 0.60 is $V_{oc}$.\\
+\textbf{Shortcut:} $FF=P_{max}/(V_{oc}I_{sc})$.
+
+\subsection*{Solution to Item 64}
+\textbf{Asked:} SAR conversion time, 12 bits at \SI{2}{\mega\hertz}.\\
+\textbf{Missing Information Supplied:} SAR needs one clock per bit $\Rightarrow t_{conv}=nT_{clk}$.\\
+$t_{conv}=12\times\dfrac{1}{2\times10^6}=12\times0.5\,\mu s=\SI{6}{\micro\second}.$\\
+\textbf{Trap Analysis:} (D) \SI{1.22}{\milli\volt} is the resolution $5/4096$ (wrong quantity); (A) is one cycle.\\
+\textbf{Shortcut:} SAR conversion time scales linearly with bit count.
+
+\subsection*{Solution to Item 65}
+\textbf{Asked:} PLC scan order.\\
+The cyclic scan is: read inputs (input scan) $\to$ solve the ladder logic (program execution) $\to$ update outputs (output scan) --- answer (A).\\
+\textbf{Trap Analysis:} the other orderings break the cause-effect chain of one scan.\\
+\textbf{Shortcut:} ``sense, think, act.''
+
+\subsection*{Solution to Item 66}
+\textbf{Asked:} lighting-control protocol.\\
+DALI (Digital Addressable Lighting Interface) is the standard for dimmable ballasts/drivers --- answer (D).\\
+\textbf{Trap Analysis:} BACnet/Modbus/KNX are broader BMS buses, not the dedicated lighting layer.\\
+\textbf{Shortcut:} DALI $\equiv$ lighting.
+
+\subsection*{Solution to Item 67}
+\textbf{Asked (Directional):} doubling distance.\\
+\textbf{Directional Reasoning:} $\text{SPL}=\text{SWL}-20\log_{10}d-11$. Doubling $d$ subtracts $20\log_{10}2=6.02$ dB. SPL \emph{decreases by \SI{6}{\decibel}}.\\
+\textbf{Trap Analysis:} (D) \SI{3}{\decibel} is the power-doubling figure, not distance-doubling; (A) wrong sign.\\
+\textbf{Shortcut:} inverse-square law $=-6$ dB per distance doubling.
+
+\subsection*{Solution to Item 68}
+\textbf{Asked:} 24-hour storage at \SI{4}{\mega\bit\per\second}.\\
+Bits/day $=4\times86400=345600$ Mbit; $\div 8000=\SI{43.2}{\giga\byte}.$\\
+\textbf{Trap Analysis:} (A) \SI{345.6}{\giga\byte} forgets the $\times8$ bit-to-byte; (C) drops a decade.\\
+\textbf{Shortcut:} $\approx0.45$ GB per Mbps per hour $\times24\times4$.
+
+\subsection*{Solution to Item 69}
+\textbf{Asked:} complement of $A+BC$.\\
+$\overline{A+BC}=\bar A\cdot\overline{BC}=\bar A(\bar B+\bar C)$ --- answer (C).\\
+\textbf{Trap Analysis:} (A) applies DeMorgan only once; (B) treats $BC$ as a sum.\\
+\textbf{Shortcut:} break the longest bar first, flip $+\leftrightarrow\cdot$.
+
+\subsection*{Solution to Item 70}
+\textbf{Asked:} simplify $AB+AB'+A'B$.\\
+$AB+AB'=A(B+B')=A$; then $A+A'B=A+B$ (absorption).\\
+\textbf{Trap Analysis:} (A) stops at $A$; (D) keeps the product.\\
+\textbf{Shortcut:} $A+A'B=A+B$.
+
+\subsection*{Solution to Item 71}
+\textbf{Asked:} the functionally complete gate.\\
+NAND (and NOR) are universal; AND/OR/XOR are not by themselves --- answer (A).\\
+\textbf{Trap Analysis:} XOR cannot produce a constant/inversion of all inputs alone.\\
+\textbf{Shortcut:} NAND and NOR are the two universal gates.
+
+\subsection*{Solution to Item 72}
+\textbf{Asked:} minimize $\sum m(0,1,2,3)$.\\
+All four cells share $A=0,B=0$ ($C,D$ vary) $\Rightarrow F=A'B'$.\\
+\textbf{Trap Analysis:} (A),(C) keep an unnecessary literal.\\
+\textbf{Shortcut:} a quad that fills one $2\times2$ quadrant removes two variables.
+
+\subsection*{Solution to Item 73}
+\textbf{Asked:} minimize $\sum m(0,2,8,10)$.\\
+All have $B=0,D=0$ ($A,C$ vary) $\Rightarrow F=B'D'$.\\
+\textbf{Trap Analysis:} (A) $B'D$ flips $D$; (D) $BD'$ flips $B$.\\
+\textbf{Shortcut:} the four corners of the map = $B'D'$.
+
+\subsection*{Solution to Item 74}
+\textbf{Asked:} minimize $\sum m(1,3,5,7)+d(9,11,13,15)$.\\
+Required minterms are all odd with $A=0$; using the don't-cares (odd, $A=1$) completes the whole $D=1$ column $\Rightarrow F=D$.\\
+\textbf{Trap Analysis:} (B) $A'D$ ignores the don't-cares; (C),(D) over-restrict.\\
+\textbf{Shortcut:} don't-cares let one literal absorb the rest.
+
+\subsection*{Solution to Item 75}
+\textbf{Asked:} number of product terms for $\sum m(0,1,2,5,8,9,10)$.\\
+Groupings: $B'D'$ (0,2,8,10), $B'C'$ (0,1,8,9), $A'C'D$ (1,5). Minimal SOP $=B'D'+B'C'+A'C'D$ $\Rightarrow$ 3 terms.\\
+\textbf{Trap Analysis:} (C) 4 fails to merge across the map edges; (A) 2 cannot cover $m_5$.\\
+\textbf{Shortcut:} cover the big quads first, then mop up $m_5$ with one pair.
+
+\subsection*{Solution to Item 76}
+\textbf{Asked:} JK with $J=K=1$.\\
+This is the toggle mode: $Q^+=\bar Q$ each clock --- answer (D).\\
+\textbf{Trap Analysis:} (B),(C) are the set/reset combinations.\\
+\textbf{Shortcut:} $J=K=1\Rightarrow$ divide-by-2.
+
+\subsection*{Solution to Item 77}
+\textbf{Asked:} flip-flops for mod-10.\\
+$\lceil\log_2 10\rceil=4$.\\
+\textbf{Trap Analysis:} (B) 3 gives only 8 states; (A) 10 confuses states with FFs.\\
+\textbf{Shortcut:} $2^3=8<10\le16=2^4$.
+
+\subsection*{Solution to Item 78}
+\textbf{Asked (Trace):} T flip-flop, $Q_0=0$, $T=1,0,1,1$.\\
+$Q:0\xrightarrow{T=1}1\xrightarrow{T=0}1\xrightarrow{T=1}0\xrightarrow{T=1}1.$ Final $Q=1$.\\
+\textbf{Trap Analysis:} (B) 0 miscounts one toggle; (C) assumes continuous toggling (only when $T$ stays 1).\\
+\textbf{Shortcut:} $T=1$ flips, $T=0$ holds.
+
+\subsection*{Solution to Item 79}
+\textbf{Asked:} the diamond in an ASM chart.\\
+It is a decision box testing input conditions to choose the next branch --- answer (D).\\
+\textbf{Trap Analysis:} (B) is the rectangular state box; (A) is a conditional/Moore output box.\\
+\textbf{Shortcut:} diamond = decision.
+
+\subsection*{Solution to Item 80}
+\textbf{Asked:} order-dependent multi-variable change.\\
+When the final stable state depends on which variable wins, it is a \emph{critical race} --- answer (B).\\
+\textbf{Trap Analysis:} (C) a non-critical race converges to the same state; (A),(D) are hazards, not races.\\
+\textbf{Shortcut:} ``outcome depends on the race'' $\Rightarrow$ critical.
+
+
+\subsection*{Solution to Item 81}
+\textbf{Asked:} instruction-processing order.\\
+Fetch (read opcode) $\to$ decode (interpret) $\to$ execute --- answer (C).\\
+\textbf{Trap Analysis:} every other order misorders the pipeline's logical phases.\\
+\textbf{Shortcut:} ``fetch--decode--execute.''
+
+\subsection*{Solution to Item 82}
+\textbf{Asked ($\mu$P timing):} execution time, 7 T-states at \SI{4}{\mega\hertz}.\\
+$T_{clk}=1/4\times10^6=\SI{0.25}{\micro\second}$; $t=7\times0.25=\SI{1.75}{\micro\second}.$\\
+\textbf{Trap Analysis:} (C) \SI{0.875}{\micro\second} uses \SI{8}{\mega\hertz}; (D) \SI{7}{\micro\second} forgets the clock period.\\
+\textbf{Shortcut:} $t=N_T/f_{clk}$.
+
+\subsection*{Solution to Item 83}
+\textbf{Asked ($\mu$P throughput):} MIPS at \SI{20}{\mega\hertz}, 4 cycles/instr.\\
+$\text{MIPS}=\dfrac{f_{clk}}{\text{CPI}\times10^6}=\dfrac{20\times10^6}{4\times10^6}=5.$\\
+\textbf{Trap Analysis:} (A) 80 multiplies instead of divides; (B) 20 ignores CPI.\\
+\textbf{Shortcut:} MIPS $=f_{MHz}/\text{CPI}$.
+
+\subsection*{Solution to Item 84}
+\textbf{Asked:} address space of a 16-bit bus.\\
+\textbf{Missing Information Supplied:} byte-addressable $\Rightarrow 2^{16}=65536=64$K locations.\\
+\textbf{Trap Analysis:} (C) 32K is $2^{15}$; (D) 1M is $2^{20}$.\\
+\textbf{Shortcut:} $2^{16}=64$K.
+
+\subsection*{Solution to Item 85}
+\textbf{Asked ($\mu$P memory decode):} chips and select lines for \SI{64}{\kibi\byte} from \SI{8}{\kibi\byte}$\times$8.\\
+Chips $=64\text{K}/8\text{K}=8$. Selecting 8 chips needs $\log_2 8=3$ high-order address lines (the low 13 lines address within each chip).\\
+\textbf{Trap Analysis:} (A) 16 lines is the full bus, not the chip-select count; (B),(D) wrong chip count.\\
+\textbf{Shortcut:} $\#$chips $=$ target/chip-size; select lines $=\log_2(\#$chips$)$.
+
+\subsection*{Solution to Item 86}
+\textbf{Asked:} block transfer with minimal CPU work.\\
+DMA seizes the buses to move blocks directly --- answer (A).\\
+\textbf{Trap Analysis:} (B),(C) involve the CPU per word/byte; (D) is an addressing style.\\
+\textbf{Shortcut:} ``block, bus master'' $\Rightarrow$ DMA.
+
+\subsection*{Solution to Item 87}
+\textbf{Asked (Directional):} doubling baud rate.\\
+\textbf{Directional Reasoning:} per-character time $=$ (bits/char)$/$baud. With bits/char fixed, doubling baud \emph{halves} the time.\\
+\textbf{Trap Analysis:} (A) ``doubles'' inverts the relation; (D) ``quadruples'' confuses with squaring.\\
+\textbf{Shortcut:} transmission time $\propto1/\text{baud}$.
+
+\subsection*{Solution to Item 88}
+\textbf{Asked:} PUSH on a descending stack.\\
+SP is first decremented, then data is stored at the new top --- answer (B).\\
+\textbf{Trap Analysis:} (A),(C),(D) reverse the order or the direction.\\
+\textbf{Shortcut:} ``pre-decrement on push, post-increment on pop.''
+
+\subsection*{Solution to Item 89}
+\textbf{Asked ($\mu$P trace):} final ACC.\\
+$0\xrightarrow{\text{MOV }5}5\xrightarrow{\text{ADD }3}8\xrightarrow{\text{SHL}}16\xrightarrow{\text{SUB }2}14.$\\
+\textbf{Trap Analysis:} (D) 16 stops before SUB; (B) 13 adds before doubling incorrectly; (A) 6 doubles only the 3.\\
+\textbf{Shortcut:} execute top-to-bottom, one line at a time.
+
+\subsection*{Solution to Item 90}
+\textbf{Asked:} Harvard vs.\ von Neumann.\\
+Harvard uses separate program and data memories with separate buses --- answer (A).\\
+\textbf{Trap Analysis:} (B) is von Neumann; (C),(D) are common to both.\\
+\textbf{Shortcut:} Harvard = two memories, two buses.
+
+\subsection*{Solution to Item 91}
+\textbf{Asked ($\mu$P PWM):} PWM frequency.\\
+\textbf{Missing Information Supplied:} standard up-counter PWM: $f_{PWM}=f_{clk}/(\text{prescaler}\times\text{period})$.\\
+$f_{PWM}=\dfrac{16\times10^6}{8\times250}=\dfrac{16\times10^6}{2000}=\SI{8}{\kilo\hertz}.$\\
+\textbf{Trap Analysis:} (A) \SI{64}{\kilo\hertz} omits the prescaler; (B),(C) confuse the divisors.\\
+\textbf{Shortcut:} divide the clock by (prescaler $\times$ period).
+
+\subsection*{Solution to Item 92}
+\textbf{Asked (Directional):} more ADC bits at fixed clock.\\
+\textbf{Directional Reasoning:} LSB $=V_{ref}/2^n$ shrinks (finer resolution) as $n\uparrow$; SAR conversion time $=nT_{ADC}$ grows. So step size decreases, conversion time increases --- answer (A).\\
+\textbf{Trap Analysis:} (B) reverses both; (C),(D) move them together.\\
+\textbf{Shortcut:} more bits = finer but slower.
+
+\subsection*{Solution to Item 93}
+\textbf{Asked:} closed-loop gain $G/(1+GH)$.\\
+$\dfrac{10}{1+(10)(0.4)}=\dfrac{10}{5}=2.$\\
+\textbf{Trap Analysis:} (A) 10 forgets feedback; (B) 0.2 inverts.\\
+\textbf{Shortcut:} negative feedback divides by $(1+GH)$.
+
+\subsection*{Solution to Item 94}
+\textbf{Asked:} percent overshoot, $\zeta=0.5$.\\
+$\%OS=e^{-\pi(0.5)/\sqrt{1-0.25}}\times100=e^{-1.814}\times100=16.3\%.$\\
+\textbf{Trap Analysis:} (B) 9.5\% is $\zeta\approx0.6$; (C) 25\% guesses linearly.\\
+\textbf{Shortcut:} $\zeta=0.5\Rightarrow\approx16\%$ (worth memorizing).
+
+\subsection*{Solution to Item 95}
+\textbf{Asked:} DC gain of $10/(s+5)$.\\
+$H(0)=10/5=2.$\\
+\textbf{Trap Analysis:} (A) 10 uses the numerator only; (C) 5 uses the pole.\\
+\textbf{Shortcut:} set $s=0$.
+
+\subsection*{Solution to Item 96}
+\textbf{Asked:} poles of $100/(s^2+7s+12)$.\\
+$s^2+7s+12=(s+3)(s+4)\Rightarrow s=-3,-4.$\\
+\textbf{Trap Analysis:} (C) $+3,+4$ flips signs; (A),(B) mis-factor.\\
+\textbf{Shortcut:} factor the denominator.
+
+\subsection*{Solution to Item 97}
+\textbf{Asked:} Routh range for $s^3+3s^2+3s+(1+K)$.\\
+Routh array: $s^3$: $1,\,3$; $s^2$: $3,\,1+K$; $s^1$: $\dfrac{(3)(3)-(1+K)}{3}=\dfrac{8-K}{3}$; $s^0$: $1+K$.\\
+Stability: $8-K>0\Rightarrow K<8$ and $1+K>0\Rightarrow K>-1$. Hence $-1<K<8.$\\
+\textbf{Trap Analysis:} (D) keeps only one bound; (B) guesses a range.\\
+\textbf{Shortcut:} require every first-column entry positive.
+
+\subsection*{Solution to Item 98}
+\textbf{Asked:} root-locus centroid for $K/[s(s+2)(s+4)]$.\\
+$\sigma_a=\dfrac{\sum p-\sum z}{n-m}=\dfrac{0+(-2)+(-4)-0}{3-0}=\dfrac{-6}{3}=-2.$\\
+\textbf{Trap Analysis:} (C) $-6$ forgets to divide; (B) $-3$ averages only two poles.\\
+\textbf{Shortcut:} centroid = (sum of poles $-$ sum of zeros)/($n-m$).
+
+\subsection*{Solution to Item 99}
+\textbf{Asked (Directional):} Type-1 system, $K\uparrow$, step error.\\
+\textbf{Directional Reasoning:} a Type-1 system has $K_p=\infty$, so $e_{ss}(\text{step})=1/(1+K_p)=0$ \emph{regardless} of $K$. It \emph{remains zero}.\\
+\textbf{Trap Analysis:} (B) confuses with the ramp error (which is $1/K_v$ and does change); (D) is impossible for Type 1.\\
+\textbf{Shortcut:} one integrator $\Rightarrow$ zero step error, independent of gain.
+
+\subsection*{Solution to Item 100}
+\textbf{Asked (Directional):} adding a pole at the origin.\\
+\textbf{Directional Reasoning:} an extra integrator raises the system type by one. A former Type-1 system (finite ramp error $1/K_v$) becomes Type 2, whose ramp error is zero --- so the steady-state ramp error \emph{decreases}. Answer (B).\\
+\textbf{Trap Analysis:} (D) raises the error; (C) ``unchanged'' ignores the new integrator; (A) reverses the type change.\\
+\textbf{Shortcut:} each pole at the origin $=+1$ type number and better low-frequency tracking (at the cost of stability margin).
+
+\vspace{8pt}
+\hrule
+\vspace{4pt}
+\begin{center}\textit{--- End of Examination, Answer Key, and Solutions ---}\end{center}
+
+\end{document}
