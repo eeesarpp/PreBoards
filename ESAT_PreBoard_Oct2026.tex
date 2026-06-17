@@ -1,0 +1,1248 @@
+\documentclass[12pt]{exam}
+\usepackage{amsmath, amssymb, enumitem, geometry, booktabs, siunitx}
+\geometry{margin=1in}
+\sisetup{per-mode=symbol}
+
+% =====================================================================
+%  PRC ECE PRE-BOARD EXAMINATION
+%  SUBJECT: ELECTRONICS SYSTEMS AND TECHNOLOGIES (ESAT)
+%  TOS Reference: EE202210  |  100 Items  |  October 2026
+% ---------------------------------------------------------------------
+%  NOTE ON DIFFICULTY DISTRIBUTION:
+%  The per-topic difficulty counts mandated by the TOS sum to
+%  35 Easy / 49 Moderate / 16 Difficult. This document follows the
+%  per-topic counts exactly (the more granular instruction). The
+%  "30/40/30" figure quoted as the overall target is mathematically
+%  inconsistent with the per-topic breakdown and cannot be met
+%  simultaneously; the per-topic allocation is treated as governing.
+% =====================================================================
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries PRE-BOARD EXAMINATION}\\[4pt]
+  {\large ELECTRONICS ENGINEERING LICENSURE EXAMINATION}\\[4pt]
+  {\large SUBJECT: ELECTRONICS SYSTEMS AND TECHNOLOGIES}\\[4pt]
+  {\large October 2026 --- 100 Items --- Time Limit: 4 Hours}\\[8pt]
+  {\small TOS Reference EE202210 \quad$\bullet$\quad Choose the answer that MOST NEARLY satisfies each item.}
+\end{center}
+
+\vspace{6pt}
+\hrule
+\vspace{10pt}
+
+% =====================================================================
+\section*{SECTION 1: QUESTIONNAIRE}
+% =====================================================================
+
+\section*{Topic 1: Signals, Spectra \& Signal Processing (Items 1--10)}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, align=left]
+
+% [Topic 1 | Classification of Signals | Moderate | E = integral |x(t)|^2 dt | Ans B]
+\item A waveform $x(t)=5e^{-1000t}\,u(t)$ volts is applied across a \SI{1}{\ohm} reference resistor in a laboratory characterization setup operating at \SI{25}{\celsius}. Classifying it as an energy signal, the total energy it delivers MOST NEARLY equals:\\
+\textbf{(A)} \SI{25}{\milli\joule} \quad \textbf{(B)} \SI{12.5}{\milli\joule} \quad \textbf{(C)} \SI{6.25}{\milli\joule} \quad \textbf{(D)} infinite (power signal)
+
+% [Topic 1 | Periodicity / Classification | Moderate | T = 1/gcd(f1,f2) | Ans C]
+\item A composite signal is formed as $x(t)=\cos(2\pi\cdot 60\,t)+\sin(2\pi\cdot 90\,t)+3$. Treating the DC term as a misdirection, the fundamental period of the time-varying part MOST NEARLY equals:\\
+\textbf{(A)} \SI{16.7}{\milli\second} \quad \textbf{(B)} \SI{11.1}{\milli\second} \quad \textbf{(C)} \SI{33.3}{\milli\second} \quad \textbf{(D)} \SI{6.67}{\milli\second}
+
+% [Topic 1 | Sampling & Aliasing | Moderate | f_alias = |f - n f_s| | Ans D]
+\item A \SI{7}{\kilo\hertz} sinusoidal test tone is digitized by an ADC clocked at a sampling rate of \SI{10}{\kilo\hertz}. No anti-alias filter is used. The frequency of the aliased component that appears in the first Nyquist zone MOST NEARLY equals:\\
+\textbf{(A)} \SI{7}{\kilo\hertz} \quad \textbf{(B)} \SI{17}{\kilo\hertz} \quad \textbf{(C)} \SI{10}{\kilo\hertz} \quad \textbf{(D)} \SI{3}{\kilo\hertz}
+
+% [Topic 1 | Bandpass Sampling | Difficult | f_s,min = 2B when f_H/B integer | Ans A]
+\item A bandpass signal occupies \SI{8.0}{\mega\hertz} to \SI{8.2}{\mega\hertz}. Exploiting the bandpass (sub-Nyquist) sampling theorem with the band positioned for integer-band sampling, the MINIMUM theoretical sampling rate that avoids aliasing MOST NEARLY equals:\\
+\textbf{(A)} \SI{400}{\kilo\hertz} \quad \textbf{(B)} \SI{16.4}{\mega\hertz} \quad \textbf{(C)} \SI{200}{\kilo\hertz} \quad \textbf{(D)} \SI{16.2}{\mega\hertz}
+
+% [Topic 1 | Difference Eq -> System Function | Moderate | H(z)=Y/X | Ans C]
+\item A discrete-time filter is described by the difference equation $y[n]=x[n]-x[n-2]$. The corresponding system function $H(z)$ is:\\
+\textbf{(A)} $1+z^{-2}$ \quad \textbf{(B)} $\dfrac{1}{1-z^{-2}}$ \quad \textbf{(C)} $1-z^{-2}$ \quad \textbf{(D)} $z^{-1}-z^{-2}$
+
+% [Topic 1 | IIR impulse response | Moderate | h[n]=a^n u[n] | Ans A]
+\item A first-order recursive (IIR) filter has $H(z)=\dfrac{1}{1-0.8z^{-1}}$. The value of its impulse response sample $h[3]$ MOST NEARLY equals:\\
+\textbf{(A)} $0.512$ \quad \textbf{(B)} $0.640$ \quad \textbf{(C)} $0.410$ \quad \textbf{(D)} $0.800$
+
+% [Topic 1 | Stability / pole location | Difficult | roots of denominator | Ans B]
+\item A second-order system obeys $y[n]=x[n]+0.9\,y[n-1]-0.2\,y[n-2]$. Concerning BIBO stability of this causal system, the poles and conclusion are:\\
+\textbf{(A)} poles at $0.9$ and $0.2$ --- stable \quad \textbf{(B)} poles at $0.5$ and $0.4$ --- stable\\
+\textbf{(C)} poles at $1.0$ and $0.2$ --- marginally stable \quad \textbf{(D)} poles at $1.8$ and $0.5$ --- unstable
+
+% [Topic 1 | Convolution sum | Moderate | y=x*h | Ans D]
+\item Two finite sequences $x[n]=\{1,2,3\}$ and $h[n]=\{1,2,1\}$ (both starting at $n=0$) are linearly convolved. The output sample $y[2]$ MOST NEARLY equals:\\
+\textbf{(A)} $5$ \quad \textbf{(B)} $6$ \quad \textbf{(C)} $4$ \quad \textbf{(D)} $8$
+
+% [Topic 1 | Z-transform / DC gain | Moderate | H(1) | Ans A]
+\item A causal LTI system has $H(z)=\dfrac{z}{z-0.6}$ with ROC $|z|>0.6$. Since the ROC includes the unit circle the system is stable; its DC (zero-frequency) gain MOST NEARLY equals:\\
+\textbf{(A)} $2.5$ \quad \textbf{(B)} $1.67$ \quad \textbf{(C)} $0.6$ \quad \textbf{(D)} $1.6$
+
+% [Topic 1 | DFT magnitude | Difficult | X[k]=sum x[n]e^{-j2pi kn/N} | Ans C]
+\item The 4-point DFT of $x[n]=\{1,1,0,0\}$ is computed. The magnitude of the coefficient $X[1]$ MOST NEARLY equals:\\
+\textbf{(A)} $2.000$ \quad \textbf{(B)} $1.000$ \quad \textbf{(C)} $1.414$ \quad \textbf{(D)} $0.000$
+
+\end{enumerate}
+
+
+\section*{Topic 2: Principles of Communications (Items 11--35)}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, align=left, start=11]
+
+% [Topic 2 | Intro / Shannon capacity | Easy | C=B log2(1+S/N) | Ans D]
+\item A voice-grade channel of bandwidth \SI{3.4}{\kilo\hertz} carries data over a link whose signal-to-noise ratio is measured as \SI{30}{\decibel}. By the Shannon--Hartley theorem, the maximum theoretical error-free capacity MOST NEARLY equals:\\
+\textbf{(A)} \SI{10.2}{\kilo\bit\per\second} \quad \textbf{(B)} \SI{3.4}{\kilo\bit\per\second} \quad \textbf{(C)} \SI{102}{\kilo\bit\per\second} \quad \textbf{(D)} \SI{33.9}{\kilo\bit\per\second}
+
+% [Topic 2 | Intro / Information content | Easy | I=log2(1/p) | Ans B]
+\item In a source alphabet, one particular symbol occurs with probability $p=0.25$. The self-information (information content) carried by a single occurrence of that symbol MOST NEARLY equals:\\
+\textbf{(A)} \SI{4}{bits} \quad \textbf{(B)} \SI{2}{bits} \quad \textbf{(C)} \SI{0.25}{bit} \quad \textbf{(D)} \SI{1}{bit}
+
+% [Topic 2 | Intro / Nyquist capacity | Moderate | C = 2B log2 M | Ans A]
+\item A noiseless channel has a usable bandwidth of \SI{3}{\kilo\hertz} and employs 16-level (M=16) signaling. By Nyquist's relation for a noiseless channel, the maximum data rate MOST NEARLY equals:\\
+\textbf{(A)} \SI{24}{\kilo\bit\per\second} \quad \textbf{(B)} \SI{12}{\kilo\bit\per\second} \quad \textbf{(C)} \SI{48}{\kilo\bit\per\second} \quad \textbf{(D)} \SI{6}{\kilo\bit\per\second}
+
+% [Topic 2 | Intro / SNR in dB | Moderate | SNR_dB = 10 log10(Ps/Pn) | Ans C]
+\item At a receiver input, the signal power is \SI{50}{\milli\watt} while the noise power is \SI{2}{\micro\watt}. The signal-to-noise ratio expressed in decibels MOST NEARLY equals:\\
+\textbf{(A)} \SI{88}{\decibel} \quad \textbf{(B)} \SI{22}{\decibel} \quad \textbf{(C)} \SI{44}{\decibel} \quad \textbf{(D)} \SI{14}{\decibel}
+
+% [Topic 2 | Noise / thermal noise power | Easy | P=kTB -> dBm | Ans B]
+\item A receiver front-end has a noise bandwidth of \SI{10}{\mega\hertz} and operates at the standard reference temperature of \SI{290}{\kelvin}. The available thermal noise power at its input, expressed in dBm, MOST NEARLY equals:\\
+\textbf{(A)} \SI{-114}{dBm} \quad \textbf{(B)} \SI{-104}{dBm} \quad \textbf{(C)} \SI{-94}{dBm} \quad \textbf{(D)} \SI{-174}{dBm}
+
+% [Topic 2 | Noise / noise figure | Moderate | NF = SNRin/SNRout (dB) | Ans A]
+\item An amplifier delivers an output signal-to-noise ratio of \SI{36}{\decibel} when its input signal-to-noise ratio is \SI{40}{\decibel}. Its noise figure MOST NEARLY equals:\\
+\textbf{(A)} \SI{4}{\decibel} \quad \textbf{(B)} \SI{76}{\decibel} \quad \textbf{(C)} \SI{1.11}{\decibel} \quad \textbf{(D)} \SI{0.9}{\decibel}
+
+% [Topic 2 | Noise / equivalent noise temperature | Moderate | Te=(F-1)T0 | Ans D]
+\item A low-noise amplifier is specified with a noise figure of \SI{3}{\decibel}. Referenced to $T_0=\SI{290}{\kelvin}$, its equivalent noise temperature MOST NEARLY equals:\\
+\textbf{(A)} \SI{580}{\kelvin} \quad \textbf{(B)} \SI{145}{\kelvin} \quad \textbf{(C)} \SI{870}{\kelvin} \quad \textbf{(D)} \SI{290}{\kelvin}
+
+% [Topic 2 | Noise / thermal noise voltage | Moderate | Vn=sqrt(4kTBR) | Ans A]
+\item The open-circuit RMS thermal noise voltage of a \SI{1}{\kilo\ohm} resistor at \SI{290}{\kelvin}, measured over a noise bandwidth of \SI{1}{\mega\hertz}, MOST NEARLY equals:\\
+\textbf{(A)} \SI{4}{\micro\volt} \quad \textbf{(B)} \SI{4}{\nano\volt} \quad \textbf{(C)} \SI{16}{\micro\volt} \quad \textbf{(D)} \SI{2}{\micro\volt}
+
+% [Topic 2 | Noise / Friis cascaded NF | Difficult | F=F1+(F2-1)/G1 | Ans C]
+\item A receiver chain begins with an LNA having gain \SI{20}{\decibel} and noise figure \SI{3}{\decibel}, followed by a mixer with noise figure \SI{10}{\decibel}. Using Friis' cascaded-noise formula, the overall noise figure MOST NEARLY equals:\\
+\textbf{(A)} \SI{13.0}{\decibel} \quad \textbf{(B)} \SI{5.0}{\decibel} \quad \textbf{(C)} \SI{3.2}{\decibel} \quad \textbf{(D)} \SI{2.09}{\decibel}
+
+% [Topic 2 | AM total power | Easy | PT=Pc(1+mu^2/2) | Ans B]
+\item An AM transmitter radiates a carrier power of \SI{1000}{\watt} and is modulated to a depth of $\mu=0.5$ by a single sinusoidal tone. The total transmitted power MOST NEARLY equals:\\
+\textbf{(A)} \SI{1250}{\watt} \quad \textbf{(B)} \SI{1125}{\watt} \quad \textbf{(C)} \SI{1500}{\watt} \quad \textbf{(D)} \SI{1062.5}{\watt}
+
+% [Topic 2 | AM bandwidth | Easy | B=2 fm | Ans A]
+\item A standard double-sideband full-carrier AM signal is modulated by an audio tone whose highest frequency component is \SI{5}{\kilo\hertz}. The transmission bandwidth MOST NEARLY equals:\\
+\textbf{(A)} \SI{10}{\kilo\hertz} \quad \textbf{(B)} \SI{5}{\kilo\hertz} \quad \textbf{(C)} \SI{20}{\kilo\hertz} \quad \textbf{(D)} \SI{2.5}{\kilo\hertz}
+
+% [Topic 2 | AM transmission efficiency | Moderate | eta=(mu^2/2)/(1+mu^2/2) | Ans D]
+\item A DSB full-carrier AM transmitter is modulated to 100\% ($\mu=1$) by a single tone. The percentage of the total transmitted power that resides in the information-bearing sidebands MOST NEARLY equals:\\
+\textbf{(A)} \SI{50}{\percent} \quad \textbf{(B)} \SI{66.7}{\percent} \quad \textbf{(C)} \SI{25}{\percent} \quad \textbf{(D)} \SI{33.3}{\percent}
+
+% [Topic 2 | FM Carson bandwidth | Moderate | B=2(df+fm) | Ans B]
+\item A commercial FM broadcast signal has a peak frequency deviation of \SI{75}{\kilo\hertz} and a maximum modulating frequency of \SI{15}{\kilo\hertz}. By Carson's rule, the transmission bandwidth MOST NEARLY equals:\\
+\textbf{(A)} \SI{150}{\kilo\hertz} \quad \textbf{(B)} \SI{180}{\kilo\hertz} \quad \textbf{(C)} \SI{90}{\kilo\hertz} \quad \textbf{(D)} \SI{75}{\kilo\hertz}
+
+% [Topic 2 | FM modulation index | Moderate | beta=df/fm | Ans A]
+\item For the same broadcast FM signal of the previous item (peak deviation \SI{75}{\kilo\hertz}, modulating frequency \SI{15}{\kilo\hertz}), the modulation index MOST NEARLY equals, and the signal is classified as:\\
+\textbf{(A)} $\beta=5$, wideband FM \quad \textbf{(B)} $\beta=0.2$, narrowband FM\\
+\textbf{(C)} $\beta=90$, wideband FM \quad \textbf{(D)} $\beta=1125$, wideband FM
+
+% [Topic 2 | FM Bessel significant sidebands | Difficult | n pairs from table, B=2 n fm | Ans C]
+\item An FM signal has a modulation index $\beta=4.0$ with a single modulating tone of \SI{15}{\kilo\hertz}. Using the Bessel-function criterion (significant sidebands are those with amplitude $\geq 0.01$, giving 7 significant sideband pairs for $\beta=4$), the ACTUAL transmission bandwidth MOST NEARLY equals:\\
+\textbf{(A)} \SI{150}{\kilo\hertz} \quad \textbf{(B)} \SI{120}{\kilo\hertz} \quad \textbf{(C)} \SI{210}{\kilo\hertz} \quad \textbf{(D)} \SI{240}{\kilo\hertz}
+
+% [Topic 2 | Radio Rx / image frequency | Easy | f_img=fs+2 fIF (high-side) | Ans D]
+\item A superheterodyne AM receiver is tuned to a station at \SI{10}{\mega\hertz} and uses an IF of \SI{455}{\kilo\hertz} with high-side local-oscillator injection. The image frequency MOST NEARLY equals:\\
+\textbf{(A)} \SI{9.09}{\mega\hertz} \quad \textbf{(B)} \SI{10.455}{\mega\hertz} \quad \textbf{(C)} \SI{0.91}{\mega\hertz} \quad \textbf{(D)} \SI{10.91}{\mega\hertz}
+
+% [Topic 2 | Radio Rx / image frequency FM | Moderate | f_img=fs+2 fIF | Ans B]
+\item An FM receiver is tuned to \SI{98}{\mega\hertz} with an IF of \SI{10.7}{\mega\hertz} and high-side injection. The local oscillator and image frequencies MOST NEARLY equal:\\
+\textbf{(A)} $f_{LO}=\SI{87.3}{\mega\hertz}$, $f_{img}=\SI{76.6}{\mega\hertz}$ \quad \textbf{(B)} $f_{LO}=\SI{108.7}{\mega\hertz}$, $f_{img}=\SI{119.4}{\mega\hertz}$\\
+\textbf{(C)} $f_{LO}=\SI{108.7}{\mega\hertz}$, $f_{img}=\SI{98}{\mega\hertz}$ \quad \textbf{(D)} $f_{LO}=\SI{119.4}{\mega\hertz}$, $f_{img}=\SI{130.1}{\mega\hertz}$
+
+% [Topic 2 | Radio Rx / IF selectivity Q | Moderate | Q=fc/B | Ans A]
+\item The IF strip of an AM receiver is centered at \SI{455}{\kilo\hertz} and must pass a double-sideband signal whose highest modulating component is \SI{5}{\kilo\hertz}. The loaded quality factor $Q$ of the IF filter required to provide exactly this bandwidth MOST NEARLY equals:\\
+\textbf{(A)} $45.5$ \quad \textbf{(B)} $91$ \quad \textbf{(C)} $22.75$ \quad \textbf{(D)} $10$
+
+% [Topic 2 | PCM bit rate | Easy | Rb = fs n | Ans C]
+\item A single voice channel is sampled at \SI{8}{\kilo\hertz} and each sample is encoded with 8 bits in a PCM codec. The resulting bit rate MOST NEARLY equals:\\
+\textbf{(A)} \SI{8}{\kilo\bit\per\second} \quad \textbf{(B)} \SI{16}{\kilo\bit\per\second} \quad \textbf{(C)} \SI{64}{\kilo\bit\per\second} \quad \textbf{(D)} \SI{128}{\kilo\bit\per\second}
+
+% [Topic 2 | PCM SNR | Easy | SNR=6.02n+1.76 | Ans A]
+\item For an $n=8$ bit linear PCM system operating with a full-scale sinusoidal input, the maximum theoretical signal-to-quantization-noise ratio MOST NEARLY equals:\\
+\textbf{(A)} \SI{49.9}{\decibel} \quad \textbf{(B)} \SI{48.2}{\decibel} \quad \textbf{(C)} \SI{56}{\decibel} \quad \textbf{(D)} \SI{14}{\decibel}
+
+% [Topic 2 | QAM bits per symbol | Easy | log2 M | Ans B]
+\item A 64-QAM modem maps each transmitted symbol to a unique constellation point. The number of bits conveyed per symbol MOST NEARLY equals:\\
+\textbf{(A)} \SI{8}{bits} \quad \textbf{(B)} \SI{6}{bits} \quad \textbf{(C)} \SI{32}{bits} \quad \textbf{(D)} \SI{64}{bits}
+
+% [Topic 2 | FSK bandwidth | Moderate | B=2(df+fb) | Ans D]
+\item A binary FSK modem transmits at \SI{1200}{\bit\per\second} with a peak frequency deviation of \SI{1000}{\hertz} from the center frequency. Using $B=2(\Delta f + f_b)$, the transmission bandwidth MOST NEARLY equals:\\
+\textbf{(A)} \SI{2200}{\hertz} \quad \textbf{(B)} \SI{2400}{\hertz} \quad \textbf{(C)} \SI{4000}{\hertz} \quad \textbf{(D)} \SI{4400}{\hertz}
+
+% [Topic 2 | DSSS processing gain | Moderate | Gp=Rc/Rb -> dB | Ans A]
+\item A direct-sequence spread-spectrum system uses a chip rate of \SI{1.2288}{\mega\hertz} to spread a \SI{9600}{\bit\per\second} data stream. The processing gain expressed in decibels MOST NEARLY equals:\\
+\textbf{(A)} \SI{21}{\decibel} \quad \textbf{(B)} \SI{128}{\decibel} \quad \textbf{(C)} \SI{11}{\decibel} \quad \textbf{(D)} \SI{42}{\decibel}
+
+% [Topic 2 | PCM/TDM multi-step T1 | Difficult | Nyquist->bits->TDM+framing | Ans C]
+\item A telephone voice signal band-limited to \SI{4}{\kilo\hertz} is sampled at the Nyquist rate, encoded with 8 bits per sample, and 24 such channels are time-division multiplexed with one framing bit added per frame. The resulting aggregate (line) bit rate MOST NEARLY equals:\\
+\textbf{(A)} \SI{1.536}{\mega\bit\per\second} \quad \textbf{(B)} \SI{2.048}{\mega\bit\per\second} \quad \textbf{(C)} \SI{1.544}{\mega\bit\per\second} \quad \textbf{(D)} \SI{1.728}{\mega\bit\per\second}
+
+% [Topic 2 | OFDM subcarrier spacing | Difficult | df = BW/N_FFT | Ans B]
+\item An OFDM system (IEEE 802.11a style) occupies a channel bandwidth of \SI{20}{\mega\hertz} using a 64-point FFT, of which 52 subcarriers are active. The subcarrier (tone) spacing MOST NEARLY equals:\\
+\textbf{(A)} \SI{384.6}{\kilo\hertz} \quad \textbf{(B)} \SI{312.5}{\kilo\hertz} \quad \textbf{(C)} \SI{156.25}{\kilo\hertz} \quad \textbf{(D)} \SI{625}{\kilo\hertz}
+
+\end{enumerate}
+
+
+\section*{Topic 3: Digital Communications (Items 36--50)}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, align=left, start=36]
+
+% [Topic 3 | Intro / Nyquist min bandwidth | Easy | B=Rb/2 | Ans A]
+\item A baseband binary stream runs at \SI{10}{\mega\bit\per\second}. By the Nyquist criterion for zero inter-symbol interference, the MINIMUM (ideal brick-wall) channel bandwidth required MOST NEARLY equals:\\
+\textbf{(A)} \SI{5}{\mega\hertz} \quad \textbf{(B)} \SI{10}{\mega\hertz} \quad \textbf{(C)} \SI{20}{\mega\hertz} \quad \textbf{(D)} \SI{2.5}{\mega\hertz}
+
+% [Topic 3 | Intro / raised-cosine bandwidth | Moderate | B=(1+a)Rb/2 | Ans D]
+\item The same \SI{10}{\mega\bit\per\second} binary stream is shaped by a raised-cosine filter with a roll-off factor $\alpha=0.25$. The occupied transmission bandwidth MOST NEARLY equals:\\
+\textbf{(A)} \SI{5}{\mega\hertz} \quad \textbf{(B)} \SI{12.5}{\mega\hertz} \quad \textbf{(C)} \SI{6.5}{\mega\hertz} \quad \textbf{(D)} \SI{6.25}{\mega\hertz}
+
+% [Topic 3 | Line coding | Easy | Manchester property | Ans C]
+\item Among common line codes, which one guarantees a level transition at the center of every bit interval---providing inherent clock recovery and zero DC content at the expense of doubled bandwidth?\\
+\textbf{(A)} unipolar NRZ \quad \textbf{(B)} polar RZ \quad \textbf{(C)} Manchester (biphase) \quad \textbf{(D)} bipolar AMI
+
+% [Topic 3 | Quantization step / LSB | Moderate | q=Vpp/2^n | Ans A]
+\item A linear PCM coder spans a peak-to-peak input range of \SI{2}{\volt} using 8-bit quantization. The voltage represented by one least-significant bit (quantization step size) MOST NEARLY equals:\\
+\textbf{(A)} \SI{7.81}{\milli\volt} \quad \textbf{(B)} \SI{3.91}{\milli\volt} \quad \textbf{(C)} \SI{15.6}{\milli\volt} \quad \textbf{(D)} \SI{256}{\milli\volt}
+
+% [Topic 3 | Dynamic range -> bits -> rate | Difficult | DR=6.02n, Rb=fs n | Ans B]
+\item A linear PCM telephone codec must provide a dynamic range of at least \SI{84}{\decibel}. Using $\text{DR}_{\mathrm{dB}}\approx 6.02\,n$ and the standard \SI{8}{\kilo\hertz} sampling rate, the minimum number of bits per sample and the resulting bit rate MOST NEARLY equal:\\
+\textbf{(A)} $13$ bits, \SI{104}{\kilo\bit\per\second} \quad \textbf{(B)} $14$ bits, \SI{112}{\kilo\bit\per\second}\\
+\textbf{(C)} $14$ bits, \SI{896}{\kilo\bit\per\second} \quad \textbf{(D)} $12$ bits, \SI{96}{\kilo\bit\per\second}
+
+% [Topic 3 | BPSK null-to-null bandwidth | Easy | B=2 fb | Ans D]
+\item A BPSK modem transmits at \SI{2400}{\bit\per\second}. Its null-to-null transmission bandwidth MOST NEARLY equals:\\
+\textbf{(A)} \SI{2400}{\hertz} \quad \textbf{(B)} \SI{1200}{\hertz} \quad \textbf{(C)} \SI{9600}{\hertz} \quad \textbf{(D)} \SI{4800}{\hertz}
+
+% [Topic 3 | QAM spectral efficiency | Easy | log2 M bits/s/Hz | Ans A]
+\item A 16-QAM system operating at its Nyquist signaling limit achieves a theoretical spectral efficiency MOST NEARLY equal to:\\
+\textbf{(A)} \SI{4}{bits\per\second\per\hertz} \quad \textbf{(B)} \SI{16}{bits\per\second\per\hertz} \quad \textbf{(C)} \SI{2}{bits\per\second\per\hertz} \quad \textbf{(D)} \SI{8}{bits\per\second\per\hertz}
+
+% [Topic 3 | FSK min bandwidth from mark/space | Moderate | B=2(df+fb) | Ans C]
+\item A Bell-202-style FSK modem uses a mark frequency of \SI{1270}{\hertz} and a space frequency of \SI{1070}{\hertz} at a data rate of \SI{300}{\bit\per\second}. The minimum transmission bandwidth MOST NEARLY equals:\\
+\textbf{(A)} \SI{500}{\hertz} \quad \textbf{(B)} \SI{600}{\hertz} \quad \textbf{(C)} \SI{800}{\hertz} \quad \textbf{(D)} \SI{1000}{\hertz}
+
+% [Topic 3 | QAM/Gray coding | Moderate | Gray adjacency | Ans B]
+\item In a 16-QAM constellation employing Gray-coded symbol mapping, adjacent constellation points differ by exactly one bit. Consequently, a single most-likely symbol decision error produces a number of bit errors MOST NEARLY equal to:\\
+\textbf{(A)} $2$ \quad \textbf{(B)} $1$ \quad \textbf{(C)} $4$ \quad \textbf{(D)} $16$
+
+% [Topic 3 | Shannon entropy | Moderate | H = -sum p log2 p | Ans A]
+\item A discrete memoryless source emits four symbols with probabilities $\{0.5,\,0.25,\,0.125,\,0.125\}$. Its entropy MOST NEARLY equals:\\
+\textbf{(A)} \SI{1.75}{bits\per symbol} \quad \textbf{(B)} \SI{2.0}{bits\per symbol} \quad \textbf{(C)} \SI{1.0}{bits\per symbol} \quad \textbf{(D)} \SI{3.0}{bits\per symbol}
+
+% [Topic 3 | Hamming code check bits | Difficult | 2^r >= m+r+1 | Ans D]
+\item A block error-correcting code must protect an \SI{11}{bit} data word and correct any single-bit error. The minimum number of parity (check) bits and the resulting codeword length MOST NEARLY equal:\\
+\textbf{(A)} $5$ check bits, $n=16$ \quad \textbf{(B)} $3$ check bits, $n=14$ \quad \textbf{(C)} $11$ check bits, $n=22$ \quad \textbf{(D)} $4$ check bits, $n=15$
+
+% [Topic 3 | TDM aggregate rate | Easy | N x 64 kbps | Ans B]
+\item Twenty-four \SI{64}{\kilo\bit\per\second} PCM voice channels are byte-interleaved by a synchronous TDM multiplexer, ignoring framing overhead. The aggregate payload bit rate MOST NEARLY equals:\\
+\textbf{(A)} \SI{1.544}{\mega\bit\per\second} \quad \textbf{(B)} \SI{1.536}{\mega\bit\per\second} \quad \textbf{(C)} \SI{2.048}{\mega\bit\per\second} \quad \textbf{(D)} \SI{64}{\kilo\bit\per\second}
+
+% [Topic 3 | FDM group bandwidth | Easy | N x 4 kHz | Ans C]
+\item Twelve voice channels, each allotted the standard \SI{4}{\kilo\hertz} of bandwidth (including guard bands), are stacked by frequency-division multiplexing to form a basic group. The total bandwidth of the group MOST NEARLY equals:\\
+\textbf{(A)} \SI{60}{\kilo\hertz} \quad \textbf{(B)} \SI{12}{\kilo\hertz} \quad \textbf{(C)} \SI{48}{\kilo\hertz} \quad \textbf{(D)} \SI{96}{\kilo\hertz}
+
+% [Topic 3 | WDM channel spacing | Moderate | df = c dl / lambda^2 | Ans A]
+\item A DWDM optical system operating around \SI{1550}{\nano\meter} specifies a wavelength channel spacing of \SI{0.8}{\nano\meter}. The corresponding optical frequency spacing MOST NEARLY equals:\\
+\textbf{(A)} \SI{100}{\giga\hertz} \quad \textbf{(B)} \SI{50}{\giga\hertz} \quad \textbf{(C)} \SI{200}{\giga\hertz} \quad \textbf{(D)} \SI{12.5}{\giga\hertz}
+
+% [Topic 3 | TDM multi-step line rate | Difficult | levels->bits->rate+framing | Ans D]
+\item Twelve analog signals, each band-limited to \SI{3.4}{\kilo\hertz}, are sampled at \SI{8}{\kilo\hertz}, quantized into 128 levels, and time-division multiplexed with one framing bit appended per frame. The resulting line bit rate MOST NEARLY equals:\\
+\textbf{(A)} \SI{672}{\kilo\bit\per\second} \quad \textbf{(B)} \SI{768}{\kilo\bit\per\second} \quad \textbf{(C)} \SI{1.544}{\mega\bit\per\second} \quad \textbf{(D)} \SI{680}{\kilo\bit\per\second}
+
+\end{enumerate}
+
+
+\section*{Topic 4: Transmission and Antenna Systems (Items 51--73)}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, align=left, start=51]
+
+% [Topic 4 | TL / characteristic impedance | Easy | Z0=sqrt(L/C) | Ans B]
+\item A lossless coaxial transmission line has a distributed inductance of \SI{250}{\nano\henry\per\meter} and a distributed capacitance of \SI{100}{\pico\farad\per\meter}. Its characteristic impedance MOST NEARLY equals:\\
+\textbf{(A)} \SI{75}{\ohm} \quad \textbf{(B)} \SI{50}{\ohm} \quad \textbf{(C)} \SI{100}{\ohm} \quad \textbf{(D)} \SI{25}{\ohm}
+
+% [Topic 4 | TL / reflection coefficient | Moderate | Gamma=(ZL-Z0)/(ZL+Z0) | Ans A]
+\item A \SI{50}{\ohm} line is terminated in a purely resistive load of \SI{75}{\ohm}. The voltage reflection coefficient at the load MOST NEARLY equals:\\
+\textbf{(A)} $0.20$ \quad \textbf{(B)} $-0.20$ \quad \textbf{(C)} $0.50$ \quad \textbf{(D)} $0.33$
+
+% [Topic 4 | TL / VSWR | Moderate | S=(1+|G|)/(1-|G|) | Ans C]
+\item For the line of the previous item (reflection coefficient magnitude $0.20$), the voltage standing-wave ratio MOST NEARLY equals:\\
+\textbf{(A)} $2.0$ \quad \textbf{(B)} $1.2$ \quad \textbf{(C)} $1.5$ \quad \textbf{(D)} $3.0$
+
+% [Topic 4 | TL / return loss | Moderate | RL=-20 log|Gamma| | Ans D]
+\item For a reflection-coefficient magnitude of $0.20$, the return loss MOST NEARLY equals:\\
+\textbf{(A)} \SI{7}{\decibel} \quad \textbf{(B)} \SI{20}{\decibel} \quad \textbf{(C)} \SI{1.5}{\decibel} \quad \textbf{(D)} \SI{14}{\decibel}
+
+% [Topic 4 | TL / quarter-wave + Smith | Difficult | Zin=Z0^2/ZL | Ans A]
+\item A lossless \SI{50}{\ohm} line is terminated in $Z_L=\SI{25}{\ohm}$ (purely resistive). Moving from the load \emph{toward the generator} (clockwise on the Smith chart, where one full revolution corresponds to $\lambda/2$) a distance of exactly $\lambda/4$, the input impedance seen MOST NEARLY equals:\\
+\textbf{(A)} \SI{100}{\ohm} \quad \textbf{(B)} \SI{12.5}{\ohm} \quad \textbf{(C)} \SI{50}{\ohm} \quad \textbf{(D)} \SI{25}{\ohm}
+
+% [Topic 4 | Propagation / FSPL dB | Easy | 32.44+20log f(MHz)+20log d(km) | Ans B]
+\item A microwave link operates at \SI{2}{\giga\hertz} over a line-of-sight path of \SI{10}{\kilo\meter} in free space. The free-space path loss MOST NEARLY equals:\\
+\textbf{(A)} \SI{98.5}{\decibel} \quad \textbf{(B)} \SI{118.5}{\decibel} \quad \textbf{(C)} \SI{138}{\decibel} \quad \textbf{(D)} \SI{92.4}{\decibel}
+
+% [Topic 4 | Propagation / power density | Moderate | S=Pt/(4 pi d^2) | Ans C]
+\item An isotropic radiator transmits \SI{100}{\watt} into free space. At a distance of \SI{10}{\kilo\meter}, the power density (Poynting flux) MOST NEARLY equals:\\
+\textbf{(A)} \SI{7.96}{\nano\watt\per\meter\squared} \quad \textbf{(B)} \SI{0.796}{\micro\watt\per\meter\squared} \quad \textbf{(C)} \SI{79.6}{\nano\watt\per\meter\squared} \quad \textbf{(D)} \SI{159}{\nano\watt\per\meter\squared}
+
+% [Topic 4 | Propagation / field strength | Moderate | E=sqrt(30 Pt Gt)/d | Ans A]
+\item A transmitter feeds \SI{1000}{\watt} to an isotropic antenna ($G_t=1$). The free-space electric field strength at \SI{10}{\kilo\meter} MOST NEARLY equals:\\
+\textbf{(A)} \SI{17.32}{\milli\volt\per\meter} \quad \textbf{(B)} \SI{1.732}{\milli\volt\per\meter} \quad \textbf{(C)} \SI{173.2}{\milli\volt\per\meter} \quad \textbf{(D)} \SI{54.77}{\milli\volt\per\meter}
+
+% [Topic 4 | Propagation / EIRP | Moderate | EIRP=Pt-Lfeed+Gt (dB) | Ans D]
+\item A transmitter delivers \SI{10}{\watt} (\SI{40}{dBm}) into a feedline with \SI{3}{\decibel} loss, driving an antenna of \SI{16}{dBi} gain. The effective isotropic radiated power MOST NEARLY equals:\\
+\textbf{(A)} \SI{56}{dBm} \quad \textbf{(B)} \SI{23}{dBm} \quad \textbf{(C)} \SI{53}{dBW} \quad \textbf{(D)} \SI{53}{dBm}
+
+% [Topic 4 | Propagation / link budget | Moderate | Pr=Pt+Gt+Gr-Lfs-Lmisc | Ans B]
+\item A radio link has transmit power \SI{43}{dBm}, transmit and receive antenna gains of \SI{20}{dBi} each, free-space path loss \SI{140}{\decibel}, and miscellaneous losses of \SI{5}{\decibel}. The received signal power MOST NEARLY equals:\\
+\textbf{(A)} \SI{-52}{dBm} \quad \textbf{(B)} \SI{-62}{dBm} \quad \textbf{(C)} \SI{-72}{dBm} \quad \textbf{(D)} \SI{+62}{dBm}
+
+% [Topic 4 | Propagation / critical frequency | Moderate | fc=9 sqrt(Nmax) | Ans A]
+\item An ionospheric layer has a maximum electron density of $N_{\max}=\SI{1.2e12}{\per\meter\cubed}$. Its critical frequency MOST NEARLY equals:\\
+\textbf{(A)} \SI{9.86}{\mega\hertz} \quad \textbf{(B)} \SI{10.8}{\mega\hertz} \quad \textbf{(C)} \SI{9.0}{\mega\hertz} \quad \textbf{(D)} \SI{3.29}{\mega\hertz}
+
+% [Topic 4 | Propagation / MUF | Moderate | MUF=fc/cos(theta) | Ans C]
+\item For an ionospheric layer of critical frequency \SI{10}{\mega\hertz} and a wave incident at an angle of \SI{60}{\degree} (measured from the vertical), the maximum usable frequency MOST NEARLY equals:\\
+\textbf{(A)} \SI{11.5}{\mega\hertz} \quad \textbf{(B)} \SI{5}{\mega\hertz} \quad \textbf{(C)} \SI{20}{\mega\hertz} \quad \textbf{(D)} \SI{17.3}{\mega\hertz}
+
+% [Topic 4 | Propagation / ionospheric layers | Easy | F2 concept | Ans D]
+\item Which ionospheric layer is highest in altitude, persists through the night, and is chiefly responsible for long-distance HF sky-wave propagation?\\
+\textbf{(A)} D layer \quad \textbf{(B)} E layer \quad \textbf{(C)} F1 layer \quad \textbf{(D)} F2 layer
+
+% [Topic 4 | Antennas / dipole radiation resistance | Easy | ~73 ohm | Ans A]
+\item A resonant half-wave dipole in free space presents an input (radiation) resistance MOST NEARLY equal to:\\
+\textbf{(A)} \SI{73}{\ohm} \quad \textbf{(B)} \SI{50}{\ohm} \quad \textbf{(C)} \SI{377}{\ohm} \quad \textbf{(D)} \SI{300}{\ohm}
+
+% [Topic 4 | Antennas / effective aperture | Moderate | Ae=G lambda^2/4pi | Ans B]
+\item A receiving antenna has a power gain of $100$ (linear) and operates at \SI{300}{\mega\hertz}. Its effective aperture (capture area) MOST NEARLY equals:\\
+\textbf{(A)} \SI{0.0796}{\meter\squared} \quad \textbf{(B)} \SI{7.96}{\meter\squared} \quad \textbf{(C)} \SI{79.6}{\meter\squared} \quad \textbf{(D)} \SI{25}{\meter\squared}
+
+% [Topic 4 | Antennas / parabolic dish gain | Moderate | G=eta(pi D/lambda)^2 | Ans C]
+\item A parabolic dish of \SI{3}{\meter} diameter operates at \SI{10}{\giga\hertz} with an aperture efficiency of $0.55$. Its gain MOST NEARLY equals:\\
+\textbf{(A)} \SI{50}{dBi} \quad \textbf{(B)} \SI{44.8}{dBi} \quad \textbf{(C)} \SI{47.3}{dBi} \quad \textbf{(D)} \SI{17.3}{dBi}
+
+% [Topic 4 | Antennas / dish beamwidth | Moderate | theta ~ 70 lambda/D | Ans A]
+\item For the same \SI{3}{\meter} dish at \SI{10}{\giga\hertz}, the half-power beamwidth MOST NEARLY equals:\\
+\textbf{(A)} \SI{0.7}{\degree} \quad \textbf{(B)} \SI{7}{\degree} \quad \textbf{(C)} \SI{0.07}{\degree} \quad \textbf{(D)} \SI{2.1}{\degree}
+
+% [Topic 4 | Antennas / beamwidth-gain approx | Moderate | G ~ 41253/(az x el) | Ans D]
+\item A pencil-beam antenna has an azimuth beamwidth of \SI{2}{\degree} and an elevation beamwidth of \SI{2}{\degree}. Using the approximation $G\approx 41253/(\theta_{az}\theta_{el})$, its gain MOST NEARLY equals:\\
+\textbf{(A)} \SI{41.2}{dBi} \quad \textbf{(B)} \SI{37}{dBi} \quad \textbf{(C)} \SI{10313}{dBi} \quad \textbf{(D)} \SI{40.1}{dBi}
+
+% [Topic 4 | Antennas / dBd to dBi | Moderate | dBi = dBd + 2.15 | Ans B]
+\item A Yagi-Uda antenna is rated at \SI{12}{dBd} (gain referenced to a half-wave dipole). Expressed relative to an isotropic radiator, its gain MOST NEARLY equals:\\
+\textbf{(A)} \SI{9.85}{dBi} \quad \textbf{(B)} \SI{14.15}{dBi} \quad \textbf{(C)} \SI{12}{dBi} \quad \textbf{(D)} \SI{26.3}{dBi}
+
+% [Topic 4 | Waveguide / cutoff frequency | Easy | fc=c/2a TE10 | Ans A]
+\item A rectangular waveguide (WR-90) has a broad-wall internal dimension $a=\SI{2.286}{\centi\meter}$. The cutoff frequency of the dominant $\mathrm{TE}_{10}$ mode MOST NEARLY equals:\\
+\textbf{(A)} \SI{6.56}{\giga\hertz} \quad \textbf{(B)} \SI{13.1}{\giga\hertz} \quad \textbf{(C)} \SI{3.28}{\giga\hertz} \quad \textbf{(D)} \SI{6.56}{\mega\hertz}
+
+% [Topic 4 | Waveguide / guide wavelength | Moderate | lg=l/sqrt(1-(fc/f)^2) | Ans C]
+\item The WR-90 guide above ($f_c=\SI{6.56}{\giga\hertz}$) is operated at \SI{10}{\giga\hertz}. The guide wavelength MOST NEARLY equals:\\
+\textbf{(A)} \SI{3.0}{\centi\meter} \quad \textbf{(B)} \SI{2.26}{\centi\meter} \quad \textbf{(C)} \SI{3.97}{\centi\meter} \quad \textbf{(D)} \SI{4.58}{\centi\meter}
+
+% [Topic 4 | Fiber / NA and acceptance angle | Moderate | NA=sqrt(n1^2-n2^2) | Ans A]
+\item A step-index fiber has a core index $n_1=1.48$ and cladding index $n_2=1.46$. Its numerical aperture and acceptance angle (half-angle, in air) MOST NEARLY equal:\\
+\textbf{(A)} $\mathrm{NA}=0.2425$, $\theta_a=\SI{14}{\degree}$ \quad \textbf{(B)} $\mathrm{NA}=0.02$, $\theta_a=\SI{1.1}{\degree}$\\
+\textbf{(C)} $\mathrm{NA}=0.49$, $\theta_a=\SI{29}{\degree}$ \quad \textbf{(D)} $\mathrm{NA}=0.2425$, $\theta_a=\SI{76}{\degree}$
+
+% [Topic 4 | Fiber / optical link power budget | Difficult | Pr=Pt-losses; margin | Ans B]
+\item An optical link launches \SI{0}{dBm} into a fiber span. It includes 2 connectors at \SI{0.5}{\decibel} each, 4 fusion splices at \SI{0.1}{\decibel} each, and \SI{40}{\kilo\meter} of fiber rated at \SI{0.35}{\decibel\per\kilo\meter}. If the receiver sensitivity is \SI{-28}{dBm}, the received power and system margin MOST NEARLY equal:\\
+\textbf{(A)} \SI{-14.4}{dBm}; \SI{13.6}{\decibel} margin \quad \textbf{(B)} \SI{-15.4}{dBm}; \SI{12.6}{\decibel} margin (link closes)\\
+\textbf{(C)} \SI{-1.0}{dBm}; \SI{27}{\decibel} margin \quad \textbf{(D)} \SI{-29.4}{dBm}; link fails
+
+\end{enumerate}
+
+
+\section*{Topic 5: Electronics 3 --- Electronic Systems and Design (Items 74--80)}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, align=left, start=74]
+
+% [Topic 5 | Optoelectronics / responsivity | Easy | R=Iph/Popt | Ans D]
+\item A photodiode produces a photocurrent of \SI{0.5}{\milli\ampere} when illuminated by an optical power of \SI{1}{\milli\watt}. Its responsivity MOST NEARLY equals:\\
+\textbf{(A)} \SI{2}{\ampere\per\watt} \quad \textbf{(B)} \SI{0.5}{\milli\ampere\per\watt} \quad \textbf{(C)} \SI{1}{\ampere\per\watt} \quad \textbf{(D)} \SI{0.5}{\ampere\per\watt}
+
+% [Topic 5 | Optoelectronics / photocurrent | Moderate | Iph=R Popt | Ans A]
+\item An InGaAs photodiode has a responsivity of \SI{0.6}{\ampere\per\watt} at \SI{850}{\nano\meter}. When an incident optical power of \SI{100}{\micro\watt} strikes it, the resulting photocurrent MOST NEARLY equals:\\
+\textbf{(A)} \SI{60}{\micro\ampere} \quad \textbf{(B)} \SI{167}{\micro\ampere} \quad \textbf{(C)} \SI{6}{\micro\ampere} \quad \textbf{(D)} \SI{0.6}{\micro\ampere}
+
+% [Topic 5 | Interfacing / ADC LSB | Moderate | LSB=Vref/2^n | Ans C]
+\item A 12-bit ADC uses a reference voltage of \SI{5}{\volt}. The voltage corresponding to one least-significant bit MOST NEARLY equals:\\
+\textbf{(A)} \SI{1.22}{\micro\volt} \quad \textbf{(B)} \SI{2.44}{\milli\volt} \quad \textbf{(C)} \SI{1.22}{\milli\volt} \quad \textbf{(D)} \SI{0.61}{\milli\volt}
+
+% [Topic 5 | Interfacing / ADC bits + rate | Difficult | 2^n>=range/res; Rb=n fs | Ans B]
+\item A sensor with a \SI{0}{\volt} to \SI{10}{\volt} output must be digitized so that one LSB represents no more than \SI{5}{\milli\volt}, then sampled at \SI{1}{\kilo\hertz}. The minimum ADC word length and the resulting serial data rate MOST NEARLY equal:\\
+\textbf{(A)} $12$ bits, \SI{12}{\kilo\bit\per\second} \quad \textbf{(B)} $11$ bits, \SI{11}{\kilo\bit\per\second}\\
+\textbf{(C)} $10$ bits, \SI{10}{\kilo\bit\per\second} \quad \textbf{(D)} $11$ bits, \SI{11}{\kilo\byte\per\second}
+
+% [Topic 5 | BMS / SCADA architecture | Easy | RTU concept | Ans A]
+\item In a SCADA system, which component is the field-located device that acquires sensor measurements and executes control commands at a remote site, reporting back to the central master?\\
+\textbf{(A)} RTU (Remote Terminal Unit) \quad \textbf{(B)} MTU (Master Terminal Unit) \quad \textbf{(C)} HMI (Human-Machine Interface) \quad \textbf{(D)} Historian server
+
+% [Topic 5 | BMS / lighting protocol | Easy | DALI concept | Ans D]
+\item Which digital protocol is the recognized standard for addressable dimming control of luminaires and electronic ballasts in commercial building lighting systems?\\
+\textbf{(A)} DMX512 \quad \textbf{(B)} BACnet \quad \textbf{(C)} Modbus RTU \quad \textbf{(D)} DALI
+
+% [Topic 5 | BMS / CCTV bandwidth | Moderate | bits = WxHxbppxfps | Ans B]
+\item A surveillance camera produces uncompressed video at \SI{1920}{}$\times$\SI{1080}{} resolution, \SI{30}{} frames per second, with \SI{24}{bits} per pixel. The raw (uncompressed) bit rate MOST NEARLY equals:\\
+\textbf{(A)} \SI{1.49}{\mega\bit\per\second} \quad \textbf{(B)} \SI{1.49}{\giga\bit\per\second} \quad \textbf{(C)} \SI{149}{\mega\bit\per\second} \quad \textbf{(D)} \SI{62}{\mega\bit\per\second}
+
+\end{enumerate}
+
+
+\section*{Topic 6: Data Communications (Items 81--100)}
+
+\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*, align=left, start=81]
+
+% [Topic 6 | Topology / full mesh links | Easy | n(n-1)/2 | Ans A]
+\item A fully meshed network interconnects 10 nodes with point-to-point links. The total number of physical links required MOST NEARLY equals:\\
+\textbf{(A)} $45$ \quad \textbf{(B)} $90$ \quad \textbf{(C)} $100$ \quad \textbf{(D)} $55$
+
+% [Topic 6 | baud vs bit rate | Easy | Rb = baud x log2 M | Ans C]
+\item A modem signals at \SI{2400}{baud} using 8-level (8-PSK) modulation. Its bit rate MOST NEARLY equals:\\
+\textbf{(A)} \SI{2400}{\bit\per\second} \quad \textbf{(B)} \SI{4800}{\bit\per\second} \quad \textbf{(C)} \SI{7200}{\bit\per\second} \quad \textbf{(D)} \SI{800}{\bit\per\second}
+
+% [Topic 6 | bandwidth vs throughput | Easy | concept | Ans D]
+\item Which term denotes the actual rate of \emph{successful} data delivery across a link---a figure that is typically lower than the channel's nominal capacity due to overhead and errors?\\
+\textbf{(A)} Bandwidth \quad \textbf{(B)} Latency \quad \textbf{(C)} Baud rate \quad \textbf{(D)} Throughput
+
+% [Topic 6 | transfer time | Moderate | t = bits/rate; MB->Mb | Ans A]
+\item A \SI{10}{\mega\byte} file is transferred across a \SI{100}{\mega\bit\per\second} full-duplex link with no protocol overhead. The transfer time MOST NEARLY equals:\\
+\textbf{(A)} \SI{0.8}{\second} \quad \textbf{(B)} \SI{0.1}{\second} \quad \textbf{(C)} \SI{8}{\second} \quad \textbf{(D)} \SI{1.25}{\second}
+
+% [Topic 6 | full mesh links + ports | Difficult | n(n-1)/2 and n-1 ports | Ans B]
+\item Five branch sites are interconnected in a full-mesh WAN using dedicated leased lines, each router providing one port per link. The number of leased lines and the number of WAN ports required \emph{per router} MOST NEARLY equal:\\
+\textbf{(A)} $20$ lines, $5$ ports \quad \textbf{(B)} $10$ lines, $4$ ports \quad \textbf{(C)} $10$ lines, $5$ ports \quad \textbf{(D)} $25$ lines, $4$ ports
+
+% [Topic 6 | DS0 / voice channel rate | Easy | 8000 x 8 | Ans C]
+\item A standard PCM telephone channel samples the voice signal at \SI{8000}{} samples per second and encodes each sample with 8 bits. The resulting channel bit rate (DS0) MOST NEARLY equals:\\
+\textbf{(A)} \SI{56}{\kilo\bit\per\second} \quad \textbf{(B)} \SI{32}{\kilo\bit\per\second} \quad \textbf{(C)} \SI{64}{\kilo\bit\per\second} \quad \textbf{(D)} \SI{128}{\kilo\bit\per\second}
+
+% [Topic 6 | T1 carrier rate | Easy | 24x64k + 8k framing | Ans A]
+\item A North American T1 carrier multiplexes 24 DS0 voice channels and adds one framing bit per frame at \SI{8000}{} frames per second. Its line rate MOST NEARLY equals:\\
+\textbf{(A)} \SI{1.544}{\mega\bit\per\second} \quad \textbf{(B)} \SI{2.048}{\mega\bit\per\second} \quad \textbf{(C)} \SI{1.536}{\mega\bit\per\second} \quad \textbf{(D)} \SI{1.984}{\mega\bit\per\second}
+
+% [Topic 6 | E1 carrier rate | Easy | 32x64k | Ans D]
+\item A European E1 carrier uses 32 time slots of \SI{64}{\kilo\bit\per\second} each (30 for voice, 2 for signaling/sync). Its line rate MOST NEARLY equals:\\
+\textbf{(A)} \SI{1.544}{\mega\bit\per\second} \quad \textbf{(B)} \SI{1.92}{\mega\bit\per\second} \quad \textbf{(C)} \SI{2.0}{\mega\bit\per\second} \quad \textbf{(D)} \SI{2.048}{\mega\bit\per\second}
+
+% [Topic 6 | async efficiency | Moderate | data/(start+data+stop) | Ans B]
+\item An asynchronous serial link runs at \SI{9600}{\bit\per\second} using 8 data bits, 1 start bit, and 1 stop bit per character. The effective \emph{data} throughput MOST NEARLY equals:\\
+\textbf{(A)} \SI{9.6}{\kilo\bit\per\second} \quad \textbf{(B)} \SI{7.68}{\kilo\bit\per\second} \quad \textbf{(C)} \SI{8.0}{\kilo\bit\per\second} \quad \textbf{(D)} \SI{6.4}{\kilo\bit\per\second}
+
+% [Topic 6 | synchronization type | Easy | async concept | Ans A]
+\item Framing each character individually with a start bit and a stop bit, so that the transmitter and receiver clocks need only agree for the duration of one character, is characteristic of which transmission mode?\\
+\textbf{(A)} Asynchronous \quad \textbf{(B)} Synchronous \quad \textbf{(C)} Isochronous \quad \textbf{(D)} Plesiochronous
+
+% [Topic 6 | cryptography / asymmetric | Easy | RSA concept | Ans C]
+\item Which of the following cryptographic algorithms is asymmetric, employing a mathematically related public/private key pair rather than a single shared secret?\\
+\textbf{(A)} AES \quad \textbf{(B)} DES \quad \textbf{(C)} RSA \quad \textbf{(D)} 3DES
+
+% [Topic 6 | AES key length | Easy | 128/192/256 | Ans D]
+\item The Advanced Encryption Standard (AES) is defined for symmetric key lengths MOST NEARLY of:\\
+\textbf{(A)} 56 bits \quad \textbf{(B)} 64 bits \quad \textbf{(C)} 1024 bits \quad \textbf{(D)} 128, 192, or 256 bits
+
+% [Topic 6 | OSI transport PDU | Easy | segment | Ans A]
+\item In the OSI reference model, the protocol data unit handled at the Transport layer (e.g., by TCP) is called a:\\
+\textbf{(A)} Segment \quad \textbf{(B)} Packet \quad \textbf{(C)} Frame \quad \textbf{(D)} Bit
+
+% [Topic 6 | OSI network layer | Easy | layer 3 routing | Ans B]
+\item Logical addressing and end-to-end routing of packets across multiple networks are functions of which OSI layer?\\
+\textbf{(A)} Data Link (Layer 2) \quad \textbf{(B)} Network (Layer 3) \quad \textbf{(C)} Transport (Layer 4) \quad \textbf{(D)} Physical (Layer 1)
+
+% [Topic 6 | TCP vs UDP header | Moderate | UDP=8 bytes | Ans C]
+\item Compared with the minimum 20-byte TCP header, the UDP header is connectionless and fixed in size at MOST NEARLY:\\
+\textbf{(A)} \SI{20}{bytes} \quad \textbf{(B)} \SI{40}{bytes} \quad \textbf{(C)} \SI{8}{bytes} \quad \textbf{(D)} \SI{12}{bytes}
+
+% [Topic 6 | subnetting usable hosts | Moderate | 2^h - 2 | Ans A]
+\item A network is assigned the CIDR prefix \texttt{/26}. The number of \emph{usable} host addresses per subnet MOST NEARLY equals:\\
+\textbf{(A)} $62$ \quad \textbf{(B)} $64$ \quad \textbf{(C)} $30$ \quad \textbf{(D)} $126$
+
+% [Topic 6 | subnetting design | Difficult | choose mask for >=50 hosts | Ans D]
+\item The block \texttt{192.168.10.0/24} must be divided into equal subnets, each supporting at least 50 usable hosts, while maximizing the number of subnets. The required mask, the number of subnets, and the usable hosts per subnet MOST NEARLY equal:\\
+\textbf{(A)} \texttt{/25}, 2 subnets, 126 hosts \quad \textbf{(B)} \texttt{/27}, 8 subnets, 30 hosts\\
+\textbf{(C)} \texttt{/26}, 4 subnets, 64 hosts \quad \textbf{(D)} \texttt{/26}, 4 subnets, 62 hosts
+
+% [Topic 6 | ISDN BRI | Easy | 2B+D = 144 kbps | Ans B]
+\item An ISDN Basic Rate Interface provides two bearer (B) channels of \SI{64}{\kilo\bit\per\second} and one delta (D) channel of \SI{16}{\kilo\bit\per\second}. Its total bit rate MOST NEARLY equals:\\
+\textbf{(A)} \SI{128}{\kilo\bit\per\second} \quad \textbf{(B)} \SI{144}{\kilo\bit\per\second} \quad \textbf{(C)} \SI{192}{\kilo\bit\per\second} \quad \textbf{(D)} \SI{1.544}{\mega\bit\per\second}
+
+% [Topic 6 | 802.11 bands | Moderate | 802.11a = 5 GHz | Ans A]
+\item Which legacy IEEE 802.11 standard operates exclusively in the \SI{5}{\giga\hertz} band and provides a maximum raw data rate of \SI{54}{\mega\bit\per\second}?\\
+\textbf{(A)} 802.11a \quad \textbf{(B)} 802.11b \quad \textbf{(C)} 802.11g \quad \textbf{(D)} 802.11n
+
+% [Topic 6 | ATM payload efficiency | Difficult | 48/53 of line rate | Ans C]
+\item ATM cells are 53 bytes long (5-byte header + 48-byte payload). When ATM is carried over a \SI{155.52}{\mega\bit\per\second} STM-1 link, the maximum user (payload) throughput, accounting for cell-tax overhead only, MOST NEARLY equals:\\
+\textbf{(A)} \SI{155.52}{\mega\bit\per\second} \quad \textbf{(B)} \SI{149.76}{\mega\bit\per\second} \quad \textbf{(C)} \SI{140.8}{\mega\bit\per\second} \quad \textbf{(D)} \SI{135.6}{\mega\bit\per\second}
+
+\end{enumerate}
+
+\clearpage
+
+
+% =====================================================================
+\section*{SECTION 2: ANSWER KEY}
+% =====================================================================
+\noindent\emph{Difficulty legend:} E = Easy (Introductory), M = Moderate (Enabling), D = Difficult (Demonstrative).\\
+\emph{Topic legend:} T1 Signals/Spectra, T2 Principles of Comms, T3 Digital Comms, T4 Transmission \& Antenna, T5 Electronic Systems, T6 Data Comms.
+
+\vspace{8pt}
+\begin{center}
+\begin{tabular}{@{}clccl@{}}
+\toprule
+\textbf{Item} & \textbf{Ans} & \textbf{Diff} & \textbf{Topic} & \textbf{Key Formula} \\
+\midrule
+1  & B & M & T1 & $E=\int|x(t)|^2\,dt$ \\
+2  & C & M & T1 & $T=1/\gcd(f_1,f_2)$ \\
+3  & D & M & T1 & $f_{alias}=|f-nf_s|$ \\
+4  & A & D & T1 & $f_{s,\min}=2B$ (integer band) \\
+5  & C & M & T1 & $H(z)=Y(z)/X(z)$ \\
+6  & A & M & T1 & $h[n]=a^n u[n]$ \\
+7  & B & D & T1 & poles = roots of denom. \\
+8  & D & M & T1 & $y=x*h$ \\
+9  & A & M & T1 & $H(1)=\sum h[n]$ (DC gain) \\
+10 & C & D & T1 & $X[k]=\sum x[n]e^{-j2\pi kn/N}$ \\
+11 & D & E & T2 & $C=B\log_2(1+S/N)$ \\
+12 & B & E & T2 & $I=\log_2(1/p)$ \\
+13 & A & M & T2 & $C=2B\log_2 M$ \\
+14 & C & M & T2 & $\mathrm{SNR_{dB}}=10\log(P_s/P_n)$ \\
+15 & B & E & T2 & $P_n=kTB$ ($-174$ dBm/Hz) \\
+16 & A & M & T2 & $\mathrm{NF=SNR_{in}-SNR_{out}}$ \\
+17 & D & M & T2 & $T_e=(F-1)T_0$ \\
+18 & A & M & T2 & $V_n=\sqrt{4kTBR}$ \\
+19 & C & D & T2 & $F=F_1+(F_2-1)/G_1$ \\
+20 & B & E & T2 & $P_T=P_c(1+\mu^2/2)$ \\
+21 & A & E & T2 & $B=2f_m$ \\
+22 & D & M & T2 & $\eta=(\mu^2/2)/(1+\mu^2/2)$ \\
+23 & B & M & T2 & $B=2(\Delta f+f_m)$ \\
+24 & A & M & T2 & $\beta=\Delta f/f_m$ \\
+25 & C & D & T2 & $B=2nf_m$ (Bessel) \\
+\bottomrule
+\end{tabular}
+\quad
+\begin{tabular}{@{}clccl@{}}
+\toprule
+\textbf{Item} & \textbf{Ans} & \textbf{Diff} & \textbf{Topic} & \textbf{Key Formula} \\
+\midrule
+26 & D & E & T2 & $f_{img}=f_s+2f_{IF}$ \\
+27 & B & M & T2 & $f_{LO}=f_s+f_{IF}$ \\
+28 & A & M & T2 & $Q=f_c/B$ \\
+29 & C & E & T2 & $R_b=f_s\,n$ \\
+30 & A & E & T2 & $\mathrm{SNR}=6.02n+1.76$ \\
+31 & B & E & T2 & $b=\log_2 M$ \\
+32 & D & M & T2 & $B=2(\Delta f+f_b)$ \\
+33 & A & M & T2 & $G_p=R_c/R_b$ (dB) \\
+34 & C & D & T2 & T1 $=24(64k)+8k$ \\
+35 & B & D & T2 & $\Delta f=\mathrm{BW}/N_{FFT}$ \\
+36 & A & E & T3 & $B=R_b/2$ \\
+37 & D & M & T3 & $B=(1+\alpha)R_b/2$ \\
+38 & C & E & T3 & Manchester (biphase) \\
+39 & A & M & T3 & $q=V_{pp}/2^n$ \\
+40 & B & D & T3 & $\mathrm{DR}=6.02n$; $R_b=f_s n$ \\
+41 & D & E & T3 & $B=2f_b$ (BPSK) \\
+42 & A & E & T3 & $\eta=\log_2 M$ \\
+43 & C & M & T3 & $B=2(\Delta f+f_b)$ \\
+44 & B & M & T3 & Gray $\Rightarrow$ 1 bit/symbol err \\
+45 & A & M & T3 & $H=-\sum p\log_2 p$ \\
+46 & D & D & T3 & $2^r\ge m+r+1$ \\
+47 & B & E & T3 & $N\times 64$ kbps \\
+48 & C & E & T3 & $N\times 4$ kHz \\
+49 & A & M & T3 & $\Delta f=c\,\Delta\lambda/\lambda^2$ \\
+50 & D & D & T3 & levels$\to n$; $R_b=Nnf_s+$frm \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{8pt}
+\begin{center}
+\begin{tabular}{@{}clccl@{}}
+\toprule
+\textbf{Item} & \textbf{Ans} & \textbf{Diff} & \textbf{Topic} & \textbf{Key Formula} \\
+\midrule
+51 & B & E & T4 & $Z_0=\sqrt{L/C}$ \\
+52 & A & M & T4 & $\Gamma=(Z_L-Z_0)/(Z_L+Z_0)$ \\
+53 & C & M & T4 & $S=(1+|\Gamma|)/(1-|\Gamma|)$ \\
+54 & D & M & T4 & $\mathrm{RL}=-20\log|\Gamma|$ \\
+55 & A & D & T4 & $Z_{in}=Z_0^2/Z_L$ \\
+56 & B & E & T4 & $32.44+20\log f+20\log d$ \\
+57 & C & M & T4 & $S=P/(4\pi d^2)$ \\
+58 & A & M & T4 & $E=\sqrt{30P_tG_t}/d$ \\
+59 & D & M & T4 & $\mathrm{EIRP}=P_t-L+G_t$ \\
+60 & B & M & T4 & $P_r=P_t+G_t+G_r-L$ \\
+61 & A & M & T4 & $f_c=9\sqrt{N_{\max}}$ \\
+62 & C & M & T4 & $\mathrm{MUF}=f_c/\cos\theta$ \\
+63 & D & E & T4 & F2 layer \\
+64 & A & E & T4 & $R_{rad}\approx 73\,\Omega$ \\
+65 & B & M & T4 & $A_e=G\lambda^2/4\pi$ \\
+66 & C & M & T4 & $G=\eta(\pi D/\lambda)^2$ \\
+67 & A & M & T4 & $\theta\approx 70\lambda/D$ \\
+68 & D & M & T4 & $G\approx 41253/(\theta_a\theta_e)$ \\
+69 & B & M & T4 & $\mathrm{dBi}=\mathrm{dBd}+2.15$ \\
+70 & A & E & T4 & $f_c=c/2a$ \\
+71 & C & M & T4 & $\lambda_g=\lambda/\sqrt{1-(f_c/f)^2}$ \\
+72 & A & M & T4 & $\mathrm{NA}=\sqrt{n_1^2-n_2^2}$ \\
+73 & B & D & T4 & $P_r=P_t-\sum L$; margin \\
+\bottomrule
+\end{tabular}
+\quad
+\begin{tabular}{@{}clccl@{}}
+\toprule
+\textbf{Item} & \textbf{Ans} & \textbf{Diff} & \textbf{Topic} & \textbf{Key Formula} \\
+\midrule
+74 & D & E & T5 & $R=I_{ph}/P_{opt}$ \\
+75 & A & M & T5 & $I_{ph}=R\,P_{opt}$ \\
+76 & C & M & T5 & $\mathrm{LSB}=V_{ref}/2^n$ \\
+77 & B & D & T5 & $2^n\ge V/\,\mathrm{res}$; $R_b=nf_s$ \\
+78 & A & E & T5 & RTU (field unit) \\
+79 & D & E & T5 & DALI \\
+80 & B & M & T5 & $W\!\times\!H\!\times\!\mathrm{bpp}\!\times\!\mathrm{fps}$ \\
+81 & A & E & T6 & $n(n-1)/2$ \\
+82 & C & E & T6 & $R_b=\mathrm{baud}\times\log_2 M$ \\
+83 & D & E & T6 & throughput (def.) \\
+84 & A & M & T6 & $t=\mathrm{bits}/R$ (MB$\to$Mb) \\
+85 & B & D & T6 & $n(n-1)/2$; ports $=n-1$ \\
+86 & C & E & T6 & $8000\times 8=64$ kbps \\
+87 & A & E & T6 & $24(64k)+8k=1.544$M \\
+88 & D & E & T6 & $32\times 64k=2.048$M \\
+89 & B & M & T6 & $R\cdot 8/10$ \\
+90 & A & E & T6 & asynchronous \\
+91 & C & E & T6 & RSA (asymmetric) \\
+92 & D & E & T6 & AES 128/192/256 \\
+93 & A & E & T6 & segment (L4 PDU) \\
+94 & B & E & T6 & Network (L3) \\
+95 & C & M & T6 & UDP header $=8$ B \\
+96 & A & M & T6 & $2^h-2$ \\
+97 & D & D & T6 & $2^h-2\ge 50\Rightarrow$ /26 \\
+98 & B & E & T6 & $2(64)+16=144$k \\
+99 & A & M & T6 & 802.11a (5 GHz) \\
+100& C & D & T6 & $R\times 48/53$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+
+
+% =====================================================================
+\section*{SECTION 3: FULL SOLUTIONS}
+% =====================================================================
+
+\subsection*{Solution to Item 1}
+\textbf{Answer: (B) \SI{12.5}{\milli\joule}.}
+\[ E=\int_{-\infty}^{\infty}|x(t)|^2\,dt=\int_{0}^{\infty}\!\big(5e^{-1000t}\big)^2 dt=25\!\int_0^\infty e^{-2000t}dt=\frac{25}{2000} \]
+$E=\SI{0.0125}{\joule}=\SI{12.5}{\milli\joule}$. \textbf{Constant assumed:} normalized \SI{1}{\ohm} reference.
+\textbf{Unit Check:} $\mathrm{V^2\cdot s/\Omega = W\cdot s = J}$. \checkmark\;
+\textbf{Trap Analysis:} (A) uses exponent $1000$ instead of $2000$ (forgets the factor of 2 from squaring the exponential); (C) inserts a spurious extra $\tfrac12$; (D) wrongly treats a decaying transient as a power signal. The \SI{25}{\celsius} datum is misdirection.
+\textbf{Shortcut:} For $Ae^{-at}u(t)$, $E=A^2/2a$.
+
+\subsection*{Solution to Item 2}
+\textbf{Answer: (C) \SI{33.3}{\milli\second}.}
+\[ f_0=\gcd(60,90)=\SI{30}{\hertz},\qquad T_0=\frac{1}{f_0}=\frac{1}{30}=\SI{33.3}{\milli\second} \]
+\textbf{Unit Check:} $1/\mathrm{Hz}=\mathrm{s}$. \checkmark\;
+\textbf{Trap Analysis:} (A) $1/60$ and (B) $1/90$ take only one tone's period; (D) $1/150$ uses the sum of frequencies. The DC term ``$+3$'' does not affect periodicity (misdirection).
+\textbf{Shortcut:} Fundamental frequency of summed sinusoids is the GCD of the component frequencies.
+
+\subsection*{Solution to Item 3}
+\textbf{Answer: (D) \SI{3}{\kilo\hertz}.}
+\[ f_{alias}=|f-n f_s|=|7-10|=\SI{3}{\kilo\hertz}\quad(<f_s/2=\SI{5}{\kilo\hertz}) \]
+\textbf{Trap Analysis:} (A) \SI{7}{\kilo\hertz} assumes no aliasing (but $7>f_s/2$); (B) \SI{17}{\kilo\hertz} is the sum image; (C) \SI{10}{\kilo\hertz} is $f_s$ itself.
+\textbf{Shortcut:} Fold $f$ about multiples of $f_s/2$; here $7$ folds to $10-7=3$.
+
+\subsection*{Solution to Item 4}
+\textbf{Answer: (A) \SI{400}{\kilo\hertz}.}
+Bandwidth $B=8.2-8.0=\SI{0.2}{\mega\hertz}$. With $f_H/B=8.2/0.2=41$ (an integer), integer-band positioning permits the theoretical minimum
+\[ f_{s,\min}=2B=2(0.2)=\SI{0.4}{\mega\hertz}=\SI{400}{\kilo\hertz} \]
+\textbf{Trap Analysis:} (B) \SI{16.4}{\mega\hertz}$=2f_H$ is the naive baseband Nyquist rate---the classic bandpass-sampling trap; (D) \SI{16.2}{\mega\hertz} mis-uses $2f_L$; (C) \SI{200}{\kilo\hertz}$=B$ forgets the factor of 2.
+\textbf{Shortcut:} When $f_H$ is an integer multiple of $B$, $f_{s,\min}=2B$.
+
+\subsection*{Solution to Item 5}
+\textbf{Answer: (C) $1-z^{-2}$.}
+\[ y[n]=x[n]-x[n-2]\;\xrightarrow{\mathcal Z}\;Y(z)=X(z)-z^{-2}X(z)\Rightarrow H(z)=\frac{Y}{X}=1-z^{-2} \]
+This is an all-zero (FIR) filter. \textbf{Trap Analysis:} (A) sign error; (B) is the reciprocal (IIR) form; (D) mis-indexes the delay.
+\textbf{Shortcut:} Each $x[n-k]$ maps directly to $z^{-k}$.
+
+\subsection*{Solution to Item 6}
+\textbf{Answer: (A) $0.512$.}
+\[ H(z)=\frac{1}{1-0.8z^{-1}}\;\Rightarrow\;h[n]=(0.8)^n u[n],\qquad h[3]=0.8^3=0.512 \]
+\textbf{Trap Analysis:} (B) $0.8^2=0.64$ (off-by-one in $n$); (D) $0.8$ takes $n=1$; (C) is a near-miss decoy.
+\textbf{Shortcut:} $1/(1-az^{-1})\leftrightarrow a^n u[n]$.
+
+\subsection*{Solution to Item 7}
+\textbf{Answer: (B) poles at $0.5$ and $0.4$ --- stable.}
+\[ H(z)=\frac{1}{1-0.9z^{-1}+0.2z^{-2}}\Rightarrow z^2-0.9z+0.2=0,\quad z=\frac{0.9\pm\sqrt{0.81-0.8}}{2}=0.5,\,0.4 \]
+Both $|z|<1$, so the causal system is BIBO stable. \textbf{Trap Analysis:} (A) mistakes the difference-equation coefficients ($0.9,0.2$) for the poles; (C),(D) place a pole on/outside the unit circle.
+\textbf{Shortcut:} For $z^2-bz+c$, product of poles $=c=0.2$, sum $=b=0.9$ $\Rightarrow$ $0.5,0.4$.
+
+\subsection*{Solution to Item 8}
+\textbf{Answer: (D) $8$.}
+\[ y[2]=\sum_k x[k]h[2-k]=x_0h_2+x_1h_1+x_2h_0=(1)(1)+(2)(2)+(3)(1)=8 \]
+Full output $\{1,4,8,8,3\}$. \textbf{Trap Analysis:} (A) $5$, (B) $6$, (C) $4$ are partial sums from dropping a product term.
+\textbf{Shortcut:} $y[2]$ is the ``flip-and-slide'' overlap at full alignment of the 3-tap sequences.
+
+\subsection*{Solution to Item 9}
+\textbf{Answer: (A) $2.5$.}
+\[ H(z)\big|_{z=1}=\frac{1}{1-0.6}=\frac{1}{0.4}=2.5 \]
+DC gain $=H(e^{j0})=H(1)$, valid because the ROC $|z|>0.6$ contains the unit circle. \textbf{Trap Analysis:} (B) $1/0.6=1.67$ ignores the ``$1-$''; (D) $1.6$ is a rounding decoy.
+\textbf{Shortcut:} Set $z=1$ for DC; set $z=-1$ for Nyquist gain.
+
+\subsection*{Solution to Item 10}
+\textbf{Answer: (C) $1.414$.}
+\[ X[1]=\sum_{n=0}^{3}x[n]e^{-j2\pi n/4}=1+1\cdot e^{-j\pi/2}=1-j,\qquad |X[1]|=\sqrt{1^2+1^2}=\sqrt2=1.414 \]
+\textbf{Trap Analysis:} (A) $2$ is $|X[0]|$ (the DC sum); (D) $0$ is $|X[2]|$; (B) $1$ ignores the imaginary part.
+\textbf{Shortcut:} For a two-sample boxcar, $|X[k]|=2|\cos(\pi k/4)|$; at $k{=}1$ this is $\sqrt2$.
+
+
+\subsection*{Solution to Item 11}
+\textbf{Answer: (D) \SI{33.9}{\kilo\bit\per\second}.} First convert dB to a ratio: $\mathrm{SNR}=10^{30/10}=1000$.
+\[ C=B\log_2(1+S/N)=3400\log_2(1001)=3400(9.967)\approx\SI{33.9}{\kilo\bit\per\second} \]
+\textbf{Unit Check:} $\mathrm{Hz}\cdot(\text{bits})=\mathrm{bit/s}$. \checkmark\;
+\textbf{Trap Analysis:} (A) \SI{10.2}{\kilo\bit\per\second} uses $\log_{10}$ instead of $\log_2$ (log-base trap); (B) forgets the log entirely; (C) drops a factor of 10 in the SNR ratio.
+\textbf{Shortcut:} $\log_2(1+\mathrm{SNR})\approx \mathrm{SNR_{dB}}/3.01$ for large SNR $\Rightarrow 30/3.01\approx 9.97$.
+
+\subsection*{Solution to Item 12}
+\textbf{Answer: (B) \SI{2}{bits}.}
+\[ I=\log_2\frac{1}{p}=\log_2\frac{1}{0.25}=\log_2 4=2\ \text{bits} \]
+\textbf{Trap Analysis:} (A) $4$ is $1/p$ (forgot the log); (C) $0.25$ is $p$ itself; (D) $1$ uses $\ln$/wrong base.
+\textbf{Shortcut:} If $p=2^{-k}$, then $I=k$ bits.
+
+\subsection*{Solution to Item 13}
+\textbf{Answer: (A) \SI{24}{\kilo\bit\per\second}.}
+\[ C=2B\log_2 M=2(3000)\log_2 16=6000(4)=\SI{24}{\kilo\bit\per\second} \]
+\textbf{Trap Analysis:} (B) \SI{12}{\kilo\bit\per\second} drops the factor of 2 (uses $B$ not $2B$); (C) doubles erroneously; (D) uses $\log_2 M=2$.
+\textbf{Shortcut:} Nyquist noiseless: bits $=2B\times(\text{bits/symbol})$.
+
+\subsection*{Solution to Item 14}
+\textbf{Answer: (C) \SI{44}{\decibel}.}
+\[ \mathrm{SNR_{dB}}=10\log_{10}\frac{P_s}{P_n}=10\log_{10}\frac{50\times10^{-3}}{2\times10^{-6}}=10\log_{10}(25000)\approx\SI{44}{\decibel} \]
+\textbf{Unit Check:} power ratio is dimensionless $\Rightarrow$ dB. \checkmark\;
+\textbf{Trap Analysis:} (A) \SI{88}{\decibel} uses $20\log$ (voltage formula on a power ratio --- a dB trap); (B),(D) are unit-conversion slips in the ratio.
+\textbf{Shortcut:} $25000=2.5\times10^4\Rightarrow 10(4+0.4)=44$ dB.
+
+\subsection*{Solution to Item 15}
+\textbf{Answer: (B) \SI{-104}{dBm}.} Using $kT_0=\SI{-174}{dBm/Hz}$ at \SI{290}{\kelvin}:
+\[ P_n=kT_0+10\log_{10}B=-174+10\log_{10}(10\times10^6)=-174+70=\SI{-104}{dBm} \]
+\textbf{Constant assumed:} $k=\SI{1.38e-23}{J/K}$, $T_0=\SI{290}{\kelvin}$.
+\textbf{Trap Analysis:} (D) \SI{-174}{dBm} ignores bandwidth (per-Hz value); (A) \SI{-114}{dBm} uses $B=\SI{1}{\mega\hertz}$ (wrong exponent); (C) sign/term slip.
+\textbf{Shortcut:} Start from $-174$ dBm/Hz and add $10\log B$.
+
+\subsection*{Solution to Item 16}
+\textbf{Answer: (A) \SI{4}{\decibel}.}
+\[ \mathrm{NF_{dB}}=\mathrm{SNR_{in,dB}}-\mathrm{SNR_{out,dB}}=40-36=\SI{4}{\decibel} \]
+\textbf{Trap Analysis:} (B) \SI{76}{\decibel} adds instead of subtracts; (C) \SI{1.11}{\decibel} treats $40/36$ as a ratio; (D) decoy.
+\textbf{Shortcut:} In dB, noise figure is simply the SNR drop across the stage.
+
+\subsection*{Solution to Item 17}
+\textbf{Answer: (D) \SI{290}{\kelvin}.} First $F=10^{3/10}=1.995\approx 2$.
+\[ T_e=(F-1)T_0=(2-1)(290)=\SI{290}{\kelvin} \]
+\textbf{Constant assumed:} $T_0=\SI{290}{\kelvin}$.
+\textbf{Trap Analysis:} (A) \SI{580}{\kelvin} uses $F\,T_0$ (forgets the ``$-1$'') --- the classic noise-temperature trap; (B),(C) are decoys; treating \SI{3}{\decibel} as a linear $3$ would also mislead.
+\textbf{Shortcut:} \SI{3}{\decibel} NF $\Rightarrow F\approx2\Rightarrow T_e\approx T_0$.
+
+\subsection*{Solution to Item 18}
+\textbf{Answer: (A) \SI{4}{\micro\volt}.}
+\[ V_n=\sqrt{4kTBR}=\sqrt{4(1.38\times10^{-23})(290)(10^6)(10^3)}=\sqrt{1.60\times10^{-11}}\approx\SI{4}{\micro\volt} \]
+\textbf{Constant assumed:} $k=\SI{1.38e-23}{J/K}$.
+\textbf{Unit Check:} $\sqrt{\mathrm{(J/K)\,K\,Hz\,\Omega}}=\sqrt{\mathrm{V^2}}=\mathrm V$. \checkmark\;
+\textbf{Trap Analysis:} (B) \SI{4}{\nano\volt} drops the $\sqrt{R}$ or a bandwidth factor; (C),(D) are root/factor slips.
+\textbf{Shortcut:} $V_n=\sqrt{4kT R}\cdot\sqrt B$; $\sqrt{4kTR}$ at \SI{1}{\kilo\ohm}, \SI{290}{\kelvin} $\approx\SI{4}{nV/\sqrt{Hz}}$, $\times\sqrt{10^6}$.
+
+\subsection*{Solution to Item 19}
+\textbf{Answer: (C) \SI{3.2}{\decibel}.} Convert to linear: $F_1=10^{0.3}=2$, $G_1=10^{2}=100$, $F_2=10^{1}=10$.
+\[ F=F_1+\frac{F_2-1}{G_1}=2+\frac{10-1}{100}=2.09\;\Rightarrow\;\mathrm{NF}=10\log_{10}(2.09)=\SI{3.2}{\decibel} \]
+\textbf{Trap Analysis:} (A) \SI{13}{\decibel} adds the noise figures in dB (Friis must be done in \emph{linear}); (D) \SI{2.09}{\decibel} reports the linear factor as if it were dB (dB/linear trap); (B) decoy.
+\textbf{Shortcut:} A high first-stage gain makes overall NF $\approx$ first-stage NF.
+
+\subsection*{Solution to Item 20}
+\textbf{Answer: (B) \SI{1125}{\watt}.}
+\[ P_T=P_c\!\left(1+\frac{\mu^2}{2}\right)=1000\!\left(1+\frac{0.5^2}{2}\right)=1000(1.125)=\SI{1125}{\watt} \]
+\textbf{Trap Analysis:} (A) \SI{1250}{\watt} uses $\mu/2$ instead of $\mu^2/2$; (D) \SI{1062.5}{\watt} uses $\mu^2/4$; (C) decoy.
+\textbf{Shortcut:} Extra power fraction $=\mu^2/2=0.125\Rightarrow +12.5\%$.
+
+\subsection*{Solution to Item 21}
+\textbf{Answer: (A) \SI{10}{\kilo\hertz}.}
+\[ B=2f_m=2(5)=\SI{10}{\kilo\hertz} \]
+\textbf{Trap Analysis:} (B) \SI{5}{\kilo\hertz} is the SSB bandwidth (forgets the factor 2); (C),(D) are factor slips.
+\textbf{Shortcut:} DSB-FC bandwidth is twice the highest baseband frequency.
+
+\subsection*{Solution to Item 22}
+\textbf{Answer: (D) \SI{33.3}{\percent}.}
+\[ \eta=\frac{\mu^2/2}{1+\mu^2/2}=\frac{0.5}{1.5}=0.333=\SI{33.3}{\percent} \]
+\textbf{Trap Analysis:} (A) \SI{50}{\percent} is the sideband-to-carrier ratio, not the fraction of total; (B) \SI{66.7}{\percent} is the carrier fraction; (C) decoy.
+\textbf{Shortcut:} At $\mu=1$, two-thirds of power is carrier, one-third is sidebands.
+
+\subsection*{Solution to Item 23}
+\textbf{Answer: (B) \SI{180}{\kilo\hertz}.}
+\[ B=2(\Delta f+f_m)=2(75+15)=\SI{180}{\kilo\hertz} \]
+\textbf{Trap Analysis:} (A) \SI{150}{\kilo\hertz}$=2\Delta f$ drops $f_m$; (C) \SI{90}{\kilo\hertz} omits the factor 2; (D) decoy.
+\textbf{Shortcut:} Carson $=2(\Delta f+f_m)$.
+
+\subsection*{Solution to Item 24}
+\textbf{Answer: (A) $\beta=5$, wideband FM.}
+\[ \beta=\frac{\Delta f}{f_m}=\frac{75}{15}=5\quad(\beta>1\Rightarrow\text{wideband}) \]
+\textbf{Trap Analysis:} (B) inverts the ratio ($f_m/\Delta f=0.2$) and mislabels narrowband; (C),(D) are arithmetic traps.
+\textbf{Shortcut:} $\beta\gg1$ (here 5) is unambiguously wideband.
+
+\subsection*{Solution to Item 25}
+\textbf{Answer: (C) \SI{210}{\kilo\hertz}.} With 7 significant sideband pairs:
+\[ B=2nf_m=2(7)(15)=\SI{210}{\kilo\hertz} \]
+\textbf{Trap Analysis:} (A) \SI{150}{\kilo\hertz} is the \emph{Carson} estimate (underestimates the true Bessel bandwidth); (B) uses $n=4$; (D) uses $n=8$.
+\textbf{Shortcut:} Number of significant pairs $\approx\beta+1$ as a first guess; the Bessel table refines it to 7 for $\beta=4$.
+
+\subsection*{Solution to Item 26}
+\textbf{Answer: (D) \SI{10.91}{\mega\hertz}.} High-side injection: $f_{LO}=f_s+f_{IF}$, and
+\[ f_{img}=f_s+2f_{IF}=10+2(0.455)=\SI{10.91}{\mega\hertz} \]
+\textbf{Trap Analysis:} (A) \SI{9.09}{\mega\hertz}$=f_s-2f_{IF}$ assumes low-side injection; (B) \SI{10.455}{\mega\hertz} is $f_{LO}$; (C) is $2f_{IF}$.
+\textbf{Shortcut:} Image is always $2f_{IF}$ away from the desired signal, on the LO's far side.
+
+\subsection*{Solution to Item 27}
+\textbf{Answer: (B) $f_{LO}=\SI{108.7}{\mega\hertz}$, $f_{img}=\SI{119.4}{\mega\hertz}$.}
+\[ f_{LO}=f_s+f_{IF}=98+10.7=\SI{108.7}{\mega\hertz},\qquad f_{img}=f_s+2f_{IF}=98+21.4=\SI{119.4}{\mega\hertz} \]
+\textbf{Trap Analysis:} (A) low-side injection; (C) puts the image at $f_s$ (impossible); (D) confuses $f_{LO}$ with $f_{img}$.
+\textbf{Shortcut:} $f_{img}=f_{LO}+f_{IF}$ for high-side.
+
+\subsection*{Solution to Item 28}
+\textbf{Answer: (A) $45.5$.} Required bandwidth $B=2f_m=\SI{10}{\kilo\hertz}$, so
+\[ Q=\frac{f_c}{B}=\frac{455}{10}=45.5 \]
+\textbf{Trap Analysis:} (B) $91$ uses $B=f_m=\SI{5}{\kilo\hertz}$ (forgets DSB doubling); (C),(D) are decoys.
+\textbf{Shortcut:} $Q=$ center frequency / required $-3$ dB bandwidth.
+
+\subsection*{Solution to Item 29}
+\textbf{Answer: (C) \SI{64}{\kilo\bit\per\second}.}
+\[ R_b=f_s\,n=8000\times8=\SI{64}{\kilo\bit\per\second} \]
+\textbf{Trap Analysis:} (A),(B) drop a factor; (D) doubles. This is the DS0 standard.
+\textbf{Shortcut:} \SI{8}{\kilo\hertz}$\times$ bits $=$ rate.
+
+\subsection*{Solution to Item 30}
+\textbf{Answer: (A) \SI{49.9}{\decibel}.}
+\[ \mathrm{SNR}=6.02n+1.76=6.02(8)+1.76=\SI{49.9}{\decibel} \]
+\textbf{Trap Analysis:} (B) \SI{48.2}{\decibel} drops the $+1.76$; (C) uses $\approx7$ dB/bit; (D) decoy.
+\textbf{Shortcut:} $\approx 6$ dB per bit, plus $1.76$.
+
+\subsection*{Solution to Item 31}
+\textbf{Answer: (B) \SI{6}{bits}.}
+\[ b=\log_2 M=\log_2 64=6 \]
+\textbf{Trap Analysis:} (A) $8$ uses $\log_2 256$; (C) $32=M/2$; (D) $64=M$.
+\textbf{Shortcut:} $64=2^6$.
+
+\subsection*{Solution to Item 32}
+\textbf{Answer: (D) \SI{4400}{\hertz}.}
+\[ B=2(\Delta f+f_b)=2(1000+1200)=\SI{4400}{\hertz} \]
+\textbf{Trap Analysis:} (A) \SI{2200}{\hertz} omits the factor 2; (B) \SI{2400}{\hertz}$=2f_b$ drops $\Delta f$; (C) decoy.
+\textbf{Shortcut:} FSK bandwidth adds deviation and bit rate, then doubles.
+
+\subsection*{Solution to Item 33}
+\textbf{Answer: (A) \SI{21}{\decibel}.}
+\[ G_p=\frac{R_c}{R_b}=\frac{1.2288\times10^6}{9600}=128\;\Rightarrow\;10\log_{10}128=\SI{21}{\decibel} \]
+\textbf{Trap Analysis:} (B) $128$ is the linear ratio reported as dB (dB/linear trap); (D) \SI{42}{\decibel} uses $20\log$; (C) decoy.
+\textbf{Shortcut:} $128=2^7\Rightarrow 7\times3.01\approx21$ dB.
+
+\subsection*{Solution to Item 34}
+\textbf{Answer: (C) \SI{1.544}{\mega\bit\per\second}.} Nyquist $f_s=\SI{8}{\kilo\hertz}$, $n=8\Rightarrow$ \SI{64}{\kilo\bit\per\second}/channel.
+\[ R=24(64\text{k})+\underbrace{1(8000)}_{\text{framing}}=1{,}536{,}000+8{,}000=\SI{1.544}{\mega\bit\per\second} \]
+\textbf{Trap Analysis:} (A) \SI{1.536}{\mega\bit\per\second} omits the framing bit; (B) \SI{2.048}{\mega\bit\per\second} is E1; (D) decoy.
+\textbf{Shortcut:} T1 $=$ \SI{1.544}{\mega\bit\per\second} by definition (memorize).
+
+\subsection*{Solution to Item 35}
+\textbf{Answer: (B) \SI{312.5}{\kilo\hertz}.} Subcarrier spacing uses the \emph{full} FFT size:
+\[ \Delta f=\frac{\text{BW}}{N_{FFT}}=\frac{20\times10^6}{64}=\SI{312.5}{\kilo\hertz} \]
+\textbf{Trap Analysis:} (A) \SI{384.6}{\kilo\hertz} divides by the 52 \emph{active} tones (misdirection datum); (C) divides by 128; (D) by 32.
+\textbf{Shortcut:} Spacing $=$ bandwidth $\div$ FFT length, not active-carrier count.
+
+
+\subsection*{Solution to Item 36}
+\textbf{Answer: (A) \SI{5}{\mega\hertz}.}
+\[ B_{\min}=\frac{R_b}{2}=\frac{10}{2}=\SI{5}{\mega\hertz} \]
+\textbf{Trap Analysis:} (B) \SI{10}{\mega\hertz} equates bandwidth with bit rate; (C) doubles; (D) halves again.
+\textbf{Shortcut:} Ideal binary baseband needs half the bit rate in bandwidth.
+
+\subsection*{Solution to Item 37}
+\textbf{Answer: (D) \SI{6.25}{\mega\hertz}.}
+\[ B=(1+\alpha)\frac{R_b}{2}=(1.25)(5)=\SI{6.25}{\mega\hertz} \]
+\textbf{Trap Analysis:} (A) \SI{5}{\mega\hertz} ignores roll-off ($\alpha=0$); (B) \SI{12.5}{\mega\hertz} uses $(1+\alpha)R_b$; (C) decoy.
+\textbf{Shortcut:} Raised-cosine widens the Nyquist minimum by the factor $(1+\alpha)$.
+
+\subsection*{Solution to Item 38}
+\textbf{Answer: (C) Manchester (biphase).} A guaranteed mid-bit transition gives self-clocking and zero DC, at twice the NRZ bandwidth.
+\textbf{Trap Analysis:} (A) NRZ has DC content and no guaranteed transitions; (B) RZ returns to zero but is not inherently DC-free; (D) AMI suppresses DC but lacks a transition every bit (long runs of 0s lose clock).
+\textbf{Shortcut:} ``Transition every bit + double bandwidth'' $\equiv$ Manchester.
+
+\subsection*{Solution to Item 39}
+\textbf{Answer: (A) \SI{7.81}{\milli\volt}.}
+\[ q=\frac{V_{pp}}{2^n}=\frac{2}{2^8}=\frac{2}{256}=\SI{7.81}{\milli\volt} \]
+\textbf{Trap Analysis:} (B) \SI{3.91}{\milli\volt} uses $2^9$; (C) \SI{15.6}{\milli\volt} uses $2^7$ (off-by-one-bit in level count); (D) decoy.
+\textbf{Shortcut:} $2/256\approx 8$ mV.
+
+\subsection*{Solution to Item 40}
+\textbf{Answer: (B) $14$ bits, \SI{112}{\kilo\bit\per\second}.}
+\[ n\ge\frac{\mathrm{DR_{dB}}}{6.02}=\frac{84}{6.02}=13.95\Rightarrow n=14,\qquad R_b=n f_s=14(8000)=\SI{112}{\kilo\bit\per\second} \]
+\textbf{Trap Analysis:} (A) $13$ bits gives only \SI{78}{\decibel} (rounds down illegally); (C) \SI{896}{\kilo\bit\per\second} multiplies by \SI{64}{\kilo\bit\per\second} instead of $f_s$; (D) under-specifies bits.
+\textbf{Shortcut:} Bits $=\lceil\mathrm{DR}/6\rceil$; rate $=$ bits $\times 8$ kHz.
+
+\subsection*{Solution to Item 41}
+\textbf{Answer: (D) \SI{4800}{\hertz}.}
+\[ B_{\text{null-null}}=2f_b=2(2400)=\SI{4800}{\hertz} \]
+\textbf{Trap Analysis:} (A) \SI{2400}{\hertz} is the Nyquist minimum (not null-to-null); (B) halves; (C) doubles again.
+\textbf{Shortcut:} BPSK main lobe spans $\pm R_b$ about the carrier.
+
+\subsection*{Solution to Item 42}
+\textbf{Answer: (A) \SI{4}{bits\per\second\per\hertz}.}
+\[ \eta=\log_2 M=\log_2 16=4\ \mathrm{bit/s/Hz} \]
+\textbf{Trap Analysis:} (B) $16=M$; (C) $\log_2 4$; (D) $\log_2 256$.
+\textbf{Shortcut:} Spectral efficiency (ideal) equals bits per symbol.
+
+\subsection*{Solution to Item 43}
+\textbf{Answer: (C) \SI{800}{\hertz}.} Peak deviation $\Delta f=(f_{mark}-f_{space})/2=(1270-1070)/2=\SI{100}{\hertz}$.
+\[ B=2(\Delta f+f_b)=2(100+300)=\SI{800}{\hertz} \]
+\textbf{Trap Analysis:} (B) \SI{600}{\hertz}$=2f_b$ ignores deviation; (A) uses $\Delta f$ wrongly; (D) decoy.
+\textbf{Shortcut:} Take half the mark--space split as $\Delta f$, then apply $2(\Delta f+f_b)$.
+
+\subsection*{Solution to Item 44}
+\textbf{Answer: (B) $1$.} Gray coding ensures nearest-neighbor symbols differ by a single bit, so the most probable (nearest-neighbor) symbol error flips just one bit.
+\textbf{Trap Analysis:} (C) $4$ confuses bits-per-symbol with bit errors; (A),(D) overcount.
+\textbf{Shortcut:} Gray code is designed precisely to make $\mathrm{BER}\approx\mathrm{SER}/\log_2 M$.
+
+\subsection*{Solution to Item 45}
+\textbf{Answer: (A) \SI{1.75}{bits\per symbol}.}
+\[ H=-\sum p_i\log_2 p_i=0.5(1)+0.25(2)+0.125(3)+0.125(3)=\SI{1.75}{bits} \]
+\textbf{Trap Analysis:} (B) \SI{2.0}{bits} assumes equiprobable symbols ($\log_2 4$); (C),(D) are arithmetic slips.
+\textbf{Shortcut:} For $p=2^{-k}$, contribution $=k\,p$; sum $0.5{+}0.5{+}0.375{+}0.375$.
+
+\subsection*{Solution to Item 46}
+\textbf{Answer: (D) $4$ check bits, $n=15$.} Require $2^r\ge m+r+1$ with $m=11$:
+\[ r=4:\;2^4=16\ge 11+4+1=16\ \checkmark\qquad(r=3:\;8<15) \]
+So $n=m+r=11+4=15$, a $(15,11)$ Hamming code.
+\textbf{Trap Analysis:} (B) $3$ check bits fails the inequality; (A) $5$ overshoots; (C) confuses data and check bits.
+\textbf{Shortcut:} Smallest $r$ with $2^r\ge m+r+1$.
+
+\subsection*{Solution to Item 47}
+\textbf{Answer: (B) \SI{1.536}{\mega\bit\per\second}.}
+\[ R=24\times64\text{k}=\SI{1.536}{\mega\bit\per\second}\quad(\text{payload only}) \]
+\textbf{Trap Analysis:} (A) \SI{1.544}{\mega\bit\per\second} adds the framing bits (excluded here); (C) is E1; (D) is one channel.
+\textbf{Shortcut:} Payload $=$ channels $\times$ \SI{64}{\kilo\bit\per\second}; framing is separate.
+
+\subsection*{Solution to Item 48}
+\textbf{Answer: (C) \SI{48}{\kilo\hertz}.}
+\[ B=N\times B_{ch}=12\times4=\SI{48}{\kilo\hertz} \]
+\textbf{Trap Analysis:} (A) \SI{60}{\kilo\hertz} uses \SI{5}{\kilo\hertz}/channel; (B) is one channel; (D) doubles.
+\textbf{Shortcut:} The standard 12-channel group is \SI{48}{\kilo\hertz} wide.
+
+\subsection*{Solution to Item 49}
+\textbf{Answer: (A) \SI{100}{\giga\hertz}.}
+\[ \Delta f=\frac{c\,\Delta\lambda}{\lambda^2}=\frac{(3\times10^8)(0.8\times10^{-9})}{(1550\times10^{-9})^2}=\frac{0.24}{2.40\times10^{-12}}\approx\SI{100}{\giga\hertz} \]
+\textbf{Constant assumed:} $c=\SI{3e8}{m/s}$.
+\textbf{Unit Check:} $\mathrm{(m/s)(m)/m^2 = 1/s = Hz}$. \checkmark\;
+\textbf{Trap Analysis:} (B) \SI{50}{\giga\hertz}, (C) \SI{200}{\giga\hertz}, (D) \SI{12.5}{\giga\hertz} arise from $\lambda$/unit errors (e.g., using $\lambda$ not $\lambda^2$, or nm vs m).
+\textbf{Shortcut:} Near \SI{1550}{\nano\meter}, \SI{0.8}{\nano\meter}$\approx$\SI{100}{\giga\hertz} (a standard DWDM fact).
+
+\subsection*{Solution to Item 50}
+\textbf{Answer: (D) \SI{680}{\kilo\bit\per\second}.} Steps: $128=2^7\Rightarrow n=7$ bits; per-channel rate $=7\times8000=\SI{56}{\kilo\bit\per\second}$; twelve channels $=\SI{672}{\kilo\bit\per\second}$; framing $=1\times8000=\SI{8}{\kilo\bit\per\second}$.
+\[ R=12(7)(8000)+8000=672{,}000+8{,}000=\SI{680}{\kilo\bit\per\second} \]
+\textbf{Trap Analysis:} (A) \SI{672}{\kilo\bit\per\second} omits framing; (B) \SI{768}{\kilo\bit\per\second} uses 8 bits (mis-reads 128 levels); (C) is T1.
+\textbf{Shortcut:} levels$\to\log_2$ for bits, then (channels$\times$bits$+$frame)$\times f_s$.
+
+
+\subsection*{Solution to Item 51}
+\textbf{Answer: (B) \SI{50}{\ohm}.}
+\[ Z_0=\sqrt{\frac{L}{C}}=\sqrt{\frac{250\times10^{-9}}{100\times10^{-12}}}=\sqrt{2500}=\SI{50}{\ohm} \]
+\textbf{Unit Check:} $\sqrt{\mathrm{H/F}}=\sqrt{\Omega^2}=\Omega$. \checkmark\;
+\textbf{Trap Analysis:} (A) \SI{75}{\ohm}, (C) \SI{100}{\ohm}, (D) \SI{25}{\ohm} come from nH/pF exponent slips.
+\textbf{Shortcut:} $\sqrt{2500}=50$.
+
+\subsection*{Solution to Item 52}
+\textbf{Answer: (A) $0.20$.}
+\[ \Gamma=\frac{Z_L-Z_0}{Z_L+Z_0}=\frac{75-50}{75+50}=\frac{25}{125}=0.20 \]
+\textbf{Trap Analysis:} (B) $-0.20$ reverses the subtraction (load $<$ line); (C) $0.50$, (D) $0.33$ are ratio slips.
+\textbf{Shortcut:} $Z_L>Z_0\Rightarrow\Gamma>0$.
+
+\subsection*{Solution to Item 53}
+\textbf{Answer: (C) $1.5$.}
+\[ S=\frac{1+|\Gamma|}{1-|\Gamma|}=\frac{1.2}{0.8}=1.5 \]
+\textbf{Trap Analysis:} (A) $2.0$ uses $|\Gamma|=1/3$; (B) $1.2$ forgets the denominator; (D) decoy.
+\textbf{Shortcut:} Small $\Gamma$: $S\approx1+2|\Gamma|=1.4$ (here exact $1.5$).
+
+\subsection*{Solution to Item 54}
+\textbf{Answer: (D) \SI{14}{\decibel}.}
+\[ \mathrm{RL}=-20\log_{10}|\Gamma|=-20\log_{10}(0.2)=\SI{13.98}{\decibel}\approx\SI{14}{\decibel} \]
+\textbf{Trap Analysis:} (A) \SI{7}{\decibel} uses $10\log$ (power vs.\ reflection-coefficient dB confusion); (C) \SI{1.5}{\decibel} reports the VSWR; (B) decoy.
+\textbf{Shortcut:} $\Gamma=0.1\Rightarrow$ \SI{20}{\decibel}; $0.2$ is $\approx$\SI{14}{\decibel}.
+
+\subsection*{Solution to Item 55}
+\textbf{Answer: (A) \SI{100}{\ohm}.} A quarter-wave line inverts impedance about $Z_0$:
+\[ Z_{in}=\frac{Z_0^2}{Z_L}=\frac{50^2}{25}=\frac{2500}{25}=\SI{100}{\ohm} \]
+On the Smith chart, $\lambda/4$ toward the generator is a half-revolution (clockwise) to the diametrically opposite point.
+\textbf{Trap Analysis:} (C) \SI{50}{\ohm} would require a matched load; (D) \SI{25}{\ohm} forgets the inversion; (B) \SI{12.5}{\ohm} inverts the wrong way.
+\textbf{Shortcut:} $\lambda/4$ swaps a low resistance for $Z_0^2/Z_L$.
+
+\subsection*{Solution to Item 56}
+\textbf{Answer: (B) \SI{118.5}{\decibel}.}
+\[ \mathrm{FSPL}=32.44+20\log f_{\mathrm{MHz}}+20\log d_{\mathrm{km}}=32.44+20\log(2000)+20\log(10)=32.44+66.02+20=\SI{118.5}{\decibel} \]
+\textbf{Trap Analysis:} (A) \SI{98.5}{\decibel} drops the distance term; (D) \SI{92.4}{\decibel} uses GHz with the 92.4 constant but mismatches units; (C) decoy.
+\textbf{Shortcut:} Each decade of $f$ or $d$ adds \SI{20}{\decibel}.
+
+\subsection*{Solution to Item 57}
+\textbf{Answer: (C) \SI{79.6}{\nano\watt\per\meter\squared}.}
+\[ S=\frac{P_t}{4\pi d^2}=\frac{100}{4\pi(10^4)^2}=\frac{100}{1.257\times10^{9}}=\SI{7.96e-8}{\watt\per\meter\squared}=\SI{79.6}{\nano\watt\per\meter\squared} \]
+\textbf{Unit Check:} $\mathrm{W/m^2}$. \checkmark\;
+\textbf{Trap Analysis:} (A) \SI{7.96}{\nano\watt\per\meter\squared} uses $d=\SI{10}{\kilo\meter}$ but forgets to square the $10^4$ (km$\to$m slip); (B),(D) are factor errors.
+\textbf{Shortcut:} $S=P/(4\pi d^2)$; keep $d$ in metres.
+
+\subsection*{Solution to Item 58}
+\textbf{Answer: (A) \SI{17.32}{\milli\volt\per\meter}.}
+\[ E=\frac{\sqrt{30 P_t G_t}}{d}=\frac{\sqrt{30(1000)(1)}}{10^4}=\frac{173.2}{10^4}=\SI{17.32}{\milli\volt\per\meter} \]
+\textbf{Trap Analysis:} (C) \SI{173.2}{\milli\volt\per\meter} forgets to divide by $d$ in metres; (B),(D) are $\sqrt{}$/unit slips.
+\textbf{Shortcut:} $E=\sqrt{30P_tG_t}/d$ with $d$ in metres.
+
+\subsection*{Solution to Item 59}
+\textbf{Answer: (D) \SI{53}{dBm}.}
+\[ \mathrm{EIRP}=P_t-L_{feed}+G_t=40-3+16=\SI{53}{dBm} \]
+\textbf{Trap Analysis:} (A) \SI{56}{dBm} omits the feedline loss; (C) \SI{53}{dBW} confuses dBm with dBW (a 30-dB error); (B) decoy.
+\textbf{Shortcut:} EIRP (dBm) $=$ Tx power $-$ losses $+$ antenna gain.
+
+\subsection*{Solution to Item 60}
+\textbf{Answer: (B) \SI{-62}{dBm}.}
+\[ P_r=P_t+G_t+G_r-L_{fs}-L_{misc}=43+20+20-140-5=\SI{-62}{dBm} \]
+\textbf{Trap Analysis:} (A) \SI{-52}{dBm} omits the \SI{5}{\decibel} misc loss; (C) \SI{-72}{dBm} double-counts; (D) $+62$ is a sign error.
+\textbf{Shortcut:} Gains add, losses subtract --- all in dB.
+
+\subsection*{Solution to Item 61}
+\textbf{Answer: (A) \SI{9.86}{\mega\hertz}.}
+\[ f_c=9\sqrt{N_{\max}}=9\sqrt{1.2\times10^{12}}=9(1.095\times10^{6})=\SI{9.86}{\mega\hertz} \]
+\textbf{Trap Analysis:} (B),(C),(D) come from mishandling $\sqrt{}$ or the constant $9$.
+\textbf{Shortcut:} $\sqrt{1.2\times10^{12}}\approx1.1\times10^6$, times 9.
+
+\subsection*{Solution to Item 62}
+\textbf{Answer: (C) \SI{20}{\mega\hertz}.}
+\[ \mathrm{MUF}=\frac{f_c}{\cos\theta}=\frac{10}{\cos 60^\circ}=\frac{10}{0.5}=\SI{20}{\mega\hertz} \]
+\textbf{Trap Analysis:} (B) \SI{5}{\mega\hertz} multiplies by $\cos\theta$ instead of dividing; (A),(D) use a wrong angle/secant.
+\textbf{Shortcut:} MUF $=f_c\sec\theta$; at $60^\circ$, $\sec=2$.
+
+\subsection*{Solution to Item 63}
+\textbf{Answer: (D) F2 layer.} It is the highest layer, persists at night, and supports the longest HF skips.
+\textbf{Trap Analysis:} (A) D layer absorbs HF by day; (B) E and (C) F1 reflect lower frequencies and largely vanish at night.
+\textbf{Shortcut:} ``Highest + nighttime HF'' $\equiv$ F2.
+
+\subsection*{Solution to Item 64}
+\textbf{Answer: (A) \SI{73}{\ohm}.} The classic resonant half-wave dipole radiation resistance.
+\textbf{Trap Analysis:} (B) \SI{50}{\ohm} is a common cable impedance; (C) \SI{377}{\ohm} is free-space wave impedance; (D) \SI{300}{\ohm} is folded-dipole/twin-lead.
+\textbf{Shortcut:} Memorize $R_{rad}\approx73\,\Omega$ ($+j42.5\,\Omega$ before trimming).
+
+\subsection*{Solution to Item 65}
+\textbf{Answer: (B) \SI{7.96}{\meter\squared}.} With $\lambda=c/f=3\times10^8/3\times10^8=\SI{1}{\meter}$:
+\[ A_e=\frac{G\lambda^2}{4\pi}=\frac{100(1)^2}{4\pi}=\SI{7.96}{\meter\squared} \]
+\textbf{Trap Analysis:} (A) \SI{0.0796}{\meter\squared} mis-computes $\lambda$ (e.g., $f$ in MHz); (C),(D) are factor slips.
+\textbf{Shortcut:} At \SI{300}{\mega\hertz}, $\lambda=\SI{1}{\meter}$, so $A_e=G/4\pi$.
+
+\subsection*{Solution to Item 66}
+\textbf{Answer: (C) \SI{47.3}{dBi}.} With $\lambda=\SI{0.03}{\meter}$:
+\[ G=\eta\Big(\frac{\pi D}{\lambda}\Big)^2=0.55\Big(\frac{\pi(3)}{0.03}\Big)^2=0.55(314.16)^2=54{,}283\Rightarrow 10\log_{10}(54283)=\SI{47.3}{dBi} \]
+\textbf{Trap Analysis:} (A) \SI{50}{dBi} omits $\eta$; (B),(D) are arithmetic/log slips.
+\textbf{Shortcut:} $G_{dBi}\approx 20\log(\pi D/\lambda)+10\log\eta$.
+
+\subsection*{Solution to Item 67}
+\textbf{Answer: (A) \SI{0.7}{\degree}.}
+\[ \theta\approx\frac{70\lambda}{D}=\frac{70(0.03)}{3}=\SI{0.7}{\degree} \]
+\textbf{Trap Analysis:} (B) \SI{7}{\degree} keeps $\lambda$ in cm inconsistently; (C),(D) are factor errors.
+\textbf{Shortcut:} Bigger dish (in wavelengths) $\Rightarrow$ narrower beam.
+
+\subsection*{Solution to Item 68}
+\textbf{Answer: (D) \SI{40.1}{dBi}.}
+\[ G\approx\frac{41253}{\theta_{az}\theta_{el}}=\frac{41253}{(2)(2)}=10{,}313\Rightarrow 10\log_{10}(10313)=\SI{40.1}{dBi} \]
+\textbf{Trap Analysis:} (C) $10313$ reports the linear value as dBi (dB/linear trap); (A),(B) are decoys.
+\textbf{Shortcut:} $\approx 41000/(\text{product of beamwidths})$, then convert to dB.
+
+\subsection*{Solution to Item 69}
+\textbf{Answer: (B) \SI{14.15}{dBi}.}
+\[ G_{dBi}=G_{dBd}+2.15=12+2.15=\SI{14.15}{dBi} \]
+\textbf{Trap Analysis:} (A) \SI{9.85}{dBi} subtracts instead of adds; (C) ignores the reference change; (D) decoy.
+\textbf{Shortcut:} dBi is always $2.15$ above dBd.
+
+\subsection*{Solution to Item 70}
+\textbf{Answer: (A) \SI{6.56}{\giga\hertz}.}
+\[ f_c=\frac{c}{2a}=\frac{3\times10^8}{2(0.02286)}=\frac{3\times10^8}{0.04572}=\SI{6.56}{\giga\hertz} \]
+\textbf{Trap Analysis:} (B) \SI{13.1}{\giga\hertz} uses $c/a$ (forgets the 2); (D) \SI{6.56}{\mega\hertz} is a unit (GHz vs MHz) error; (C) decoy.
+\textbf{Shortcut:} TE$_{10}$ cutoff wavelength $=2a$.
+
+\subsection*{Solution to Item 71}
+\textbf{Answer: (C) \SI{3.97}{\centi\meter}.} Free-space $\lambda=c/f=\SI{3}{\centi\meter}$.
+\[ \lambda_g=\frac{\lambda}{\sqrt{1-(f_c/f)^2}}=\frac{3}{\sqrt{1-(6.56/10)^2}}=\frac{3}{\sqrt{0.570}}=\frac{3}{0.755}=\SI{3.97}{\centi\meter} \]
+\textbf{Trap Analysis:} (A) \SI{3}{\centi\meter} ignores the guide-dispersion factor; (B),(D) mishandle the square root.
+\textbf{Shortcut:} $\lambda_g>\lambda$ always; the closer to cutoff, the larger.
+
+\subsection*{Solution to Item 72}
+\textbf{Answer: (A) $\mathrm{NA}=0.2425$, $\theta_a=\SI{14}{\degree}$.}
+\[ \mathrm{NA}=\sqrt{n_1^2-n_2^2}=\sqrt{1.48^2-1.46^2}=\sqrt{0.0588}=0.2425,\quad \theta_a=\sin^{-1}(0.2425)=\SI{14}{\degree} \]
+\textbf{Trap Analysis:} (B) $\mathrm{NA}=0.02$ uses $(n_1-n_2)$ instead of the difference of squares; (D) uses $\cos^{-1}$ for the angle; (C) decoy.
+\textbf{Shortcut:} $\mathrm{NA}=\sqrt{(n_1-n_2)(n_1+n_2)}$.
+
+\subsection*{Solution to Item 73}
+\textbf{Answer: (B) \SI{-15.4}{dBm}; \SI{12.6}{\decibel} margin (link closes).} Total loss:
+\[ L=2(0.5)+4(0.1)+40(0.35)=1.0+0.4+14.0=\SI{15.4}{\decibel} \]
+\[ P_r=P_t-L=0-15.4=\SI{-15.4}{dBm},\quad \text{Margin}=P_r-S_{rx}=-15.4-(-28)=\SI{12.6}{\decibel}>0 \]
+\textbf{Trap Analysis:} (A) \SI{-14.4}{dBm} miscounts splices/connectors; (D) \SI{-29.4}{dBm} mis-adds and wrongly fails the link; (C) ignores fiber attenuation.
+\textbf{Shortcut:} Sum all dB losses, subtract from launch power, compare to sensitivity.
+
+
+\subsection*{Solution to Item 74}
+\textbf{Answer: (D) \SI{0.5}{\ampere\per\watt}.}
+\[ R=\frac{I_{ph}}{P_{opt}}=\frac{0.5\times10^{-3}}{1\times10^{-3}}=\SI{0.5}{\ampere\per\watt} \]
+\textbf{Unit Check:} A/W. \checkmark\;
+\textbf{Trap Analysis:} (A) \SI{2}{\ampere\per\watt} inverts the ratio; (B) keeps mA/W (a unit slip); (C) decoy.
+\textbf{Shortcut:} Responsivity $=$ photocurrent per watt of light.
+
+\subsection*{Solution to Item 75}
+\textbf{Answer: (A) \SI{60}{\micro\ampere}.}
+\[ I_{ph}=R\,P_{opt}=(0.6)(100\times10^{-6})=\SI{60}{\micro\ampere} \]
+\textbf{Trap Analysis:} (B) \SI{167}{\micro\ampere} divides by $R$; (C),(D) are exponent slips. The \SI{850}{\nano\meter} datum is misdirection.
+\textbf{Shortcut:} Multiply responsivity by incident power.
+
+\subsection*{Solution to Item 76}
+\textbf{Answer: (C) \SI{1.22}{\milli\volt}.}
+\[ \mathrm{LSB}=\frac{V_{ref}}{2^n}=\frac{5}{2^{12}}=\frac{5}{4096}=\SI{1.22}{\milli\volt} \]
+\textbf{Trap Analysis:} (A) \SI{1.22}{\micro\volt} is a mV/$\mu$V slip; (B) \SI{2.44}{\milli\volt} uses $2^{11}$; (D) \SI{0.61}{\milli\volt} uses $2^{13}$.
+\textbf{Shortcut:} $5/4096\approx 1.2$ mV.
+
+\subsection*{Solution to Item 77}
+\textbf{Answer: (B) $11$ bits, \SI{11}{\kilo\bit\per\second}.}
+\[ 2^n\ge\frac{10}{0.005}=2000\Rightarrow 2^{11}=2048\ge2000\ (2^{10}=1024<2000),\qquad R_b=nf_s=11(1000)=\SI{11}{\kilo\bit\per\second} \]
+\textbf{Trap Analysis:} (C) $10$ bits gives only 1024 levels (insufficient resolution); (A) $12$ bits overshoots; (D) mislabels the rate as kB/s (byte/bit confusion).
+\textbf{Shortcut:} $n=\lceil\log_2(\text{range}/\text{LSB})\rceil$, then $R_b=nf_s$.
+
+\subsection*{Solution to Item 78}
+\textbf{Answer: (A) RTU.} The Remote Terminal Unit sits in the field, digitizes sensors, drives actuators, and reports to the master.
+\textbf{Trap Analysis:} (B) MTU is the central master; (C) HMI is the operator display; (D) historian logs data. All are real SCADA elements (close distractors).
+\textbf{Shortcut:} ``Field device reporting to master'' $\equiv$ RTU.
+
+\subsection*{Solution to Item 79}
+\textbf{Answer: (D) DALI.} Digital Addressable Lighting Interface is the standard for addressable ballast/luminaire dimming in buildings.
+\textbf{Trap Analysis:} (A) DMX512 is for stage/entertainment lighting; (B) BACnet and (C) Modbus are building-automation/industrial buses, not dedicated luminaire dimming.
+\textbf{Shortcut:} ``Addressable ballast dimming'' $\equiv$ DALI.
+
+\subsection*{Solution to Item 80}
+\textbf{Answer: (B) \SI{1.49}{\giga\bit\per\second}.}
+\[ R=W\times H\times \text{bpp}\times \text{fps}=1920\times1080\times24\times30\approx1.493\times10^{9}=\SI{1.49}{\giga\bit\per\second} \]
+\textbf{Trap Analysis:} (A),(C),(D) drop factors of $10^3$ or omit the frame rate / bit depth (order-of-magnitude traps that compression would change but raw rate does not).
+\textbf{Shortcut:} Pixels/frame $\approx2.07$M; $\times24\times30\approx1.5$G.
+
+
+\subsection*{Solution to Item 81}
+\textbf{Answer: (A) $45$.}
+\[ \text{links}=\frac{n(n-1)}{2}=\frac{10(9)}{2}=45 \]
+\textbf{Trap Analysis:} (B) $90=n(n-1)$ forgets the $\tfrac12$ (counts each link twice); (C) $100=n^2$; (D) $55$ uses $n=11$.
+\textbf{Shortcut:} Full mesh $=$ ``handshakes among $n$ people.''
+
+\subsection*{Solution to Item 82}
+\textbf{Answer: (C) \SI{7200}{\bit\per\second}.}
+\[ R_b=\text{baud}\times\log_2 M=2400\times\log_2 8=2400(3)=\SI{7200}{\bit\per\second} \]
+\textbf{Trap Analysis:} (A) \SI{2400}{\bit\per\second} confuses baud with bit rate; (B) uses $\log_2 4$; (D) decoy.
+\textbf{Shortcut:} 8-ary $\Rightarrow$ 3 bits/symbol.
+
+\subsection*{Solution to Item 83}
+\textbf{Answer: (D) Throughput.} It is the effective successful-delivery rate, net of overhead, errors, and retransmissions.
+\textbf{Trap Analysis:} (A) bandwidth is nominal capacity; (B) latency is delay; (C) baud is symbol rate. Close, related terms.
+\textbf{Shortcut:} ``Actual useful rate'' $\equiv$ throughput (often $<$ bandwidth).
+
+\subsection*{Solution to Item 84}
+\textbf{Answer: (A) \SI{0.8}{\second}.} Convert bytes to bits: $10\,\mathrm{MB}=80\,\mathrm{Mb}$.
+\[ t=\frac{80\times10^6}{100\times10^6}=\SI{0.8}{\second} \]
+\textbf{Trap Analysis:} (B) \SI{0.1}{\second} forgets the $\times8$ byte-to-bit conversion (the headline unit trap); (C),(D) are factor slips. Full-duplex is misdirection (one-way transfer).
+\textbf{Shortcut:} Bytes$\to$bits ($\times8$) before dividing by a bit-rate.
+
+\subsection*{Solution to Item 85}
+\textbf{Answer: (B) $10$ lines, $4$ ports.}
+\[ \text{lines}=\frac{n(n-1)}{2}=\frac{5(4)}{2}=10,\qquad \text{ports/router}=n-1=4 \]
+\textbf{Trap Analysis:} (A),(C) over-count ports as $n=5$ (a node does not link to itself); (D) over-counts links as $n^2=25$.
+\textbf{Shortcut:} Each node touches $n-1$ peers; total links halve that product.
+
+\subsection*{Solution to Item 86}
+\textbf{Answer: (C) \SI{64}{\kilo\bit\per\second}.}
+\[ R=f_s\,n=8000\times8=\SI{64}{\kilo\bit\per\second} \]
+\textbf{Trap Analysis:} (A) \SI{56}{\kilo\bit\per\second} is robbed-bit signaling payload; (B),(D) are factor slips.
+\textbf{Shortcut:} DS0 $=$ \SI{64}{\kilo\bit\per\second}.
+
+\subsection*{Solution to Item 87}
+\textbf{Answer: (A) \SI{1.544}{\mega\bit\per\second}.}
+\[ R=24(64\text{k})+1(8000)=1{,}536{,}000+8{,}000=\SI{1.544}{\mega\bit\per\second} \]
+\textbf{Trap Analysis:} (C) \SI{1.536}{\mega\bit\per\second} omits framing; (B) \SI{2.048}{\mega\bit\per\second} is E1; (D) decoy.
+\textbf{Shortcut:} T1 is \SI{1.544}{\mega\bit\per\second} (memorize).
+
+\subsection*{Solution to Item 88}
+\textbf{Answer: (D) \SI{2.048}{\mega\bit\per\second}.}
+\[ R=32\times64\text{k}=\SI{2.048}{\mega\bit\per\second} \]
+\textbf{Trap Analysis:} (B) \SI{1.92}{\mega\bit\per\second} counts only 30 channels; (A) is T1; (C) decoy.
+\textbf{Shortcut:} E1 uses all 32 timeslots, no extra framing bit.
+
+\subsection*{Solution to Item 89}
+\textbf{Answer: (B) \SI{7.68}{\kilo\bit\per\second}.} Frame efficiency $=8/(1+8+1)=0.8$.
+\[ R_{data}=9600\times0.8=\SI{7.68}{\kilo\bit\per\second} \]
+\textbf{Trap Analysis:} (A) \SI{9.6}{\kilo\bit\per\second} ignores start/stop overhead; (C),(D) miscount framing bits.
+\textbf{Shortcut:} Each 8-bit char costs 10 line bits $\Rightarrow$ 80\% efficiency.
+
+\subsection*{Solution to Item 90}
+\textbf{Answer: (A) Asynchronous.} Per-character start/stop framing requires only short-term clock agreement.
+\textbf{Trap Analysis:} (B) synchronous uses continuous clocking with frame-level sync; (C),(D) are clocking-discipline distractors.
+\textbf{Shortcut:} Start/stop bits $\equiv$ async.
+
+\subsection*{Solution to Item 91}
+\textbf{Answer: (C) RSA.} It is asymmetric (public/private key pair).
+\textbf{Trap Analysis:} (A) AES, (B) DES, (D) 3DES are all symmetric (single shared key).
+\textbf{Shortcut:} RSA $=$ Rivest--Shamir--Adleman $=$ public-key.
+
+\subsection*{Solution to Item 92}
+\textbf{Answer: (D) 128, 192, or 256 bits.}
+\textbf{Trap Analysis:} (A) \SI{56}{bits} is DES; (B) \SI{64}{bits} is a DES block size; (C) \SI{1024}{bits} is an RSA-key magnitude.
+\textbf{Shortcut:} AES key set: $\{128,192,256\}$.
+
+\subsection*{Solution to Item 93}
+\textbf{Answer: (A) Segment.} The Transport-layer (TCP) PDU is a segment.
+\textbf{Trap Analysis:} (B) packet $=$ Network layer; (C) frame $=$ Data Link; (D) bit $=$ Physical.
+\textbf{Shortcut:} Segment $\to$ Packet $\to$ Frame $\to$ Bit (L4$\to$L1).
+
+\subsection*{Solution to Item 94}
+\textbf{Answer: (B) Network (Layer 3).} Logical addressing (IP) and routing are L3 functions.
+\textbf{Trap Analysis:} (A) L2 handles MAC/local delivery; (C) L4 handles end-to-end transport; (D) L1 handles bits.
+\textbf{Shortcut:} ``Routing across networks'' $\equiv$ L3.
+
+\subsection*{Solution to Item 95}
+\textbf{Answer: (C) \SI{8}{bytes}.} UDP header $=$ source port, destination port, length, checksum (2 bytes each).
+\textbf{Trap Analysis:} (A) \SI{20}{bytes} is the minimum TCP header; (B) \SI{40}{bytes} is a TCP-with-options/IPv6 figure; (D) decoy.
+\textbf{Shortcut:} Four 16-bit fields $=8$ bytes.
+
+\subsection*{Solution to Item 96}
+\textbf{Answer: (A) $62$.} A \texttt{/26} leaves $h=32-26=6$ host bits:
+\[ \text{usable}=2^{h}-2=2^{6}-2=62 \]
+\textbf{Trap Analysis:} (B) $64$ forgets to subtract network + broadcast; (C) $30$ is \texttt{/27}; (D) $126$ is \texttt{/25}.
+\textbf{Shortcut:} $2^{(32-\text{prefix})}-2$.
+
+\subsection*{Solution to Item 97}
+\textbf{Answer: (D) \texttt{/26}, 4 subnets, 62 hosts.} Need $\ge50$ usable hosts: $2^h-2\ge50\Rightarrow h=6$ ($2^6-2=62$). So prefix $=32-6=26$; borrowed bits $=26-24=2\Rightarrow 2^2=4$ subnets.
+\textbf{Trap Analysis:} (B) \texttt{/27} gives only 30 hosts ($<50$); (A) \texttt{/25} wastes addresses (fewer subnets); (C) reports 64 (forgets the ``$-2$'').
+\textbf{Shortcut:} Pick the smallest host field that still clears 50 usable.
+
+\subsection*{Solution to Item 98}
+\textbf{Answer: (B) \SI{144}{\kilo\bit\per\second}.}
+\[ \mathrm{BRI}=2B+D=2(64)+16=\SI{144}{\kilo\bit\per\second} \]
+\textbf{Trap Analysis:} (A) \SI{128}{\kilo\bit\per\second} omits the D channel; (C),(D) are decoys.
+\textbf{Shortcut:} $2\times64+16=144$.
+
+\subsection*{Solution to Item 99}
+\textbf{Answer: (A) 802.11a.} \SI{5}{\giga\hertz}, OFDM, up to \SI{54}{\mega\bit\per\second}.
+\textbf{Trap Analysis:} (B) 802.11b is \SI{2.4}{\giga\hertz}/\SI{11}{\mega\bit\per\second}; (C) 802.11g is \SI{2.4}{\giga\hertz}/\SI{54}{\mega\bit\per\second}; (D) 802.11n is dual-band.
+\textbf{Shortcut:} ``5 GHz only + 54 Mbps'' $\equiv$ 802.11a.
+
+\subsection*{Solution to Item 100}
+\textbf{Answer: (C) \SI{140.8}{\mega\bit\per\second}.} Cell efficiency $=48/53$:
+\[ R_{payload}=155.52\times\frac{48}{53}=155.52(0.9057)=\SI{140.8}{\mega\bit\per\second} \]
+\textbf{Trap Analysis:} (A) \SI{155.52}{\mega\bit\per\second} ignores cell-tax overhead; (B) \SI{149.76}{\mega\bit\per\second} is the SONET/SDH payload rate (different overhead); (D) decoy.
+\textbf{Shortcut:} ATM ``cell tax'' $\approx9.4\%$ $\Rightarrow$ keep $\approx90.6\%$.
+
+\vfill
+\begin{center}\small\itshape End of examination --- 100 items. Per-topic difficulty: 35 Easy / 49 Moderate / 16 Difficult (TOS EE202210 per-topic allocation).\end{center}
+
+\end{document}
